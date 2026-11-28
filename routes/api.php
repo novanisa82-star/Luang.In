@@ -27,6 +27,7 @@ Route::prefix('mobile')->group(function () {
         Route::post('/skill-profile', [SkillProfileController::class, 'store']);
 
         Route::get('/riwayat-lamaran', [LamaranController::class, 'index']);
+        Route::post('/pekerjaan/{id}/lamar', [LamaranController::class, 'store']);
 
         Route::put('/profile', [MobileAuthController::class, 'updateProfile']);
         Route::post('/profile/photo', [MobileAuthController::class, 'updatePhoto']);
@@ -34,4 +35,5 @@ Route::prefix('mobile')->group(function () {
     });
 
     Route::get('/pekerjaan', [PekerjaanController::class, 'index']);
+    Route::get('/pekerjaan/{id}', [PekerjaanController::class, 'show']);
 });

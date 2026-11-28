@@ -11,6 +11,20 @@ class LowonganController extends Controller
 {
     public function index()
     {
+        // Otomatis hapus lowongan yang lewat batas pendaftaran jika belum ada pelamar,
+        // atau tutup otomatis jika sudah ada pelamar agar riwayat lamaran tetap terjaga.
+        Pekerjaan::where('user_id', Auth::id())
+            ->whereNotNull('deadline_pendaftaran')
+            ->where('deadline_pendaftaran', '<=', now())
+            ->doesntHave('applications')
+            ->delete();
+
+        Pekerjaan::where('user_id', Auth::id())
+            ->where('status_loker', 'aktif')
+            ->whereNotNull('deadline_pendaftaran')
+            ->where('deadline_pendaftaran', '<=', now())
+            ->update(['status_loker' => 'ditutup']);
+
         // Mengambil data lowongan berdasarkan perusahaan yang sedang login
         $lowongans = Pekerjaan::where('user_id', Auth::id())->latest()->paginate(10);
         
