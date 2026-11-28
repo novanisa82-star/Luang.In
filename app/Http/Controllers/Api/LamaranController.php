@@ -21,6 +21,7 @@ class LamaranController extends Controller
 
                 return [
                     'id' => $item->id,
+                    'pekerjaan_id' => $item->pekerjaan_id,
                     'posisi' => $pekerjaan?->judul ?? 'Pekerjaan',
                     'perusahaan' => $pekerjaan?->user?->name
                         ?? 'Perusahaan',
@@ -31,6 +32,10 @@ class LamaranController extends Controller
                         default => 'Menunggu konfirmasi perusahaan',
                     },
                     'upah' => $this->parseUpah($pekerjaan?->upah),
+                    'whatsapp_pt' => $item->status === 'diterima'
+                        ? $this->formatWhatsappNumber($pekerjaan?->user?->whatsapp)
+                        : null,
+                    'cv_url' => $item->cv_path ? asset('storage/' . $item->cv_path) : null,
                     'tanggal' => $item->created_at?->toISOString(),
                 ];
             });
@@ -78,21 +83,70 @@ class LamaranController extends Controller
             ], 422);
         }
 
+        $request->validate([
+            'nama' => 'required|string|max:255',
+            'whatsapp' => 'required|string|max:30',
+            'domisili' => 'nullable|string|max:255',
+            'catatan' => 'nullable|string|max:1000',
+            'cv' => 'required|file|mimes:pdf,doc,docx|max:5120',
+        ], [
+            'nama.required' => 'Nama lengkap wajib diisi.',
+            'whatsapp.required' => 'Nomor WhatsApp wajib diisi.',
+            'cv.required' => 'Berkas CV wajib diunggah.',
+            'cv.mimes' => 'Format CV harus berupa PDF, DOC, atau DOCX.',
+            'cv.max' => 'Ukuran berkas CV maksimal 5 MB.',
+        ]);
+
+        $cvPath = $request->file('cv')->store('cv_lamaran', 'public');
+
         $application = Application::create([
             'pekerjaan_id' => $pekerjaan->id,
             'user_id' => $user->id,
             'status' => 'menunggu',
+            'cv_path' => $cvPath,
+            'nama_pelamar' => $request->input('nama', $user->name),
+            'whatsapp_pelamar' => $request->input('whatsapp', $user->whatsapp),
+            'domisili_pelamar' => $request->input('domisili', $user->domisili),
+            'catatan' => $request->input('catatan'),
         ]);
 
+        // Sinkronkan profil user jika belum terisi
+        $updates = [];
+        if (empty($user->whatsapp) && $request->filled('whatsapp')) {
+            $updates['whatsapp'] = $request->input('whatsapp');
+        }
+        if (empty($user->domisili) && $request->filled('domisili')) {
+            $updates['domisili'] = $request->input('domisili');
+        }
+        if (!empty($updates)) {
+            $user->update($updates);
+        }
+
         return response()->json([
-            'message' => 'Lamaran berhasil dikirim! Menunggu konfirmasi perusahaan.',
+            'message' => 'Lamaran dan CV Anda berhasil dikirim! Menunggu konfirmasi perusahaan.',
             'data' => [
                 'id' => $application->id,
                 'pekerjaan_id' => $application->pekerjaan_id,
                 'status' => $application->status,
+                'cv_url' => asset('storage/' . $cvPath),
                 'tanggal' => $application->created_at?->toISOString(),
             ],
         ], 201);
+    }
+
+    private function formatWhatsappNumber(?string $raw): ?string
+    {
+        if (!$raw) {
+            return null;
+        }
+        $clean = preg_replace('/[^0-9]/', '', $raw);
+        if (!$clean) {
+            return null;
+        }
+        if (str_starts_with($clean, '0')) {
+            return '62' . substr($clean, 1);
+        }
+        return $clean;
     }
 
     private function parseUpah($upah): ?int

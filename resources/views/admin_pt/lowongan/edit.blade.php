@@ -139,8 +139,8 @@
                         </div>
                     </div>
 
-                    <!-- 4. Grid Upah & Durasi -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- 4. Grid Upah, Durasi & Kuota Pekerja -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                         <div>
                             <label for="input-upah" class="block text-sm font-bold text-gray-800 mb-2">
                                 Upah / Pembayaran <span class="text-red-500">*</span>
@@ -161,7 +161,19 @@
                                 <span class="material-symbols-outlined text-gray-400 text-[20px]">schedule</span>
                                 <input type="text" id="input-durasi" name="durasi" required
                                     value="{{ old('durasi', $lowongan->durasi) }}"
-                                    placeholder="contoh: 1 Hari (Pukul 08.00 - 16.00 WIB)"
+                                    placeholder="contoh: 1 Hari (08.00 - 16.00)"
+                                    class="w-full bg-transparent text-sm text-gray-800 focus:outline-none placeholder:text-gray-400 font-medium">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="input-kuota" class="block text-sm font-bold text-gray-800 mb-2">
+                                Jumlah Pekerja (Kuota) <span class="text-red-500">*</span>
+                            </label>
+                            <div class="bg-[#f8f9fa] border border-gray-200/90 rounded-xl px-4 py-3 flex items-center gap-3 focus-within:bg-white focus-within:border-purple-600 focus-within:ring-2 focus-within:ring-purple-100 transition">
+                                <span class="material-symbols-outlined text-gray-400 text-[20px]">group</span>
+                                <input type="number" id="input-kuota" name="kuota" min="1" required
+                                    value="{{ old('kuota', $lowongan->kuota ?? 1) }}"
+                                    placeholder="contoh: 3"
                                     class="w-full bg-transparent text-sm text-gray-800 focus:outline-none placeholder:text-gray-400 font-medium">
                             </div>
                         </div>

@@ -111,7 +111,7 @@
                     </div>
 
                     <!-- Key Metrics Grid -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                         <div class="p-4 rounded-xl bg-[#f8f9fa] border border-gray-200/80 flex items-center gap-3">
                             <div
                                 class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
@@ -131,6 +131,16 @@
                             <div>
                                 <span class="text-xs text-gray-400 font-medium block">Durasi Kerja</span>
                                 <span class="text-sm font-bold text-gray-900">{{ $lowongan->durasi }}</span>
+                            </div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-[#f8f9fa] border border-gray-200/80 flex items-center gap-3">
+                            <div
+                                class="w-10 h-10 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center shrink-0">
+                                <span class="material-symbols-outlined text-[22px]">group</span>
+                            </div>
+                            <div>
+                                <span class="text-xs text-gray-400 font-medium block">Kuota Penerimaan</span>
+                                <span class="text-sm font-bold text-gray-900">{{ $lowongan->kuota ?? 1 }} Orang</span>
                             </div>
                         </div>
                     </div>

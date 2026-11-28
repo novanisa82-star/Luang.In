@@ -232,6 +232,36 @@
                                     <p class="text-xs text-gray-500 mt-1 truncate">
                                         {{ $pelamar->deskripsi_pelamar }}
                                     </p>
+
+                                    @if ($pelamar->domisili_pelamar || $pelamar->whatsapp_pelamar || $pelamar->cv_path)
+                                        <div class="flex flex-wrap items-center gap-2 mt-2">
+                                            @if ($pelamar->domisili_pelamar)
+                                                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-gray-100 text-gray-700 text-[11px] font-medium">
+                                                    <span class="material-symbols-outlined text-[13px] text-gray-500">location_on</span>
+                                                    {{ $pelamar->domisili_pelamar }}
+                                                </span>
+                                            @endif
+                                            @if ($pelamar->whatsapp_pelamar)
+                                                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-gray-100 text-gray-700 text-[11px] font-medium">
+                                                    <span class="material-symbols-outlined text-[13px] text-emerald-600">call</span>
+                                                    {{ $pelamar->whatsapp_pelamar }}
+                                                </span>
+                                            @endif
+                                            @if ($pelamar->cv_path)
+                                                <a href="{{ asset('storage/' . $pelamar->cv_path) }}" target="_blank"
+                                                   class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-purple-50 text-[#6b21a8] border border-purple-200 hover:bg-purple-100 text-[11px] font-bold transition">
+                                                    <span class="material-symbols-outlined text-[14px]">description</span>
+                                                    Lihat / Unduh CV
+                                                </a>
+                                            @endif
+                                        </div>
+                                    @endif
+
+                                    @if ($pelamar->catatan)
+                                        <p class="text-[11px] text-gray-600 mt-1.5 italic bg-gray-50 px-2.5 py-1.5 rounded-lg border border-gray-100">
+                                            "{{ $pelamar->catatan }}"
+                                        </p>
+                                    @endif
                                 </div>
                             </div>
 

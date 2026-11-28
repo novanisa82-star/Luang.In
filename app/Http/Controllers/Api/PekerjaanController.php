@@ -61,8 +61,26 @@ class PekerjaanController extends Controller
                 'sisa_waktu' => $pekerjaan->sisa_waktu,
                 'sudah_melamar' => $application !== null,
                 'status_lamaran' => $application?->status,
+                'whatsapp_pt' => ($application && $application->status === 'diterima')
+                    ? $this->formatWhatsappNumber($pekerjaan->user?->whatsapp)
+                    : null,
             ]),
         ]);
+    }
+
+    private function formatWhatsappNumber(?string $raw): ?string
+    {
+        if (!$raw) {
+            return null;
+        }
+        $clean = preg_replace('/[^0-9]/', '', $raw);
+        if (!$clean) {
+            return null;
+        }
+        if (str_starts_with($clean, '0')) {
+            return '62' . substr($clean, 1);
+        }
+        return $clean;
     }
 
     private function formatPekerjaan(Pekerjaan $pekerjaan): array
@@ -83,6 +101,8 @@ class PekerjaanController extends Controller
             'nama_pt' => $pekerjaan->user?->name,
             'rating' => null,
             'total_rating' => 0,
+            'kuota' => (int) ($pekerjaan->kuota ?? 1),
+            'total_diterima' => $pekerjaan->applications()->where('status', 'diterima')->count(),
             'total_pelamar' => $pekerjaan->applications_count ?? 0,
             'deadline_pendaftaran' => $pekerjaan->deadline_pendaftaran?->toISOString(),
             'sisa_waktu' => $pekerjaan->sisa_waktu,
