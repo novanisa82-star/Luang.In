@@ -161,6 +161,7 @@ class PelamarController extends Controller
     {
         $request->validate([
             'status' => 'required|in:menunggu,diterima,ditolak',
+            'catatan_penolakan' => 'nullable|string|max:500',
         ]);
 
         $application = Application::whereHas('pekerjaan', function ($q) {
@@ -168,6 +169,13 @@ class PelamarController extends Controller
         })->with(['user', 'pekerjaan'])->findOrFail($id);
 
         $application->status = $request->status;
+        if ($request->status === 'ditolak') {
+            $application->catatan_penolakan = $request->filled('catatan_penolakan')
+                ? trim($request->catatan_penolakan)
+                : 'Mohon maaf, lamaran Anda belum dapat kami terima saat ini.';
+        } else {
+            $application->catatan_penolakan = null;
+        }
         $application->save();
 
         if ($request->status === 'diterima') {

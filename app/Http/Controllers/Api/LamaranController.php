@@ -28,9 +28,12 @@ class LamaranController extends Controller
                     'status' => $item->status,
                     'informasi' => match ($item->status) {
                         'diterima' => 'Lamaran berhasil diterima',
-                        'ditolak' => 'Lamaran belum diterima',
+                        'ditolak' => $item->catatan_penolakan ?: 'Lamaran belum diterima',
                         default => 'Menunggu konfirmasi perusahaan',
                     },
+                    'catatan_penolakan' => $item->status === 'ditolak'
+                        ? $item->catatan_penolakan
+                        : null,
                     'upah' => $this->parseUpah($pekerjaan?->upah),
                     'whatsapp_pt' => $item->status === 'diterima'
                         ? $this->formatWhatsappNumber($pekerjaan?->user?->whatsapp)

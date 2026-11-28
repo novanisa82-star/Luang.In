@@ -286,17 +286,12 @@
                                 <!-- Aksi Keputusan -->
                                 <div class="w-auto md:w-36 flex items-center justify-end gap-2">
                                     @if ($pelamar->status === 'menunggu')
-                                        <!-- Tombol Tolak -->
-                                        <form action="{{ route('admin_pt.pelamar.update_status', $pelamar->id) }}" method="POST" class="inline m-0">
-                                            @csrf
-                                            @method('PATCH')
-                                            <input type="hidden" name="status" value="ditolak">
-                                            <button type="submit"
-                                                    onclick="return confirm('Apakah Anda yakin ingin menolak pelamar ini?')"
-                                                    class="px-4 py-2 rounded-xl bg-white border border-gray-200 text-gray-700 hover:bg-gray-100 text-xs font-bold transition shadow-sm">
-                                                Tolak
-                                            </button>
-                                        </form>
+                                        <!-- Tombol Tolak (Buka Modal Catatan Penolakan) -->
+                                        <button type="button"
+                                                onclick="openRejectModal('{{ route('admin_pt.pelamar.update_status', $pelamar->id) }}', '{{ addslashes($pelamar->user->name ?? 'Pelamar') }}')"
+                                                class="px-4 py-2 rounded-xl bg-white border border-gray-200 text-gray-700 hover:bg-red-50 hover:text-red-600 hover:border-red-200 text-xs font-bold transition shadow-sm">
+                                            Tolak
+                                        </button>
 
                                         <!-- Tombol Terima (Terhubung WhatsApp) -->
                                         <form action="{{ route('admin_pt.pelamar.update_status', $pelamar->id) }}" method="POST" class="inline m-0">
@@ -324,9 +319,16 @@
                                             </a>
                                         </div>
                                     @else
-                                        <span class="px-3 py-1 rounded-full bg-gray-100 text-gray-500 text-xs font-semibold">
-                                            Ditolak
-                                        </span>
+                                        <div class="flex flex-col items-end gap-1">
+                                            <span class="px-3 py-1 rounded-full bg-red-50 text-red-600 border border-red-200 text-xs font-semibold">
+                                                Ditolak
+                                            </span>
+                                            @if ($pelamar->catatan_penolakan)
+                                                <span class="text-[11px] text-gray-500 max-w-[180px] text-right truncate" title="{{ $pelamar->catatan_penolakan }}">
+                                                    {{ $pelamar->catatan_penolakan }}
+                                                </span>
+                                            @endif
+                                        </div>
                                     @endif
                                 </div>
 
@@ -402,6 +404,70 @@
         @endif
 
     </div>
+
+    {{-- Modal Catatan Penolakan Lamaran --}}
+    <div id="reject-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-gray-100">
+            <div class="flex items-center justify-between mb-3">
+                <h3 class="text-lg font-extrabold text-gray-900">Tolak Lamaran</h3>
+                <button type="button" onclick="closeRejectModal()" class="text-gray-400 hover:text-gray-600">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <p class="text-xs text-gray-500 mb-4">
+                Berikan alasan atau catatan penolakan untuk <strong id="reject-pelamar-name" class="text-gray-800">pelamar</strong> agar kandidat mengetahui hal yang perlu diperbaiki.
+            </p>
+
+            <form id="reject-form" method="POST" action="">
+                @csrf
+                @method('PATCH')
+                <input type="hidden" name="status" value="ditolak">
+
+                <div class="mb-3">
+                    <span class="block text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-2">Pilih Alasan Cepat (Opsional):</span>
+                    <div class="flex flex-wrap gap-1.5">
+                        @foreach (['Kuota sudah terpenuhi', 'Kualifikasi belum sesuai', 'Lokasi terlalu jauh', 'CV belum lengkap'] as $preset)
+                            <button type="button"
+                                    onclick="document.getElementById('reject-note-input').value = '{{ $preset }}'"
+                                    class="px-2.5 py-1 rounded-lg bg-gray-100 hover:bg-purple-50 hover:text-[#6b21a8] text-[11px] font-semibold text-gray-700 transition">
+                                {{ $preset }}
+                            </button>
+                        @endforeach
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label for="reject-note-input" class="block text-xs font-bold text-gray-700 mb-1.5">Catatan Penolakan</label>
+                    <textarea id="reject-note-input" name="catatan_penolakan" rows="3"
+                              placeholder="Tulis alasan penolakan (atau biarkan kosong untuk pesan standar)..."
+                              class="w-full rounded-xl border border-gray-200 bg-gray-50 p-3 text-xs text-gray-800 focus:bg-white focus:border-purple-600 focus:outline-none"></textarea>
+                </div>
+
+                <div class="flex items-center justify-end gap-2">
+                    <button type="button" onclick="closeRejectModal()"
+                            class="px-4 py-2 rounded-xl border border-gray-200 text-xs font-bold text-gray-600 hover:bg-gray-50">
+                        Batal
+                    </button>
+                    <button type="submit"
+                            class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-sm transition">
+                        Konfirmasi Tolak
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function openRejectModal(actionUrl, name) {
+            document.getElementById('reject-form').action = actionUrl;
+            document.getElementById('reject-pelamar-name').textContent = name;
+            document.getElementById('reject-note-input').value = '';
+            document.getElementById('reject-modal').classList.remove('hidden');
+        }
+        function closeRejectModal() {
+            document.getElementById('reject-modal').classList.add('hidden');
+        }
+    </script>
 
     {{-- Script jika ada sesi otomatis membuka WA saat pelamar baru saja diterima --}}
     @if (session('open_wa'))

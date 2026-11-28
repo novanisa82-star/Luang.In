@@ -61,6 +61,9 @@ class PekerjaanController extends Controller
                 'sisa_waktu' => $pekerjaan->sisa_waktu,
                 'sudah_melamar' => $application !== null,
                 'status_lamaran' => $application?->status,
+                'catatan_penolakan' => ($application && $application->status === 'ditolak')
+                    ? $application->catatan_penolakan
+                    : null,
                 'whatsapp_pt' => ($application && $application->status === 'diterima')
                     ? $this->formatWhatsappNumber($pekerjaan->user?->whatsapp)
                     : null,
