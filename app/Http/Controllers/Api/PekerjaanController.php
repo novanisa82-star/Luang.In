@@ -18,6 +18,14 @@ class PekerjaanController extends Controller
             ->where('deadline_pendaftaran', '<=', now())
             ->update(['status_loker' => 'ditutup']);
 
+        // Otomatis tutup lowongan yang kuota penerimaannya sudah terpenuhi
+        Pekerjaan::where('status_loker', 'aktif')
+            ->whereRaw(
+                '(SELECT COUNT(*) FROM applications WHERE applications.pekerjaan_id = pekerjaans.id AND applications.status = ?) >= COALESCE(NULLIF(pekerjaans.kuota, 0), 1)',
+                ['diterima']
+            )
+            ->update(['status_loker' => 'ditutup']);
+
         $pekerjaans = Pekerjaan::with('user')
             ->withCount('applications')
             ->aktifDanTerbuka()

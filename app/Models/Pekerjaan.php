@@ -89,6 +89,10 @@ class Pekerjaan extends Model
             ->where(function ($q) {
                 $q->whereNull('deadline_pendaftaran')
                   ->orWhere('deadline_pendaftaran', '>', now());
-            });
+            })
+            ->whereRaw(
+                '(SELECT COUNT(*) FROM applications WHERE applications.pekerjaan_id = pekerjaans.id AND applications.status = ?) < COALESCE(NULLIF(pekerjaans.kuota, 0), 1)',
+                ['diterima']
+            );
     }
 }

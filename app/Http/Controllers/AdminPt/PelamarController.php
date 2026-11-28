@@ -179,9 +179,19 @@ class PelamarController extends Controller
         $application->save();
 
         if ($request->status === 'diterima') {
+            $kuota = max(1, (int) ($application->pekerjaan->kuota ?? 1));
+            $diterimaCount = Application::where('pekerjaan_id', $application->pekerjaan_id)
+                ->where('status', 'diterima')
+                ->count();
+
+            if ($diterimaCount >= $kuota && $application->pekerjaan->status_loker !== 'ditutup') {
+                $application->pekerjaan->update(['status_loker' => 'ditutup']);
+            }
+
             $waUrl = $application->whatsapp_link;
+            $infoKuota = $diterimaCount >= $kuota ? ' Kuota lowongan telah terpenuhi dan lowongan otomatis ditutup.' : '';
             return back()->with([
-                'success' => "Pelamar {$application->user->name} berhasil DITERIMA!",
+                'success' => "Pelamar {$application->user->name} berhasil DITERIMA!{$infoKuota}",
                 'open_wa' => $waUrl,
                 'pelamar_diterima' => $application->user->name,
             ]);

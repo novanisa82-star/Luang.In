@@ -72,6 +72,17 @@ class LamaranController extends Controller
             ], 422);
         }
 
+        $kuota = max(1, (int) ($pekerjaan->kuota ?? 1));
+        $diterimaCount = Application::where('pekerjaan_id', $pekerjaan->id)
+            ->where('status', 'diterima')
+            ->count();
+        if ($diterimaCount >= $kuota) {
+            $pekerjaan->update(['status_loker' => 'ditutup']);
+            return response()->json([
+                'message' => 'Kuota penerimaan untuk lowongan ini sudah terpenuhi.',
+            ], 422);
+        }
+
         $existing = Application::where('pekerjaan_id', $pekerjaan->id)
             ->where('user_id', $user->id)
             ->first();
