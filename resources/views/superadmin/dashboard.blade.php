@@ -165,53 +165,88 @@
                 <table class="w-full text-left text-sm">
                     <thead class="bg-gray-50 text-xs font-bold text-gray-500 uppercase tracking-wider border-b border-gray-100">
                         <tr>
-                            <th class="px-6 py-3.5">Nama Perusahaan / PT</th>
-                            <th class="px-6 py-3.5">Kontak & Email</th>
-                            <th class="px-6 py-3.5">Domisili</th>
+                            <th class="px-6 py-3.5">Perusahaan & PIC</th>
+                            <th class="px-6 py-3.5">Kontak & Legalitas</th>
+                            <th class="px-6 py-3.5">Dokumen</th>
                             <th class="px-6 py-3.5">Tanggal Daftar</th>
                             <th class="px-6 py-3.5 text-right">Keputusan</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-gray-100">
                         @forelse($pendingPT as $pt)
-                            <tr class="hover:bg-gray-50 transition">
+                            <tr class="hover:bg-gray-50 transition align-top">
                                 <td class="px-6 py-4">
-                                    <div class="flex items-center gap-3">
-                                        <div class="w-9 h-9 rounded-xl bg-purple-100 text-[#6b21a8] font-bold text-xs flex items-center justify-center shrink-0">
+                                    <div class="flex items-start gap-3">
+                                        <div class="w-9 h-9 rounded-xl bg-purple-100 text-[#6b21a8] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
                                             {{ strtoupper(substr($pt->name, 0, 2)) }}
                                         </div>
-                                        <div>
-                                            <span class="font-semibold text-gray-900 block text-sm leading-tight">{{ $pt->name }}</span>
-                                            <span class="text-[11px] text-gray-400">ID: #PT-{{ $pt->id }}</span>
+                                        <div class="space-y-1">
+                                            <div class="flex items-center gap-1.5 flex-wrap">
+                                                <span class="font-semibold text-gray-900 text-sm leading-tight">{{ $pt->name }}</span>
+                                                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold {{ ($pt->kategori_usaha ?? 'pt_cv') === 'pt_cv' ? 'bg-purple-50 text-[#6b21a8] border border-purple-200' : 'bg-blue-50 text-blue-700 border border-blue-200' }}">
+                                                    {{ ($pt->kategori_usaha ?? 'pt_cv') === 'pt_cv' ? 'PT / CV' : 'UMKM' }}
+                                                </span>
+                                            </div>
+                                            @if($pt->nama_pic)
+                                                <span class="text-xs text-gray-700 block">
+                                                    PIC: <strong>{{ $pt->nama_pic }}</strong> ({{ $pt->jabatan_pic ?? '-' }})
+                                                </span>
+                                            @endif
+                                            <span class="text-[11px] text-gray-400 block">ID: #PT-{{ $pt->id }} • {{ $pt->domisili ?? '-' }}</span>
                                         </div>
                                     </div>
                                 </td>
                                 <td class="px-6 py-4">
-                                    <div class="text-xs space-y-0.5">
+                                    <div class="text-xs space-y-1 max-w-xs">
                                         <div class="font-medium text-gray-800">{{ $pt->email }}</div>
                                         <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $pt->whatsapp) }}" target="_blank"
-                                           class="text-emerald-600 hover:underline font-medium">
+                                           class="text-emerald-600 hover:underline font-medium inline-block">
                                             WA: {{ $pt->whatsapp }}
                                         </a>
+                                        @if($pt->nib)
+                                            <div class="text-gray-700 font-semibold">NIB: {{ $pt->nib }}</div>
+                                        @endif
+                                        @if($pt->alamat_lengkap)
+                                            <div class="text-gray-500 text-[11px] leading-snug">{{ $pt->alamat_lengkap }}</div>
+                                        @endif
+                                        @if($pt->website_sosmed)
+                                            <div class="text-purple-700 text-[11px] truncate">{{ $pt->website_sosmed }}</div>
+                                        @endif
                                     </div>
                                 </td>
-                                <td class="px-6 py-4 text-xs text-gray-600">
-                                    {{ $pt->domisili ?? '-' }}
+                                <td class="px-6 py-4">
+                                    <div class="flex flex-col gap-1.5">
+                                        @if($pt->dokumen_legalitas)
+                                            <a href="{{ route('superadmin.pt.dokumen', [$pt->id, 'legalitas']) }}" target="_blank"
+                                               class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-purple-50 text-[#6b21a8] hover:bg-purple-100 border border-purple-200 text-[11px] font-bold w-fit transition">
+                                                <span class="material-symbols-outlined text-[14px]">description</span>
+                                                <span>{{ ($pt->kategori_usaha ?? 'pt_cv') === 'pt_cv' ? 'Lihat NIB/NPWP' : 'Foto Usaha' }}</span>
+                                            </a>
+                                        @else
+                                            <span class="text-[11px] text-gray-400 italic">Tidak ada dok. legalitas</span>
+                                        @endif
+
+                                        @if($pt->dokumen_pic)
+                                            <a href="{{ route('superadmin.pt.dokumen', [$pt->id, 'pic']) }}" target="_blank"
+                                               class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 border border-blue-200 text-[11px] font-bold w-fit transition">
+                                                <span class="material-symbols-outlined text-[14px]">badge</span>
+                                                <span>{{ ($pt->kategori_usaha ?? 'pt_cv') === 'pt_cv' ? 'ID Card / Tugas' : 'KTP Pemilik' }}</span>
+                                            </a>
+                                        @else
+                                            <span class="text-[11px] text-gray-400 italic">Tidak ada dok. PIC</span>
+                                        @endif
+                                    </div>
                                 </td>
-                                <td class="px-6 py-4 text-xs text-gray-500">
+                                <td class="px-6 py-4 text-xs text-gray-500 whitespace-nowrap">
                                     {{ $pt->created_at ? $pt->created_at->translatedFormat('d M Y, H:i') : '-' }} WIB
                                 </td>
-                                <td class="px-6 py-4 text-right">
+                                <td class="px-6 py-4 text-right whitespace-nowrap">
                                     <div class="flex items-center justify-end gap-2">
-                                        <form action="{{ route('superadmin.pt.verif', $pt->id) }}" method="POST" class="inline m-0">
-                                            @csrf
-                                            <input type="hidden" name="status" value="ditolak">
-                                            <button type="submit"
-                                                    onclick="return confirm('Yakin ingin MENOLAK pengajuan PT {{ $pt->name }}?')"
-                                                    class="px-3.5 py-1.5 rounded-xl bg-white border border-gray-200 text-red-600 hover:bg-red-50 text-xs font-bold transition">
-                                                Tolak
-                                            </button>
-                                        </form>
+                                        <button type="button"
+                                                onclick="bukaModalTolakPT({{ $pt->id }}, '{{ addslashes($pt->name) }}')"
+                                                class="px-3.5 py-1.5 rounded-xl bg-white border border-gray-200 text-red-600 hover:bg-red-50 text-xs font-bold transition">
+                                            Tolak
+                                        </button>
                                         <form action="{{ route('superadmin.pt.verif', $pt->id) }}" method="POST" class="inline m-0">
                                             @csrf
                                             <input type="hidden" name="status" value="terverifikasi">
@@ -312,6 +347,68 @@
         </div>
 
     </main>
+
+    <!-- Modal Tolak Pendaftaran PT dengan Alasan -->
+    <div id="modalTolakPT" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-gray-100">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-xl bg-red-50 text-red-600 flex items-center justify-center">
+                        <span class="material-symbols-outlined text-[22px]">cancel</span>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-extrabold text-gray-900">Tolak Pendaftaran Mitra</h3>
+                        <p id="modalTolakPtName" class="text-xs text-gray-500 font-semibold"></p>
+                    </div>
+                </div>
+                <button type="button" onclick="tutupModalTolakPT()" class="text-gray-400 hover:text-gray-700 p-1">
+                    <span class="material-symbols-outlined text-[20px]">close</span>
+                </button>
+            </div>
+
+            <form id="formTolakPT" method="POST" class="space-y-4">
+                @csrf
+                <input type="hidden" name="status" value="ditolak">
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1.5">
+                        Alasan Penolakan <span class="text-red-500">*</span>
+                    </label>
+                    <textarea name="alasan_penolakan_pt" rows="3" required
+                              placeholder="contoh: Nomor NIB tidak ditemukan di OSS atau foto dokumen buram."
+                              class="w-full p-3 rounded-xl bg-gray-50 border border-gray-200 text-xs text-gray-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-red-200 focus:border-red-500"></textarea>
+                    <p class="text-[11px] text-gray-400 mt-1">Alasan ini akan ditampilkan jika perusahaan mencoba login.</p>
+                </div>
+
+                <div class="flex items-center justify-end gap-2 pt-2">
+                    <button type="button" onclick="tutupModalTolakPT()"
+                            class="px-4 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-bold transition">
+                        Batal
+                    </button>
+                    <button type="submit"
+                            class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition">
+                        Konfirmasi Tolak
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function bukaModalTolakPT(id, name) {
+            const modal = document.getElementById('modalTolakPT');
+            const form = document.getElementById('formTolakPT');
+            document.getElementById('modalTolakPtName').innerText = name;
+            form.action = '/admin/pt/' + id + '/verifikasi';
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function tutupModalTolakPT() {
+            const modal = document.getElementById('modalTolakPT');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+    </script>
 
 </body>
 
