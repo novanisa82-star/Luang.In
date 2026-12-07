@@ -67,6 +67,7 @@ Route::middleware(['admin.auth'])->group(function () {
     Route::middleware(['superadmin.only'])->group(function () {
         // Moderasi & Verifikasi
         Route::post('/admin/pt/{id}/verifikasi', [SuperadminDashboardController::class, 'prosesVerifikasiPT'])->name('superadmin.pt.verif');
+        Route::get('/admin/pt/{id}/dokumen/{jenis}', [SuperadminDashboardController::class, 'lihatDokumenPT'])->name('superadmin.pt.dokumen');
         Route::patch('/admin/pekerjaan/{id}/moderasi', [SuperadminDashboardController::class, 'prosesModerasiPekerjaan'])->name('superadmin.pekerjaan.moderasi');
 
         // Kelola Laporan & Pengaduan Superadmin

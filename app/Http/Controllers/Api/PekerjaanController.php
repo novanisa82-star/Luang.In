@@ -96,6 +96,8 @@ class PekerjaanController extends Controller
 
     private function formatPekerjaan(Pekerjaan $pekerjaan): array
     {
+        $pt = $pekerjaan->user;
+
         return [
             'id' => $pekerjaan->id,
             'user_id' => $pekerjaan->user_id,
@@ -109,7 +111,13 @@ class PekerjaanController extends Controller
             'status_loker' => $pekerjaan->status_loker,
             'created_at' => $pekerjaan->created_at,
             'updated_at' => $pekerjaan->updated_at,
-            'nama_pt' => $pekerjaan->user?->name,
+            'nama_pt' => $pt?->name,
+            'pt_terverifikasi' => $pt?->status_verifikasi_pt === 'terverifikasi',
+            'kategori_usaha' => $pt?->kategori_usaha ?? 'pt_cv',
+            'nama_pic' => $pt?->nama_pic,
+            'jabatan_pic' => $pt?->jabatan_pic,
+            'alamat_pt' => $pt?->alamat_lengkap ?: $pt?->domisili,
+            'website_sosmed' => $pt?->website_sosmed,
             'rating' => null,
             'total_rating' => 0,
             'kuota' => (int) ($pekerjaan->kuota ?? 1),
