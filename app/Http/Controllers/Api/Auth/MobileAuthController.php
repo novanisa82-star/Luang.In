@@ -283,4 +283,61 @@ class MobileAuthController extends Controller
             'message' => 'Password berhasil diperbarui.',
         ]);
     }
+
+    public function ktpStatus(Request $request)
+    {
+        $user = $request->user();
+
+        return response()->json([
+            'nik' => $user->nik,
+            'status_verifikasi_ktp' => $user->status_verifikasi_ktp ?? 'belum',
+            'alasan_penolakan_ktp' => $user->alasan_penolakan_ktp,
+            'has_foto_ktp' => !empty($user->foto_ktp),
+        ]);
+    }
+
+    public function uploadKtp(Request $request)
+    {
+        $data = $request->validate([
+            'nik' => ['required', 'digits:16'],
+            'foto_ktp' => [
+                'required',
+                'image',
+                'mimes:jpg,jpeg,png,webp',
+                'max:5120',
+            ],
+        ], [
+            'nik.required' => 'Nomor NIK wajib diisi.',
+            'nik.digits' => 'Nomor NIK harus terdiri dari 16 digit angka.',
+            'foto_ktp.required' => 'Foto KTP wajib diunggah.',
+            'foto_ktp.image' => 'File KTP harus berupa gambar.',
+            'foto_ktp.mimes' => 'Format foto KTP harus JPG, PNG, atau WEBP.',
+            'foto_ktp.max' => 'Ukuran foto KTP maksimal 5 MB.',
+        ]);
+
+        $user = $request->user();
+
+        if ($user->status_verifikasi_ktp === 'terverifikasi') {
+            return response()->json([
+                'message' => 'Akun Anda sudah terverifikasi KTP.',
+            ], 422);
+        }
+
+        $path = $request->file('foto_ktp')->store('ktp', 'local');
+
+        if ($user->foto_ktp) {
+            Storage::disk('local')->delete($user->foto_ktp);
+        }
+
+        $user->nik = $data['nik'];
+        $user->foto_ktp = $path;
+        $user->status_verifikasi_ktp = 'menunggu';
+        $user->alasan_penolakan_ktp = null;
+        $user->save();
+
+        return response()->json([
+            'message' => 'Dokumen KTP berhasil dikirim dan sedang menunggu verifikasi.',
+            'user' => $user->fresh(),
+        ]);
+    }
 }

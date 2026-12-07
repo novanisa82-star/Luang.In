@@ -22,6 +22,7 @@ class LamaranController extends Controller
                 return [
                     'id' => $item->id,
                     'pekerjaan_id' => $item->pekerjaan_id,
+                    'pt_id' => $pekerjaan?->user_id,
                     'posisi' => $pekerjaan?->judul ?? 'Pekerjaan',
                     'perusahaan' => $pekerjaan?->user?->name
                         ?? 'Perusahaan',
