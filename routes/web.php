@@ -34,6 +34,7 @@ Route::match(['get', 'post'], '/logout', [AuthController::class, 'logout'])->nam
 
 // Rute Pendaftaran Mitra Perusahaan (Admin PT)
 Route::get('/register/pt', [AuthController::class, 'showRegisterPtForm'])->name('register.pt');
+Route::get('/register/pt/captcha', [AuthController::class, 'refreshPtCaptcha'])->name('register.pt.captcha');
 Route::post('/register/pt', [AuthController::class, 'registerPt'])->name('register.pt.process');
 
 // Rute Dashboard Admin & Perusahaan (Diproteksi Middleware admin.auth)

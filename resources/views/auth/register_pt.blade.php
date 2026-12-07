@@ -176,6 +176,46 @@
                 </div>
             </div>
 
+            <!-- Verifikasi Keamanan (CAPTCHA) -->
+            <div class="p-4 rounded-2xl bg-gradient-to-br from-[#faf8ff] to-white border border-purple-200/80 shadow-xs space-y-3">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-[#6b21a8] text-[18px]">verified_user</span>
+                        <span class="text-xs font-extrabold text-gray-800">Verifikasi Keamanan</span>
+                    </div>
+                    <span class="px-2.5 py-0.5 rounded-full bg-purple-100 text-[#6b21a8] text-[10px] font-bold tracking-wide">
+                        Anti-Bot
+                    </span>
+                </div>
+
+                <div class="flex items-center gap-2.5">
+                    <div class="flex-1 h-12 rounded-xl border border-gray-200 bg-white overflow-hidden relative flex items-center justify-center shadow-2xs">
+                        <canvas id="pt-captcha-canvas" width="220" height="48" class="w-full h-full"></canvas>
+                    </div>
+                    <button type="button" id="btn-refresh-captcha" onclick="refreshPtCaptcha()" title="Ganti Kode Baru"
+                            class="w-12 h-12 rounded-xl bg-purple-50 hover:bg-purple-100 border border-purple-200 text-[#6b21a8] flex items-center justify-center transition shrink-0">
+                        <span id="icon-refresh-captcha" class="material-symbols-outlined text-[20px] transition-transform duration-300">refresh</span>
+                    </button>
+                </div>
+
+                <div>
+                    <div class="relative flex items-center">
+                        <span class="material-symbols-outlined text-[#6b21a8] text-[18px] absolute left-3.5">security</span>
+                        <input type="text" name="captcha" id="input-captcha" maxlength="5" required
+                               autocomplete="off"
+                               oninput="this.value = this.value.toUpperCase()"
+                               placeholder="Ketik 5 kode di atas"
+                               class="w-full pl-10 pr-4 py-2.5 rounded-xl border {{ $errors->has('captcha') ? 'border-red-400 bg-red-50/40' : 'border-gray-200 bg-white' }} text-sm font-bold tracking-[0.25em] uppercase text-gray-800 placeholder:tracking-normal placeholder:font-normal placeholder:text-gray-400 focus:outline-none focus:border-[#6b21a8] focus:ring-2 focus:ring-purple-100 transition">
+                    </div>
+                    @error('captcha')
+                        <p class="text-[11px] text-red-600 font-semibold mt-1.5 flex items-center gap-1">
+                            <span class="material-symbols-outlined text-[14px]">error</span>
+                            {{ $message }}
+                        </p>
+                    @enderror
+                </div>
+            </div>
+
             <!-- Tombol Submit -->
             <button type="submit"
                     class="w-full mt-2 py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#6b21a8] to-[#7c3aed] hover:from-[#581c87] hover:to-[#6b21a8] text-white font-bold text-sm shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center gap-2 group">
@@ -225,6 +265,82 @@
                 icon.innerText = 'visibility';
             }
         }
+
+        function drawPtCaptcha(code) {
+            const canvas = document.getElementById('pt-captcha-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width;
+            const h = canvas.height;
+
+            // Background gradasi lembut
+            const grad = ctx.createLinearGradient(0, 0, w, h);
+            grad.addColorStop(0, '#f3eeff');
+            grad.addColorStop(0.5, '#ffffff');
+            grad.addColorStop(1, '#f5f0ff');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, w, h);
+
+            // Garis lengkung pengacak halus
+            for (let i = 0; i < 4; i++) {
+                ctx.beginPath();
+                ctx.strokeStyle = 'rgba(107, 33, 168, 0.18)';
+                ctx.lineWidth = 1.3;
+                ctx.moveTo(0, Math.random() * h);
+                ctx.quadraticCurveTo(w * 0.5, Math.random() * h, w, Math.random() * h);
+                ctx.stroke();
+            }
+
+            // Titik noise halus
+            for (let i = 0; i < 28; i++) {
+                ctx.fillStyle = 'rgba(124, 58, 237, ' + (0.12 + Math.random() * 0.18) + ')';
+                ctx.beginPath();
+                ctx.arc(Math.random() * w, Math.random() * h, 1 + Math.random() * 1.2, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Gambar tiap karakter dengan rotasi & warna kontras
+            const colors = ['#5b21b6', '#7c3aed', '#1e1e2d', '#6d28d9', '#4c1d95'];
+            const step = w / (code.length + 1);
+            for (let i = 0; i < code.length; i++) {
+                const ch = code[i];
+                const angle = (Math.random() - 0.5) * 0.36;
+                const yOffset = (Math.random() - 0.5) * 7;
+
+                ctx.save();
+                ctx.translate(step * (i + 1), (h / 2) + yOffset);
+                ctx.rotate(angle);
+                ctx.font = '900 22px Inter, system-ui, sans-serif';
+                ctx.fillStyle = colors[i % colors.length];
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(ch, 0, 0);
+                ctx.restore();
+            }
+        }
+
+        async function refreshPtCaptcha() {
+            const icon = document.getElementById('icon-refresh-captcha');
+            if (icon) icon.classList.add('rotate-180');
+            try {
+                const res = await fetch("{{ route('register.pt.captcha') }}");
+                const data = await res.json();
+                if (data.captcha_code) {
+                    drawPtCaptcha(data.captcha_code);
+                    document.getElementById('input-captcha').value = '';
+                }
+            } catch (e) {
+                console.error('Gagal memuat CAPTCHA baru', e);
+            } finally {
+                setTimeout(() => {
+                    if (icon) icon.classList.remove('rotate-180');
+                }, 300);
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            drawPtCaptcha("{{ $captchaCode ?? '' }}");
+        });
     </script>
 </body>
 

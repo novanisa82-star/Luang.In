@@ -13,6 +13,8 @@ Route::get('/test', function () {
 });
 
 Route::prefix('mobile')->group(function () {
+    Route::get('/captcha', [MobileAuthController::class, 'generateCaptcha']);
+    Route::post('/verify-captcha', [MobileAuthController::class, 'verifyCaptchaEndpoint']);
     Route::post('/register', [MobileAuthController::class, 'register']);
 
     Route::post('/complete-registration', [MobileAuthController::class, 'completeRegistration']);

@@ -18,12 +18,34 @@ class AuthController extends Controller
         return view('auth.login');
     }
 
+    private function generateWebCaptcha(): string
+    {
+        $chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        $code = '';
+        for ($i = 0; $i < 5; $i++) {
+            $code .= $chars[random_int(0, strlen($chars) - 1)];
+        }
+        session(['pt_captcha_code' => $code]);
+        return $code;
+    }
+
     /**
      * Tampilkan formulir pendaftaran akun Admin PT
      */
     public function showRegisterPtForm()
     {
-        return view('auth.register_pt');
+        $captchaCode = $this->generateWebCaptcha();
+        return view('auth.register_pt', compact('captchaCode'));
+    }
+
+    /**
+     * Refresh kode CAPTCHA untuk pendaftaran PT via AJAX
+     */
+    public function refreshPtCaptcha()
+    {
+        return response()->json([
+            'captcha_code' => $this->generateWebCaptcha(),
+        ]);
     }
 
     /**
@@ -37,6 +59,7 @@ class AuthController extends Controller
             'whatsapp' => 'required|string|max:20|unique:users,whatsapp',
             'domisili' => 'required|string|max:255',
             'password' => 'required|string|min:6|confirmed',
+            'captcha' => 'required|string',
         ], [
             'name.required' => 'Nama perusahaan / PT wajib diisi.',
             'email.required' => 'Alamat email wajib diisi.',
@@ -46,7 +69,18 @@ class AuthController extends Controller
             'domisili.required' => 'Kota atau domisili perusahaan wajib diisi.',
             'password.min' => 'Password minimal terdiri dari 6 karakter.',
             'password.confirmed' => 'Konfirmasi password tidak cocok.',
+            'captcha.required' => 'Kode verifikasi keamanan (CAPTCHA) wajib diisi.',
         ]);
+
+        $expectedCaptcha = (string) session('pt_captcha_code', '');
+        if ($expectedCaptcha === '' || strtoupper(trim($request->captcha)) !== strtoupper($expectedCaptcha)) {
+            $this->generateWebCaptcha();
+            return back()->withInput($request->except('password', 'password_confirmation', 'captcha'))->withErrors([
+                'captcha' => 'Kode verifikasi keamanan (CAPTCHA) tidak sesuai. Silakan coba lagi.',
+            ]);
+        }
+
+        session()->forget('pt_captcha_code');
 
         User::create([
             'name' => $request->name,
