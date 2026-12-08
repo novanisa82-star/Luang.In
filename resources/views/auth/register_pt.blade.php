@@ -2,396 +2,543 @@
 <html lang="id">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daftar Mitra Perusahaan (Admin PT) - Luang.In</title>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Daftar Mitra PT / UMKM | Luang.In</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0..1,0" rel="stylesheet" />
     <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
             theme: {
                 extend: {
+                    colors: {
+                        brand: {
+                            DEFAULT: '#4E56C0',
+                            hover: '#3F46A6',
+                            soft: '#EEF0FB',
+                        }
+                    },
                     fontFamily: {
-                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
                     }
                 }
             }
         }
     </script>
+    <style>
+        a[href], button:not(:disabled), label[for], label.cursor-pointer {
+            cursor: pointer;
+        }
+        button:disabled {
+            cursor: not-allowed;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
 </head>
 
-<body class="bg-[#fcf9f8] font-sans antialiased text-gray-800 min-h-screen flex items-center justify-center p-4 sm:p-6">
-    <div class="w-full max-w-2xl bg-white rounded-3xl shadow-[0_4px_24px_rgba(0,0,0,0.04)] border border-gray-100 p-6 sm:p-10 my-8"
-         data-aos="zoom-in-up" data-aos-duration="700">
+<body class="bg-[#F8FAFC] font-sans antialiased text-slate-900 min-h-screen flex flex-col justify-between p-4 sm:p-6">
 
-        <!-- Logo & Header -->
-        <div class="text-center mb-6">
-            <a href="/" class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-[#6b21a8] text-white shadow-md mb-4 hover:scale-105 transition-transform">
-                <span class="material-symbols-outlined text-[28px]">domain</span>
-            </a>
-            <h1 class="text-2xl sm:text-3xl font-extrabold text-gray-900 tracking-tight">
-                Pendaftaran Mitra Perusahaan
-            </h1>
-            <p class="text-xs sm:text-sm text-gray-500 mt-1.5">
-                Lengkapi 3 langkah verifikasi untuk menjaga keamanan & kepercayaan pencari kerja
-            </p>
-        </div>
+    <header class="max-w-5xl w-full mx-auto pt-2 pb-4 flex items-center justify-between">
+        <a href="/" class="inline-flex items-center gap-2 min-h-[44px] text-slate-900 font-extrabold text-lg tracking-tight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4E56C0] rounded-lg px-1">
+            <span class="w-8 h-8 rounded-lg bg-[#4E56C0] text-white flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">work</span>
+            </span>
+            <span>Luang<span class="text-[#4E56C0]">.In</span></span>
+        </a>
+        <a href="/" class="min-h-[44px] px-3 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#4E56C0] inline-flex items-center gap-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4E56C0]">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+            <span>Beranda</span>
+        </a>
+    </header>
 
-        <!-- Stepper Indicator -->
-        <div class="mb-8">
-            <div class="flex items-center justify-between relative">
-                <div class="absolute left-0 right-0 top-5 h-0.5 bg-gray-200 -z-0 mx-8"></div>
-                <div id="progressBar" class="absolute left-0 top-5 h-0.5 bg-[#6b21a8] -z-0 mx-8 transition-all duration-300" style="width: 0%;"></div>
-
-                <!-- Step 1 -->
-                <button type="button" onclick="goToStep(1)" class="relative z-10 flex flex-col items-center gap-1.5 focus:outline-none">
-                    <div id="stepBadge1" class="w-10 h-10 rounded-full flex items-center justify-center font-extrabold text-sm bg-[#6b21a8] text-white shadow-sm ring-4 ring-purple-100 transition">1</div>
-                    <span id="stepLabel1" class="text-[11px] font-bold text-[#6b21a8]">Data PIC</span>
-                </button>
-
-                <!-- Step 2 -->
-                <button type="button" onclick="goToStep(2)" class="relative z-10 flex flex-col items-center gap-1.5 focus:outline-none">
-                    <div id="stepBadge2" class="w-10 h-10 rounded-full flex items-center justify-center font-extrabold text-sm bg-gray-100 text-gray-500 border border-gray-200 transition">2</div>
-                    <span id="stepLabel2" class="text-[11px] font-semibold text-gray-400">Profil Usaha</span>
-                </button>
-
-                <!-- Step 3 -->
-                <button type="button" onclick="goToStep(3)" class="relative z-10 flex flex-col items-center gap-1.5 focus:outline-none">
-                    <div id="stepBadge3" class="w-10 h-10 rounded-full flex items-center justify-center font-extrabold text-sm bg-gray-100 text-gray-500 border border-gray-200 transition">3</div>
-                    <span id="stepLabel3" class="text-[11px] font-semibold text-gray-400">Verifikasi</span>
-                </button>
-            </div>
-        </div>
-
-        <!-- Notifikasi Error Validasi Server -->
-        @if ($errors->any())
-            <div class="mb-6 p-4 rounded-2xl bg-red-50 border border-red-200 text-red-700 text-xs sm:text-sm shadow-sm flex items-start gap-2.5">
-                <span class="material-symbols-outlined text-[20px] text-red-500 shrink-0 mt-0.5">error</span>
-                <div class="space-y-1">
-                    <p class="font-bold">Mohon periksa kembali data berikut:</p>
-                    <ul class="list-disc list-inside space-y-0.5">
-                        @foreach ($errors->all() as $error)
-                            <li>{{ $error }}</li>
-                        @endforeach
-                    </ul>
+    <main class="w-full max-w-5xl mx-auto my-auto">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12" data-aos="fade-up">
+            <!-- Panel Info Kiri -->
+            <aside class="lg:col-span-4 bg-[#4E56C0] text-white p-6 sm:p-8 flex flex-col justify-between space-y-6">
+                <div class="space-y-3">
+                    <span class="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-white/15">
+                        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">add_business</span>
+                    </span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight leading-snug">
+                        Pendaftaran Mitra PT &amp; UMKM
+                    </h2>
+                    <p class="text-xs sm:text-sm text-[#EEF0FB] leading-relaxed">
+                        Kami memverifikasi identitas setiap mitra usaha agar pencari kerja merasa aman saat melamar.
+                    </p>
                 </div>
-            </div>
-        @endif
 
-        <!-- Notifikasi Error Client-side per Step -->
-        <div id="stepAlert" class="hidden mb-5 p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-800 text-xs sm:text-sm flex items-center gap-2.5">
-            <span class="material-symbols-outlined text-[20px] text-amber-600 shrink-0">warning</span>
-            <span id="stepAlertText" class="font-semibold"></span>
-        </div>
-
-        <!-- Form Pendaftaran PT (Multipart untuk Upload Dokumen) -->
-        <form id="registerPtForm" action="{{ route('register.pt.process') }}" method="POST" enctype="multipart/form-data" class="space-y-5">
-            @csrf
-
-            <!-- ==================== STEP 1: DATA PIC & AKUN ==================== -->
-            <div id="step1" class="space-y-4">
-                <div class="p-3.5 rounded-2xl bg-[#f5f3ff] border border-purple-100 text-xs text-gray-700 flex items-start gap-2.5">
-                    <span class="material-symbols-outlined text-[#7c3aed] text-[20px] shrink-0 mt-0.5">badge</span>
-                    <div>
-                        <strong class="font-bold text-gray-900">Langkah 1 — Data Penanggung Jawab (PIC):</strong>
-                        Isi identitas HRD / Pemilik Usaha yang akan mengelola akun perusahaan.
+                <div class="space-y-3 pt-4 border-t border-white/20 text-xs sm:text-sm text-[#EEF0FB]">
+                    <div class="flex items-start gap-2.5">
+                        <span class="font-bold text-white shrink-0">01</span>
+                        <span>Isi data penanggung jawab (PIC) dan akun masuk.</span>
+                    </div>
+                    <div class="flex items-start gap-2.5">
+                        <span class="font-bold text-white shrink-0">02</span>
+                        <span>Pilih skala usaha PT/CV atau UMKM beserta alamat operasional.</span>
+                    </div>
+                    <div class="flex items-start gap-2.5">
+                        <span class="font-bold text-white shrink-0">03</span>
+                        <span>Unggah dokumen legalitas untuk diperiksa Superadmin.</span>
                     </div>
                 </div>
+            </aside>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-xs sm:text-sm font-bold text-gray-800 mb-1.5">
-                            Nama Lengkap PIC / HRD <span class="text-red-500">*</span>
-                        </label>
-                        <div class="relative">
-                            <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-[20px]">person</span>
-                            <input type="text" id="nama_pic" name="nama_pic" value="{{ old('nama_pic') }}" required
-                                   placeholder="contoh: Budi Santoso"
-                                   class="w-full pl-11 pr-4 py-3 rounded-xl bg-gray-50 border border-gray-200 text-sm text-gray-900 placeholder-gray-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-200 focus:border-purple-600 transition">
+            <!-- Panel Form Kanan -->
+            <div class="lg:col-span-8 p-5 sm:p-8">
+                <div class="mb-6">
+                    <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">
+                        Daftar Mitra PT / UMKM
+                    </h1>
+                    <p class="text-sm text-slate-600 mt-1">
+                        Lengkapi 3 langkah di bawah ini untuk mengajukan verifikasi akun mitra.
+                    </p>
+                </div>
+
+                <!-- Stepper Indicator -->
+                <nav aria-label="Tahapan pendaftaran" class="mb-7">
+                    <div class="grid grid-cols-3 gap-2 relative">
+                        <div class="hidden sm:block absolute left-12 right-12 top-5 h-0.5 bg-slate-200 z-0"></div>
+                        <div id="progressBar" class="hidden sm:block absolute left-12 top-5 h-0.5 bg-[#4E56C0] z-0 transition-all duration-200" style="width: 0%;"></div>
+
+                        <button type="button" id="stepBtn1" onclick="goToStep(1)"
+                                class="relative z-10 min-h-[44px] flex flex-col items-center gap-1.5 rounded-lg py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4E56C0]">
+                            <span id="stepBadge1" class="w-9 h-9 rounded-full flex items-center justify-center font-bold text-sm bg-[#4E56C0] text-white transition-colors">1</span>
+                            <span id="stepLabel1" class="text-xs font-bold text-[#4E56C0]">Data PIC</span>
+                        </button>
+
+                        <button type="button" id="stepBtn2" onclick="goToStep(2)"
+                                class="relative z-10 min-h-[44px] flex flex-col items-center gap-1.5 rounded-lg py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4E56C0]">
+                            <span id="stepBadge2" class="w-9 h-9 rounded-full flex items-center justify-center font-bold text-sm bg-slate-100 text-slate-600 border border-slate-300 transition-colors">2</span>
+                            <span id="stepLabel2" class="text-xs font-semibold text-slate-500">Profil Usaha</span>
+                        </button>
+
+                        <button type="button" id="stepBtn3" onclick="goToStep(3)"
+                                class="relative z-10 min-h-[44px] flex flex-col items-center gap-1.5 rounded-lg py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4E56C0]">
+                            <span id="stepBadge3" class="w-9 h-9 rounded-full flex items-center justify-center font-bold text-sm bg-slate-100 text-slate-600 border border-slate-300 transition-colors">3</span>
+                            <span id="stepLabel3" class="text-xs font-semibold text-slate-500">Dokumen</span>
+                        </button>
+                    </div>
+                </nav>
+
+                <!-- Notifikasi Error Validasi Server -->
+                @if ($errors->any())
+                    <div role="alert" class="mb-5 p-4 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs sm:text-sm flex items-start gap-2.5">
+                        <span class="material-symbols-outlined text-[20px] text-red-600 shrink-0 mt-0.5" aria-hidden="true">error</span>
+                        <div class="space-y-1">
+                            <p class="font-bold">Periksa kembali data pendaftaran berikut:</p>
+                            <ul class="list-disc list-inside space-y-0.5">
+                                @foreach ($errors->all() as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
                         </div>
                     </div>
+                @endif
 
-                    <div>
-                        <label class="block text-xs sm:text-sm font-bold text-gray-800 mb-1.5">
-                            Jabatan di Perusahaan <span class="text-red-500">*</span>
-                        </label>
-                        <div class="relative">
-                            <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-[20px]">work</span>
-                            <input type="text" id="jabatan_pic" name="jabatan_pic" value="{{ old('jabatan_pic') }}" required
-                                   placeholder="contoh: HRD / Owner / Manager"
-                                   class="w-full pl-11 pr-4 py-3 rounded-xl bg-gray-50 border border-gray-200 text-sm text-gray-900 placeholder-gray-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-200 focus:border-purple-600 transition">
+                <!-- Notifikasi Error Client-side per Step -->
+                <div id="stepAlert" role="alert" class="hidden mb-5 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs sm:text-sm flex items-center gap-2.5">
+                    <span class="material-symbols-outlined text-[20px] text-amber-700 shrink-0" aria-hidden="true">warning</span>
+                    <span id="stepAlertText" class="font-semibold"></span>
+                </div>
+
+                <!-- Form Pendaftaran PT / UMKM -->
+                <form id="registerPtForm" action="{{ route('register.pt.process') }}" method="POST" enctype="multipart/form-data" novalidate class="space-y-5">
+                    @csrf
+
+                    <!-- STEP 1: DATA PIC & AKUN -->
+                    <div id="step1" class="space-y-4">
+                        <div class="p-3.5 rounded-xl bg-[#EEF0FB] border border-[#D5D8F5] text-xs sm:text-sm text-slate-800 flex items-start gap-2.5">
+                            <span class="material-symbols-outlined text-[#4E56C0] text-[20px] shrink-0 mt-0.5" aria-hidden="true">badge</span>
+                            <div>
+                                <strong class="font-bold text-slate-900">Langkah 1: Data Penanggung Jawab (PIC).</strong>
+                                Isi identitas HRD atau pemilik usaha yang mengelola akun ini.
+                            </div>
                         </div>
-                    </div>
-                </div>
 
-                <div>
-                    <label class="block text-xs sm:text-sm font-bold text-gray-800 mb-1.5">
-                        Email Perusahaan / PIC <span class="text-red-500">*</span>
-                    </label>
-                    <div class="relative">
-                        <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-[20px]">mail</span>
-                        <input type="email" id="email" name="email" value="{{ old('email') }}" required
-                               placeholder="hrd@perusahaan.co.id"
-                               class="w-full pl-11 pr-4 py-3 rounded-xl bg-gray-50 border border-gray-200 text-sm text-gray-900 placeholder-gray-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-200 focus:border-purple-600 transition">
-                    </div>
-                    <p class="text-[11px] text-gray-400 mt-1">Disarankan menggunakan email domain resmi perusahaan jika tersedia.</p>
-                </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="nama_pic" class="block text-xs sm:text-sm font-semibold text-slate-800 mb-1.5">
+                                    Nama Lengkap PIC / HRD <span class="text-red-600">*</span>
+                                </label>
+                                <div class="relative">
+                                    <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]" aria-hidden="true">person</span>
+                                    <input type="text" id="nama_pic" name="nama_pic" value="{{ old('nama_pic') }}" required
+                                           placeholder="Nama lengkap penanggung jawab"
+                                           class="w-full min-h-[44px] pl-10 pr-4 py-2.5 rounded-lg bg-white border border-slate-300 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#4E56C0] focus:border-[#4E56C0] transition-colors" />
+                                </div>
+                            </div>
 
-                <div>
-                    <label class="block text-xs sm:text-sm font-bold text-gray-800 mb-1.5">
-                        Nomor WhatsApp Aktif <span class="text-red-500">*</span>
-                    </label>
-                    <div class="relative">
-                        <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-[20px]">chat</span>
-                        <input type="text" id="whatsapp" name="whatsapp" value="{{ old('whatsapp') }}" required
-                               placeholder="08xxxxxxxxxx atau 628xxxxxxxxxx"
-                               class="w-full pl-11 pr-4 py-3 rounded-xl bg-gray-50 border border-gray-200 text-sm text-gray-900 placeholder-gray-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-200 focus:border-purple-600 transition">
-                    </div>
-                </div>
+                            <div>
+                                <label for="jabatan_pic" class="block text-xs sm:text-sm font-semibold text-slate-800 mb-1.5">
+                                    Jabatan di Usaha <span class="text-red-600">*</span>
+                                </label>
+                                <div class="relative">
+                                    <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]" aria-hidden="true">work</span>
+                                    <input type="text" id="jabatan_pic" name="jabatan_pic" value="{{ old('jabatan_pic') }}" required
+                                           placeholder="HRD, Owner, atau Manager"
+                                           class="w-full min-h-[44px] pl-10 pr-4 py-2.5 rounded-lg bg-white border border-slate-300 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#4E56C0] focus:border-[#4E56C0] transition-colors" />
+                                </div>
+                            </div>
+                        </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-xs sm:text-sm font-bold text-gray-800 mb-1.5">
-                            Password <span class="text-red-500">*</span>
-                        </label>
-                        <div class="relative">
-                            <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-[20px]">lock</span>
-                            <input type="password" id="regPassword" name="password" required minlength="6"
-                                   placeholder="Min. 6 karakter"
-                                   class="w-full pl-11 pr-11 py-3 rounded-xl bg-gray-50 border border-gray-200 text-sm text-gray-900 placeholder-gray-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-200 focus:border-purple-600 transition">
-                            <button type="button" onclick="togglePassword('regPassword', 'regPasswordIcon')"
-                                    class="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700 transition focus:outline-none p-0.5">
-                                <span id="regPasswordIcon" class="material-symbols-outlined text-[20px]">visibility</span>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="email" class="block text-xs sm:text-sm font-semibold text-slate-800 mb-1.5">
+                                    Email Perusahaan / PIC <span class="text-red-600">*</span>
+                                </label>
+                                <div class="relative">
+                                    <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]" aria-hidden="true">mail</span>
+                                    <input type="email" id="email" name="email" value="{{ old('email') }}" required autocomplete="email"
+                                           placeholder="email@perusahaan.co.id"
+                                           class="w-full min-h-[44px] pl-10 pr-4 py-2.5 rounded-lg bg-white border border-slate-300 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#4E56C0] focus:border-[#4E56C0] transition-colors" />
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="whatsapp" class="block text-xs sm:text-sm font-semibold text-slate-800 mb-1.5">
+                                    Nomor WhatsApp Aktif <span class="text-red-600">*</span>
+                                </label>
+                                <div class="relative">
+                                    <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]" aria-hidden="true">chat</span>
+                                    <input type="text" id="whatsapp" name="whatsapp" value="{{ old('whatsapp') }}" required
+                                           placeholder="08xxxxxxxxxx atau 628xxxxxxxxxx"
+                                           class="w-full min-h-[44px] pl-10 pr-4 py-2.5 rounded-lg bg-white border border-slate-300 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#4E56C0] focus:border-[#4E56C0] transition-colors" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="regPassword" class="block text-xs sm:text-sm font-semibold text-slate-800 mb-1.5">
+                                    Password <span class="text-red-600">*</span>
+                                </label>
+                                <div class="relative">
+                                    <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]" aria-hidden="true">lock</span>
+                                    <input type="password" id="regPassword" name="password" required minlength="6" autocomplete="new-password"
+                                           placeholder="Minimal 6 karakter"
+                                           class="w-full min-h-[44px] pl-10 pr-12 py-2.5 rounded-lg bg-white border border-slate-300 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#4E56C0] focus:border-[#4E56C0] transition-colors" />
+                                    <button type="button" onclick="togglePassword('regPassword', 'regPasswordIcon')"
+                                            aria-label="Tampilkan atau sembunyikan password"
+                                            class="absolute right-1 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] text-slate-500 hover:text-slate-800 flex items-center justify-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4E56C0]">
+                                        <span id="regPasswordIcon" class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="regPasswordConfirm" class="block text-xs sm:text-sm font-semibold text-slate-800 mb-1.5">
+                                    Konfirmasi Password <span class="text-red-600">*</span>
+                                </label>
+                                <div class="relative">
+                                    <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]" aria-hidden="true">lock_reset</span>
+                                    <input type="password" id="regPasswordConfirm" name="password_confirmation" required minlength="6" autocomplete="new-password"
+                                           placeholder="Ulangi password"
+                                           class="w-full min-h-[44px] pl-10 pr-12 py-2.5 rounded-lg bg-white border border-slate-300 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#4E56C0] focus:border-[#4E56C0] transition-colors" />
+                                    <button type="button" onclick="togglePassword('regPasswordConfirm', 'regPasswordConfirmIcon')"
+                                            aria-label="Tampilkan atau sembunyikan konfirmasi password"
+                                            class="absolute right-1 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] text-slate-500 hover:text-slate-800 flex items-center justify-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4E56C0]">
+                                        <span id="regPasswordConfirmIcon" class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-2">
+                            <button type="button" onclick="nextStep(1)"
+                                    class="w-full min-h-[44px] py-3 px-4 rounded-lg bg-[#4E56C0] hover:bg-[#3F46A6] text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4E56C0] focus-visible:ring-offset-2">
+                                <span>Lanjut ke Profil Usaha</span>
+                                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
                             </button>
                         </div>
                     </div>
 
-                    <div>
-                        <label class="block text-xs sm:text-sm font-bold text-gray-800 mb-1.5">
-                            Konfirmasi Password <span class="text-red-500">*</span>
-                        </label>
-                        <div class="relative">
-                            <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-[20px]">lock_reset</span>
-                            <input type="password" id="regPasswordConfirm" name="password_confirmation" required minlength="6"
-                                   placeholder="Ulangi password"
-                                   class="w-full pl-11 pr-11 py-3 rounded-xl bg-gray-50 border border-gray-200 text-sm text-gray-900 placeholder-gray-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-200 focus:border-purple-600 transition">
-                            <button type="button" onclick="togglePassword('regPasswordConfirm', 'regPasswordConfirmIcon')"
-                                    class="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700 transition focus:outline-none p-0.5">
-                                <span id="regPasswordConfirmIcon" class="material-symbols-outlined text-[20px]">visibility</span>
+                    <!-- STEP 2: PROFIL USAHA -->
+                    <div id="step2" class="hidden space-y-4">
+                        <div class="p-3.5 rounded-xl bg-[#EEF0FB] border border-[#D5D8F5] text-xs sm:text-sm text-slate-800 flex items-start gap-2.5">
+                            <span class="material-symbols-outlined text-[#4E56C0] text-[20px] shrink-0 mt-0.5" aria-hidden="true">storefront</span>
+                            <div>
+                                <strong class="font-bold text-slate-900">Langkah 2: Profil Usaha.</strong>
+                                Pilih kategori usaha agar syarat dokumen menyesuaikan skala bisnis Anda.
+                            </div>
+                        </div>
+
+                        <fieldset>
+                            <legend class="block text-xs sm:text-sm font-semibold text-slate-800 mb-2">
+                                Kategori Usaha <span class="text-red-600">*</span>
+                            </legend>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <label class="cursor-pointer block">
+                                    <input type="radio" name="kategori_usaha" value="pt_cv" class="peer sr-only"
+                                           {{ old('kategori_usaha', 'pt_cv') === 'pt_cv' ? 'checked' : '' }}
+                                           onchange="updateKategoriUI()" />
+                                    <div class="min-h-[44px] p-4 rounded-xl border-2 border-slate-200 bg-[#F8FAFC] peer-checked:border-[#4E56C0] peer-checked:bg-[#EEF0FB] peer-focus-visible:ring-2 peer-focus-visible:ring-[#4E56C0] transition-colors flex items-start gap-3">
+                                        <span class="material-symbols-outlined text-[#4E56C0] text-[22px] mt-0.5" aria-hidden="true">corporate_fare</span>
+                                        <div>
+                                            <span class="block text-sm font-bold text-slate-900">Perusahaan (PT / CV)</span>
+                                            <span class="block text-xs text-slate-600 mt-0.5">Badan usaha resmi dengan NIB/NPWP</span>
+                                        </div>
+                                    </div>
+                                </label>
+
+                                <label class="cursor-pointer block">
+                                    <input type="radio" name="kategori_usaha" value="umkm" class="peer sr-only"
+                                           {{ old('kategori_usaha') === 'umkm' ? 'checked' : '' }}
+                                           onchange="updateKategoriUI()" />
+                                    <div class="min-h-[44px] p-4 rounded-xl border-2 border-slate-200 bg-[#F8FAFC] peer-checked:border-[#4E56C0] peer-checked:bg-[#EEF0FB] peer-focus-visible:ring-2 peer-focus-visible:ring-[#4E56C0] transition-colors flex items-start gap-3">
+                                        <span class="material-symbols-outlined text-[#4E56C0] text-[22px] mt-0.5" aria-hidden="true">store</span>
+                                        <div>
+                                            <span class="block text-sm font-bold text-slate-900">UMKM / Perorangan</span>
+                                            <span class="block text-xs text-slate-600 mt-0.5">Toko, kafe, resto, atau usaha lokal</span>
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+                        </fieldset>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="name" class="block text-xs sm:text-sm font-semibold text-slate-800 mb-1.5">
+                                    Nama Perusahaan / Usaha <span class="text-red-600">*</span>
+                                </label>
+                                <div class="relative">
+                                    <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]" aria-hidden="true">domain</span>
+                                    <input type="text" id="name" name="name" value="{{ old('name') }}" required
+                                           placeholder="Nama resmi PT, CV, atau UMKM"
+                                           class="w-full min-h-[44px] pl-10 pr-4 py-2.5 rounded-lg bg-white border border-slate-300 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#4E56C0] focus:border-[#4E56C0] transition-colors" />
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="domisili" class="block text-xs sm:text-sm font-semibold text-slate-800 mb-1.5">
+                                    Kota / Domisili Operasional <span class="text-red-600">*</span>
+                                </label>
+                                <div class="relative">
+                                    <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]" aria-hidden="true">location_city</span>
+                                    <input type="text" id="domisili" name="domisili" value="{{ old('domisili') }}" required
+                                           placeholder="Kota atau kabupaten operasional"
+                                           class="w-full min-h-[44px] pl-10 pr-4 py-2.5 rounded-lg bg-white border border-slate-300 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#4E56C0] focus:border-[#4E56C0] transition-colors" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="alamat_lengkap" class="block text-xs sm:text-sm font-semibold text-slate-800 mb-1.5">
+                                Alamat Lengkap Kantor / Tempat Usaha <span class="text-red-600">*</span>
+                            </label>
+                            <div class="relative">
+                                <span class="material-symbols-outlined absolute left-3.5 top-3 text-slate-400 text-[18px]" aria-hidden="true">location_on</span>
+                                <textarea id="alamat_lengkap" name="alamat_lengkap" rows="2" required
+                                          placeholder="Nama jalan, nomor bangunan, kecamatan, kota"
+                                          class="w-full min-h-[44px] pl-10 pr-4 py-2.5 rounded-lg bg-white border border-slate-300 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#4E56C0] focus:border-[#4E56C0] transition-colors">{{ old('alamat_lengkap') }}</textarea>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="website_sosmed" class="block text-xs sm:text-sm font-semibold text-slate-800 mb-1.5">
+                                Website / Instagram / Google Maps Usaha <span class="text-slate-500 font-normal">(Opsional)</span>
+                            </label>
+                            <div class="relative">
+                                <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]" aria-hidden="true">language</span>
+                                <input type="text" id="website_sosmed" name="website_sosmed" value="{{ old('website_sosmed') }}"
+                                       placeholder="Tautan situs atau akun media sosial usaha"
+                                       class="w-full min-h-[44px] pl-10 pr-4 py-2.5 rounded-lg bg-white border border-slate-300 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#4E56C0] focus:border-[#4E56C0] transition-colors" />
+                            </div>
+                        </div>
+
+                        <div class="pt-2 flex flex-col-reverse sm:flex-row gap-3">
+                            <button type="button" onclick="goToStep(1)"
+                                    class="w-full sm:w-1/3 min-h-[44px] py-3 px-4 rounded-lg bg-white hover:bg-[#F8FAFC] border border-slate-300 text-slate-700 font-semibold text-sm transition-colors flex items-center justify-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4E56C0]">
+                                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+                                <span>Kembali</span>
+                            </button>
+                            <button type="button" onclick="nextStep(2)"
+                                    class="w-full sm:w-2/3 min-h-[44px] py-3 px-4 rounded-lg bg-[#4E56C0] hover:bg-[#3F46A6] text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4E56C0] focus-visible:ring-offset-2">
+                                <span>Lanjut ke Dokumen</span>
+                                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
                             </button>
                         </div>
                     </div>
-                </div>
 
-                <div class="pt-2">
-                    <button type="button" onclick="nextStep(1)"
-                            class="w-full py-3.5 px-4 rounded-xl bg-[#6b21a8] hover:bg-[#581c87] text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
-                        <span>Lanjut ke Profil Perusahaan</span>
-                        <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
-                    </button>
-                </div>
-            </div>
-
-            <!-- ==================== STEP 2: PROFIL PERUSAHAAN ==================== -->
-            <div id="step2" class="hidden space-y-4">
-                <div class="p-3.5 rounded-2xl bg-[#f5f3ff] border border-purple-100 text-xs text-gray-700 flex items-start gap-2.5">
-                    <span class="material-symbols-outlined text-[#7c3aed] text-[20px] shrink-0 mt-0.5">storefront</span>
-                    <div>
-                        <strong class="font-bold text-gray-900">Langkah 2 — Profil Usaha / Perusahaan:</strong>
-                        Pilih kategori usaha agar persyaratan dokumen verifikasi menyesuaikan skala bisnis Anda.
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block text-xs sm:text-sm font-bold text-gray-800 mb-2">
-                        Kategori Usaha <span class="text-red-500">*</span>
-                    </label>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <label class="cursor-pointer">
-                            <input type="radio" name="kategori_usaha" value="pt_cv" class="peer sr-only"
-                                   {{ old('kategori_usaha', 'pt_cv') === 'pt_cv' ? 'checked' : '' }}
-                                   onchange="updateKategoriUI()">
-                            <div class="p-4 rounded-2xl border-2 border-gray-200 bg-gray-50 peer-checked:border-[#6b21a8] peer-checked:bg-purple-50/60 transition flex items-start gap-3">
-                                <span class="material-symbols-outlined text-[#6b21a8] text-[24px] mt-0.5">corporate_fare</span>
-                                <div>
-                                    <span class="block text-sm font-extrabold text-gray-900">Perusahaan (PT / CV)</span>
-                                    <span class="block text-[11px] text-gray-500 mt-0.5">Badan usaha resmi dengan NIB/NPWP & PIC</span>
-                                </div>
+                    <!-- STEP 3: VERIFIKASI DOKUMEN -->
+                    <div id="step3" class="hidden space-y-4">
+                        <div class="p-3.5 rounded-xl bg-[#EEF0FB] border border-[#D5D8F5] text-xs sm:text-sm text-slate-800 flex items-start gap-2.5">
+                            <span class="material-symbols-outlined text-[#4E56C0] text-[20px] shrink-0 mt-0.5" aria-hidden="true">verified_user</span>
+                            <div>
+                                <strong class="font-bold text-slate-900">Langkah 3: Verifikasi Dokumen.</strong>
+                                Dokumen hanya diakses oleh Superadmin untuk memeriksa keaslian mitra.
                             </div>
-                        </label>
+                        </div>
 
-                        <label class="cursor-pointer">
-                            <input type="radio" name="kategori_usaha" value="umkm" class="peer sr-only"
-                                   {{ old('kategori_usaha') === 'umkm' ? 'checked' : '' }}
-                                   onchange="updateKategoriUI()">
-                            <div class="p-4 rounded-2xl border-2 border-gray-200 bg-gray-50 peer-checked:border-[#6b21a8] peer-checked:bg-purple-50/60 transition flex items-start gap-3">
-                                <span class="material-symbols-outlined text-[#6b21a8] text-[24px] mt-0.5">store</span>
-                                <div>
-                                    <span class="block text-sm font-extrabold text-gray-900">UMKM / Perorangan</span>
-                                    <span class="block text-[11px] text-gray-500 mt-0.5">Kafe, toko, resto, atau usaha lokal</span>
-                                </div>
+                        <div>
+                            <label id="nibLabel" for="nib" class="block text-xs sm:text-sm font-semibold text-slate-800 mb-1.5">
+                                Nomor Induk Berusaha (NIB) <span id="nibRequiredMark" class="text-red-600">*</span>
+                            </label>
+                            <div class="relative">
+                                <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]" aria-hidden="true">fact_check</span>
+                                <input type="text" id="nib" name="nib" value="{{ old('nib') }}"
+                                       placeholder="13 digit nomor NIB OSS"
+                                       class="w-full min-h-[44px] pl-10 pr-4 py-2.5 rounded-lg bg-white border border-slate-300 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#4E56C0] focus:border-[#4E56C0] transition-colors" />
                             </div>
-                        </label>
+                            <p id="nibHint" class="text-xs text-slate-500 mt-1">Wajib untuk PT/CV agar keabsahan dapat dicek di OSS.</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label id="docLegalLabel" for="dokumen_legalitas" class="block text-xs sm:text-sm font-semibold text-slate-800 mb-1.5">
+                                    Upload Dokumen NIB / NPWP <span class="text-red-600">*</span>
+                                </label>
+                                <label for="dokumen_legalitas" class="min-h-[104px] flex flex-col items-center justify-center w-full p-4 border-2 border-dashed border-slate-300 rounded-xl cursor-pointer bg-[#F8FAFC] hover:bg-[#EEF0FB] hover:border-[#4E56C0] focus-within:ring-2 focus-within:ring-[#4E56C0] transition-colors">
+                                    <span class="material-symbols-outlined text-[#4E56C0] text-[24px] mb-1" aria-hidden="true">upload_file</span>
+                                    <span id="docLegalName" class="text-xs font-semibold text-slate-800 text-center">Pilih file (PDF/JPG/PNG, maks. 3MB)</span>
+                                    <span id="docLegalDesc" class="text-[11px] text-slate-500 mt-0.5 text-center">Pastikan dokumen terbaca jelas</span>
+                                    <input type="file" id="dokumen_legalitas" name="dokumen_legalitas" accept=".pdf,.jpg,.jpeg,.png" class="sr-only"
+                                           onchange="updateFileName('dokumen_legalitas', 'docLegalName')" />
+                                </label>
+                            </div>
+
+                            <div>
+                                <label id="docPicLabel" for="dokumen_pic" class="block text-xs sm:text-sm font-semibold text-slate-800 mb-1.5">
+                                    Upload ID Card / Surat Tugas PIC <span class="text-red-600">*</span>
+                                </label>
+                                <label for="dokumen_pic" class="min-h-[104px] flex flex-col items-center justify-center w-full p-4 border-2 border-dashed border-slate-300 rounded-xl cursor-pointer bg-[#F8FAFC] hover:bg-[#EEF0FB] hover:border-[#4E56C0] focus-within:ring-2 focus-within:ring-[#4E56C0] transition-colors">
+                                    <span class="material-symbols-outlined text-[#4E56C0] text-[24px] mb-1" aria-hidden="true">badge</span>
+                                    <span id="docPicName" class="text-xs font-semibold text-slate-800 text-center">Pilih file (PDF/JPG/PNG, maks. 3MB)</span>
+                                    <span id="docPicDesc" class="text-[11px] text-slate-500 mt-0.5 text-center">Bukti perwakilan resmi usaha</span>
+                                    <input type="file" id="dokumen_pic" name="dokumen_pic" accept=".pdf,.jpg,.jpeg,.png" class="sr-only"
+                                           onchange="updateFileName('dokumen_pic', 'docPicName')" />
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="pt-2 flex flex-col-reverse sm:flex-row gap-3">
+                            <button type="button" onclick="goToStep(2)"
+                                    class="w-full sm:w-1/3 min-h-[44px] py-3 px-4 rounded-lg bg-white hover:bg-[#F8FAFC] border border-slate-300 text-slate-700 font-semibold text-sm transition-colors flex items-center justify-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4E56C0]">
+                                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+                                <span>Kembali</span>
+                            </button>
+                            <button type="submit"
+                                    class="w-full sm:w-2/3 min-h-[44px] py-3 px-4 rounded-lg bg-[#4E56C0] hover:bg-[#3F46A6] text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4E56C0] focus-visible:ring-offset-2">
+                                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified</span>
+                                <span>Kirim Pendaftaran</span>
+                            </button>
+                        </div>
                     </div>
-                </div>
+                </form>
 
-                <div>
-                    <label class="block text-xs sm:text-sm font-bold text-gray-800 mb-1.5">
-                        Nama Perusahaan / Usaha <span class="text-red-500">*</span>
-                    </label>
-                    <div class="relative">
-                        <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-[20px]">domain</span>
-                        <input type="text" id="name" name="name" value="{{ old('name') }}" required
-                               placeholder="contoh: PT Maju Bersama Logistik atau Kedai Kopi Senja"
-                               class="w-full pl-11 pr-4 py-3 rounded-xl bg-gray-50 border border-gray-200 text-sm text-gray-900 placeholder-gray-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-200 focus:border-purple-600 transition">
-                    </div>
+                <div class="mt-6 pt-5 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm">
+                    <span class="text-slate-600">Sudah punya akun terverifikasi?</span>
+                    <a href="{{ route('login') }}" class="inline-flex items-center min-h-[44px] px-3 rounded-lg font-semibold text-[#4E56C0] hover:bg-[#EEF0FB] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4E56C0]">
+                        Masuk di sini
+                    </a>
                 </div>
-
-                <div>
-                    <label class="block text-xs sm:text-sm font-bold text-gray-800 mb-1.5">
-                        Kota / Domisili Operasional <span class="text-red-500">*</span>
-                    </label>
-                    <div class="relative">
-                        <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-[20px]">location_city</span>
-                        <input type="text" id="domisili" name="domisili" value="{{ old('domisili') }}" required
-                               placeholder="contoh: Surabaya, Jawa Timur"
-                               class="w-full pl-11 pr-4 py-3 rounded-xl bg-gray-50 border border-gray-200 text-sm text-gray-900 placeholder-gray-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-200 focus:border-purple-600 transition">
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block text-xs sm:text-sm font-bold text-gray-800 mb-1.5">
-                        Alamat Lengkap Kantor / Tempat Usaha <span class="text-red-500">*</span>
-                    </label>
-                    <div class="relative">
-                        <span class="material-symbols-outlined absolute left-3.5 top-3.5 text-gray-400 text-[20px]">location_on</span>
-                        <textarea id="alamat_lengkap" name="alamat_lengkap" rows="2" required
-                                  placeholder="contoh: Jl. Jenderal Sudirman No. 45, Kec. Gubeng, Surabaya"
-                                  class="w-full pl-11 pr-4 py-3 rounded-xl bg-gray-50 border border-gray-200 text-sm text-gray-900 placeholder-gray-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-200 focus:border-purple-600 transition">{{ old('alamat_lengkap') }}</textarea>
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block text-xs sm:text-sm font-bold text-gray-800 mb-1.5">
-                        Website / Instagram / Google Maps Usaha <span class="text-gray-400 font-normal">(Opsional)</span>
-                    </label>
-                    <div class="relative">
-                        <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-[20px]">language</span>
-                        <input type="text" id="website_sosmed" name="website_sosmed" value="{{ old('website_sosmed') }}"
-                               placeholder="contoh: https://perusahaan.co.id atau @kedaikopisenja"
-                               class="w-full pl-11 pr-4 py-3 rounded-xl bg-gray-50 border border-gray-200 text-sm text-gray-900 placeholder-gray-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-200 focus:border-purple-600 transition">
-                    </div>
-                    <p class="text-[11px] text-gray-400 mt-1">Jejak digital membantu Superadmin memverifikasi usaha Anda lebih cepat.</p>
-                </div>
-
-                <div class="pt-2 flex gap-3">
-                    <button type="button" onclick="goToStep(1)"
-                            class="w-1/3 py-3.5 px-4 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold text-sm transition flex items-center justify-center gap-1.5">
-                        <span class="material-symbols-outlined text-[18px]">arrow_back</span>
-                        <span>Kembali</span>
-                    </button>
-                    <button type="button" onclick="nextStep(2)"
-                            class="w-2/3 py-3.5 px-4 rounded-xl bg-[#6b21a8] hover:bg-[#581c87] text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
-                        <span>Lanjut ke Dokumen Verifikasi</span>
-                        <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
-                    </button>
-                </div>
-            </div>
-
-            <!-- ==================== STEP 3: VERIFIKASI DOKUMEN ==================== -->
-            <div id="step3" class="hidden space-y-4">
-                <div class="p-3.5 rounded-2xl bg-[#f5f3ff] border border-purple-100 text-xs text-gray-700 flex items-start gap-2.5">
-                    <span class="material-symbols-outlined text-[#7c3aed] text-[20px] shrink-0 mt-0.5">verified_user</span>
-                    <div>
-                        <strong class="font-bold text-gray-900">Langkah 3 — Verifikasi Legalitas:</strong>
-                        Dokumen disimpan secara privat & hanya dapat dilihat oleh Superadmin untuk keperluan verifikasi keaslian mitra.
-                    </div>
-                </div>
-
-                <!-- Nomor NIB -->
-                <div>
-                    <label id="nibLabel" class="block text-xs sm:text-sm font-bold text-gray-800 mb-1.5">
-                        Nomor Induk Berusaha (NIB) <span id="nibRequiredMark" class="text-red-500">*</span>
-                    </label>
-                    <div class="relative">
-                        <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-[20px]">fact_check</span>
-                        <input type="text" id="nib" name="nib" value="{{ old('nib') }}"
-                               placeholder="contoh: 1234567890123 (13 digit NIB OSS)"
-                               class="w-full pl-11 pr-4 py-3 rounded-xl bg-gray-50 border border-gray-200 text-sm text-gray-900 placeholder-gray-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-200 focus:border-purple-600 transition">
-                    </div>
-                    <p id="nibHint" class="text-[11px] text-gray-400 mt-1">Wajib diisi untuk PT/CV agar Superadmin dapat mengecek keabsahan di sistem OSS.</p>
-                </div>
-
-                <!-- Upload Dokumen Legalitas -->
-                <div>
-                    <label id="docLegalLabel" class="block text-xs sm:text-sm font-bold text-gray-800 mb-1.5">
-                        Upload Dokumen NIB / NPWP Perusahaan <span class="text-red-500">*</span>
-                    </label>
-                    <label class="flex flex-col items-center justify-center w-full p-4 border-2 border-dashed border-gray-300 rounded-2xl cursor-pointer bg-gray-50 hover:bg-purple-50/40 hover:border-purple-400 transition">
-                        <span class="material-symbols-outlined text-[#6b21a8] text-[28px] mb-1">upload_file</span>
-                        <span id="docLegalName" class="text-xs font-bold text-gray-700 text-center">Klik untuk pilih file (PDF, JPG, PNG • Maks 3MB)</span>
-                        <span id="docLegalDesc" class="text-[11px] text-gray-400 mt-0.5 text-center">Pastikan tulisan pada dokumen terbaca jelas</span>
-                        <input type="file" id="dokumen_legalitas" name="dokumen_legalitas" accept=".pdf,.jpg,.jpeg,.png" class="hidden"
-                               onchange="updateFileName('dokumen_legalitas', 'docLegalName')">
-                    </label>
-                </div>
-
-                <!-- Upload Dokumen PIC -->
-                <div>
-                    <label id="docPicLabel" class="block text-xs sm:text-sm font-bold text-gray-800 mb-1.5">
-                        Upload ID Card Karyawan / Surat Tugas PIC <span class="text-red-500">*</span>
-                    </label>
-                    <label class="flex flex-col items-center justify-center w-full p-4 border-2 border-dashed border-gray-300 rounded-2xl cursor-pointer bg-gray-50 hover:bg-purple-50/40 hover:border-purple-400 transition">
-                        <span class="material-symbols-outlined text-[#6b21a8] text-[28px] mb-1">badge</span>
-                        <span id="docPicName" class="text-xs font-bold text-gray-700 text-center">Klik untuk pilih file (PDF, JPG, PNG • Maks 3MB)</span>
-                        <span id="docPicDesc" class="text-[11px] text-gray-400 mt-0.5 text-center">Bukti bahwa pendaftar merupakan perwakilan resmi perusahaan</span>
-                        <input type="file" id="dokumen_pic" name="dokumen_pic" accept=".pdf,.jpg,.jpeg,.png" class="hidden"
-                               onchange="updateFileName('dokumen_pic', 'docPicName')">
-                    </label>
-                </div>
-
-                <div class="pt-2 flex gap-3">
-                    <button type="button" onclick="goToStep(2)"
-                            class="w-1/3 py-3.5 px-4 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold text-sm transition flex items-center justify-center gap-1.5">
-                        <span class="material-symbols-outlined text-[18px]">arrow_back</span>
-                        <span>Kembali</span>
-                    </button>
-                    <button type="submit"
-                            class="w-2/3 py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#6b21a8] to-[#7c3aed] hover:from-[#581c87] hover:to-[#6b21a8] text-white font-bold text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2">
-                        <span class="material-symbols-outlined text-[20px]">verified</span>
-                        <span>Kirim Pendaftaran & Verifikasi</span>
-                    </button>
-                </div>
-            </div>
-        </form>
-
-        <!-- Footer -->
-        <div class="mt-8 pt-6 border-t border-gray-100 text-center space-y-3">
-            <p class="text-xs sm:text-sm text-gray-500">
-                Sudah memiliki akun terverifikasi?
-                <a href="{{ route('login') }}" class="font-bold text-[#6b21a8] hover:underline">
-                    Masuk di sini
-                </a>
-            </p>
-            <div>
-                <a href="/" class="text-xs text-gray-400 hover:text-gray-700 font-semibold inline-flex items-center gap-1 transition-colors">
-                    <span class="material-symbols-outlined text-[14px]">home</span>
-                    <span>Kembali ke Beranda Utama</span>
-                </a>
             </div>
         </div>
-    </div>
+    </main>
+
+    <footer class="max-w-5xl w-full mx-auto pt-4 pb-2 text-center text-xs text-slate-500">
+        &copy; {{ date('Y') }} Luang.In
+    </footer>
 
     <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
     <script>
         let currentStep = 1;
 
         document.addEventListener("DOMContentLoaded", function () {
-            AOS.init({ duration: 700, easing: 'ease-out-cubic', once: true, offset: 20 });
+            if (window.AOS) {
+                AOS.init({
+                    duration: 500,
+                    easing: 'ease-out-cubic',
+                    once: true,
+                    disable: function () {
+                        return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                    }
+                });
+            }
             updateKategoriUI();
             goToStep(1);
+
+            const form = document.getElementById('registerPtForm');
+            if (form) {
+                form.addEventListener('submit', function (e) {
+                    hideAlert();
+
+                    const pic = document.getElementById('nama_pic').value.trim();
+                    const jabatan = document.getElementById('jabatan_pic').value.trim();
+                    const emailEl = document.getElementById('email');
+                    const email = emailEl.value.trim();
+                    const wa = document.getElementById('whatsapp').value.trim();
+                    const pass = document.getElementById('regPassword').value;
+                    const passConf = document.getElementById('regPasswordConfirm').value;
+
+                    if (!pic || !jabatan || !email || !wa || !pass || !passConf) {
+                        e.preventDefault();
+                        goToStep(1);
+                        showAlert('Harap lengkapi seluruh data penanggung jawab (PIC) dan password.');
+                        return;
+                    }
+                    if (!emailEl.checkValidity()) {
+                        e.preventDefault();
+                        goToStep(1);
+                        showAlert('Format alamat email belum valid.');
+                        return;
+                    }
+                    if (pass.length < 6) {
+                        e.preventDefault();
+                        goToStep(1);
+                        showAlert('Password minimal terdiri dari 6 karakter.');
+                        return;
+                    }
+                    if (pass !== passConf) {
+                        e.preventDefault();
+                        goToStep(1);
+                        showAlert('Konfirmasi password tidak cocok.');
+                        return;
+                    }
+
+                    const name = document.getElementById('name').value.trim();
+                    const domisili = document.getElementById('domisili').value.trim();
+                    const alamat = document.getElementById('alamat_lengkap').value.trim();
+                    if (!name || !domisili || !alamat) {
+                        e.preventDefault();
+                        goToStep(2);
+                        showAlert('Nama usaha, domisili, dan alamat lengkap wajib diisi.');
+                        return;
+                    }
+
+                    const selectedKategori = document.querySelector('input[name="kategori_usaha"]:checked')?.value || 'pt_cv';
+                    const nib = document.getElementById('nib').value.trim();
+                    if (selectedKategori === 'pt_cv' && !nib) {
+                        e.preventDefault();
+                        goToStep(3);
+                        showAlert('Nomor Induk Berusaha (NIB) wajib diisi untuk PT / CV.');
+                        return;
+                    }
+
+                    const docLegal = document.getElementById('dokumen_legalitas');
+                    const docPic = document.getElementById('dokumen_pic');
+                    if (!docLegal.files || docLegal.files.length === 0) {
+                        e.preventDefault();
+                        goToStep(3);
+                        showAlert('Dokumen legalitas / foto tempat usaha wajib diunggah.');
+                        return;
+                    }
+                    if (!docPic.files || docPic.files.length === 0) {
+                        e.preventDefault();
+                        goToStep(3);
+                        showAlert('Dokumen identitas PIC (ID Card / Surat Tugas / KTP) wajib diunggah.');
+                        return;
+                    }
+                });
+            }
         });
 
         function showAlert(msg) {
@@ -412,26 +559,35 @@
             [1, 2, 3].forEach(i => {
                 document.getElementById('step' + i).classList.toggle('hidden', i !== step);
 
+                const btn = document.getElementById('stepBtn' + i);
                 const badge = document.getElementById('stepBadge' + i);
                 const label = document.getElementById('stepLabel' + i);
 
+                if (btn) {
+                    if (i === step) {
+                        btn.setAttribute('aria-current', 'step');
+                    } else {
+                        btn.removeAttribute('aria-current');
+                    }
+                }
+
                 if (i < step) {
-                    badge.className = 'w-10 h-10 rounded-full flex items-center justify-center font-extrabold text-sm bg-emerald-500 text-white shadow-sm transition';
-                    badge.innerHTML = '<span class="material-symbols-outlined text-[18px]">check</span>';
-                    label.className = 'text-[11px] font-bold text-emerald-600';
+                    badge.className = 'w-9 h-9 rounded-full flex items-center justify-center font-bold text-sm bg-emerald-600 text-white transition-colors';
+                    badge.innerHTML = '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>';
+                    label.className = 'text-xs font-bold text-emerald-700';
                 } else if (i === step) {
-                    badge.className = 'w-10 h-10 rounded-full flex items-center justify-center font-extrabold text-sm bg-[#6b21a8] text-white shadow-sm ring-4 ring-purple-100 transition';
+                    badge.className = 'w-9 h-9 rounded-full flex items-center justify-center font-bold text-sm bg-[#4E56C0] text-white ring-4 ring-[#EEF0FB] transition-colors';
                     badge.innerText = i;
-                    label.className = 'text-[11px] font-bold text-[#6b21a8]';
+                    label.className = 'text-xs font-bold text-[#4E56C0]';
                 } else {
-                    badge.className = 'w-10 h-10 rounded-full flex items-center justify-center font-extrabold text-sm bg-gray-100 text-gray-500 border border-gray-200 transition';
+                    badge.className = 'w-9 h-9 rounded-full flex items-center justify-center font-bold text-sm bg-slate-100 text-slate-600 border border-slate-300 transition-colors';
                     badge.innerText = i;
-                    label.className = 'text-[11px] font-semibold text-gray-400';
+                    label.className = 'text-xs font-semibold text-slate-500';
                 }
             });
 
             const progress = document.getElementById('progressBar');
-            progress.style.width = step === 1 ? '0%' : (step === 2 ? '45%' : '90%');
+            progress.style.width = step === 1 ? '0%' : (step === 2 ? '42%' : '82%');
         }
 
         function nextStep(fromStep) {
@@ -463,7 +619,7 @@
                 const alamat = document.getElementById('alamat_lengkap').value.trim();
 
                 if (!name || !domisili || !alamat) {
-                    showAlert('Nama perusahaan, domisili, dan alamat lengkap wajib diisi.');
+                    showAlert('Nama usaha, domisili, dan alamat lengkap wajib diisi.');
                     return;
                 }
                 goToStep(3);
@@ -483,18 +639,18 @@
             if (selected === 'pt_cv') {
                 nibInput.required = true;
                 nibMark.classList.remove('hidden');
-                nibHint.innerText = 'Wajib diisi untuk PT/CV agar Superadmin dapat mengecek keabsahan di sistem OSS.';
-                docLegalLabel.innerHTML = 'Upload Dokumen NIB / NPWP Perusahaan <span class="text-red-500">*</span>';
+                nibHint.innerText = 'Wajib untuk PT/CV agar keabsahan dapat dicek di OSS.';
+                docLegalLabel.innerHTML = 'Upload Dokumen NIB / NPWP Perusahaan <span class="text-red-600">*</span>';
                 docLegalDesc.innerText = 'Pastikan nomor NIB/NPWP dan nama perusahaan terbaca jelas';
-                docPicLabel.innerHTML = 'Upload ID Card Karyawan / Surat Tugas PIC <span class="text-red-500">*</span>';
-                docPicDesc.innerText = 'Bukti bahwa pendaftar merupakan perwakilan resmi perusahaan';
+                docPicLabel.innerHTML = 'Upload ID Card Karyawan / Surat Tugas PIC <span class="text-red-600">*</span>';
+                docPicDesc.innerText = 'Bukti bahwa pendaftar adalah perwakilan resmi usaha';
             } else {
                 nibInput.required = false;
                 nibMark.classList.add('hidden');
                 nibHint.innerText = 'Opsional untuk UMKM / usaha perorangan. Isi jika sudah memiliki NIB.';
-                docLegalLabel.innerHTML = 'Upload Foto Tempat Usaha / Papan Nama <span class="text-red-500">*</span>';
+                docLegalLabel.innerHTML = 'Upload Foto Tempat Usaha / Papan Nama <span class="text-red-600">*</span>';
                 docLegalDesc.innerText = 'Foto tampak depan toko/kafe atau dokumen izin usaha jika ada';
-                docPicLabel.innerHTML = 'Upload Foto KTP Pemilik Usaha <span class="text-red-500">*</span>';
+                docPicLabel.innerHTML = 'Upload Foto KTP Pemilik Usaha <span class="text-red-600">*</span>';
                 docPicDesc.innerText = 'Hanya digunakan Superadmin untuk verifikasi keaslian pemilik usaha';
             }
         }
@@ -503,7 +659,7 @@
             const input = document.getElementById(inputId);
             const label = document.getElementById(labelId);
             if (input.files && input.files.length > 0) {
-                label.innerHTML = '<span class="text-emerald-700">Terpilih: ' + input.files[0].name + '</span>';
+                label.innerHTML = '<span class="text-emerald-700 font-semibold">Terpilih: ' + input.files[0].name + '</span>';
             }
         }
 
@@ -512,10 +668,10 @@
             const icon = document.getElementById(iconId);
             if (input.type === 'password') {
                 input.type = 'text';
-                icon.innerText = 'visibility_off';
+                icon.textContent = 'visibility_off';
             } else {
                 input.type = 'password';
-                icon.innerText = 'visibility';
+                icon.textContent = 'visibility';
             }
         }
     </script>
