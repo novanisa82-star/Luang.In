@@ -39,12 +39,34 @@ class AuthController extends Controller
         return view('auth.login');
     }
 
+    private function generateWebCaptcha(): string
+    {
+        $chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        $code = '';
+        for ($i = 0; $i < 5; $i++) {
+            $code .= $chars[random_int(0, strlen($chars) - 1)];
+        }
+        session(['pt_captcha_code' => $code]);
+        return $code;
+    }
+
     /**
      * Tampilkan formulir pendaftaran akun Admin PT
      */
     public function showRegisterPtForm()
     {
-        return view('auth.register_pt');
+        $captchaCode = $this->generateWebCaptcha();
+        return view('auth.register_pt', compact('captchaCode'));
+    }
+
+    /**
+     * Refresh kode CAPTCHA untuk pendaftaran PT via AJAX
+     */
+    public function refreshPtCaptcha()
+    {
+        return response()->json([
+            'captcha_code' => $this->generateWebCaptcha(),
+        ]);
     }
 
     /**
@@ -70,6 +92,7 @@ class AuthController extends Controller
             'nib' => ($isPtCv ? 'required' : 'nullable') . '|string|max:50',
             'dokumen_legalitas' => 'required|file|mimes:pdf,jpg,jpeg,png|max:3072',
             'dokumen_pic' => 'required|file|mimes:pdf,jpg,jpeg,png|max:3072',
+            'captcha' => 'required|string',
         ], [
             'nama_pic.required' => 'Nama lengkap penanggung jawab (PIC) wajib diisi.',
             'jabatan_pic.required' => 'Jabatan PIC wajib diisi.',
@@ -90,7 +113,18 @@ class AuthController extends Controller
             'dokumen_pic.required' => 'Dokumen identitas PIC (ID Card / Surat Tugas / KTP) wajib diunggah.',
             'dokumen_pic.mimes' => 'Format dokumen PIC harus PDF, JPG, JPEG, atau PNG.',
             'dokumen_pic.max' => 'Ukuran dokumen PIC maksimal 3MB.',
+            'captcha.required' => 'Kode verifikasi keamanan (CAPTCHA) wajib diisi.',
         ]);
+
+        $expectedCaptcha = (string) session('pt_captcha_code', '');
+        if ($expectedCaptcha === '' || strtoupper(trim($request->captcha)) !== strtoupper($expectedCaptcha)) {
+            $this->generateWebCaptcha();
+            return back()->withInput($request->except('password', 'password_confirmation', 'captcha'))->withErrors([
+                'captcha' => 'Kode verifikasi keamanan (CAPTCHA) tidak sesuai. Silakan coba lagi.',
+            ]);
+        }
+
+        session()->forget('pt_captcha_code');
 
         // Simpan dokumen sensitif ke private storage (tidak bisa diakses publik via URL langsung)
         $legalPath = $request->file('dokumen_legalitas')->store('pt_documents/legalitas', 'local');

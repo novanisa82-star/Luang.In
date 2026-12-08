@@ -87,7 +87,7 @@
                     </div>
                     <div class="flex items-start gap-2.5">
                         <span class="font-bold text-white shrink-0">03</span>
-                        <span>Unggah dokumen legalitas untuk diperiksa Superadmin.</span>
+                        <span>Unggah dokumen legalitas dan isi verifikasi keamanan.</span>
                     </div>
                 </div>
             </aside>
@@ -368,7 +368,7 @@
                         </div>
                     </div>
 
-                    <!-- STEP 3: VERIFIKASI DOKUMEN -->
+                    <!-- STEP 3: VERIFIKASI DOKUMEN & CAPTCHA -->
                     <div id="step3" class="hidden space-y-4">
                         <div class="p-3.5 rounded-xl bg-[#EEF0FB] border border-[#D5D8F5] text-xs sm:text-sm text-slate-800 flex items-start gap-2.5">
                             <span class="material-symbols-outlined text-[#4E56C0] text-[20px] shrink-0 mt-0.5" aria-hidden="true">verified_user</span>
@@ -419,6 +419,48 @@
                             </div>
                         </div>
 
+                        <!-- Verifikasi Keamanan (CAPTCHA) -->
+                        <div class="p-4 rounded-xl bg-[#F8FAFC] border border-slate-200 space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <label for="input-captcha" class="flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-800">
+                                    <span class="material-symbols-outlined text-[#4E56C0] text-[18px]" aria-hidden="true">verified_user</span>
+                                    <span>Verifikasi Keamanan <span class="text-red-600">*</span></span>
+                                </label>
+                                <span class="px-2.5 py-0.5 rounded-md bg-[#EEF0FB] text-[#4E56C0] text-[11px] font-semibold">
+                                    Anti-Bot
+                                </span>
+                            </div>
+
+                            <div class="flex items-center gap-2.5">
+                                <div class="flex-1 h-12 rounded-lg border border-slate-300 bg-white overflow-hidden flex items-center justify-center">
+                                    <canvas id="pt-captcha-canvas" width="220" height="48" class="w-full h-full" aria-label="Gambar kode verifikasi keamanan"></canvas>
+                                </div>
+                                <button type="button" id="btn-refresh-captcha" onclick="refreshPtCaptcha()"
+                                        aria-label="Muat ulang kode verifikasi"
+                                        title="Ganti Kode Baru"
+                                        class="w-12 h-12 rounded-lg bg-[#EEF0FB] hover:bg-[#D5D8F5] border border-[#D5D8F5] text-[#4E56C0] flex items-center justify-center transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4E56C0]">
+                                    <span id="icon-refresh-captcha" class="material-symbols-outlined text-[20px] transition-transform duration-300" aria-hidden="true">refresh</span>
+                                </button>
+                            </div>
+
+                            <div>
+                                <div class="relative flex items-center">
+                                    <span class="material-symbols-outlined text-slate-400 text-[18px] absolute left-3.5" aria-hidden="true">security</span>
+                                    <input type="text" name="captcha" id="input-captcha" maxlength="5" required
+                                           autocomplete="off"
+                                           oninput="this.value = this.value.toUpperCase()"
+                                           placeholder="Ketik 5 kode di atas"
+                                           class="w-full min-h-[44px] pl-10 pr-4 py-2.5 rounded-lg border {{ $errors->has('captcha') ? 'border-red-400 bg-red-50/40' : 'border-slate-300 bg-white' }} text-sm font-bold tracking-[0.25em] uppercase text-slate-900 placeholder:tracking-normal placeholder:font-normal placeholder:text-slate-400 focus:outline-none focus:border-[#4E56C0] focus:ring-2 focus:ring-[#4E56C0] transition-colors" />
+                                </div>
+                                @error('captcha')
+                                    <p class="text-xs text-red-600 font-semibold mt-1.5 flex items-center gap-1">
+                                        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">error</span>
+                                        <span>{{ $message }}</span>
+                                    </p>
+                                @enderror
+                            </div>
+                        </div>
+
                         <div class="pt-2 flex flex-col-reverse sm:flex-row gap-3">
                             <button type="button" onclick="goToStep(2)"
                                     class="w-full sm:w-1/3 min-h-[44px] py-3 px-4 rounded-lg bg-white hover:bg-[#F8FAFC] border border-slate-300 text-slate-700 font-semibold text-sm transition-colors flex items-center justify-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4E56C0]">
@@ -465,6 +507,7 @@
             }
             updateKategoriUI();
             goToStep(1);
+            drawPtCaptcha("{{ $captchaCode ?? '' }}");
 
             const form = document.getElementById('registerPtForm');
             if (form) {
@@ -535,6 +578,14 @@
                         e.preventDefault();
                         goToStep(3);
                         showAlert('Dokumen identitas PIC (ID Card / Surat Tugas / KTP) wajib diunggah.');
+                        return;
+                    }
+
+                    const captchaVal = document.getElementById('input-captcha').value.trim();
+                    if (!captchaVal || captchaVal.length < 5) {
+                        e.preventDefault();
+                        goToStep(3);
+                        showAlert('Harap masukkan 5 karakter kode verifikasi keamanan.');
                         return;
                     }
                 });
@@ -672,6 +723,70 @@
             } else {
                 input.type = 'password';
                 icon.textContent = 'visibility';
+            }
+        }
+
+        function drawPtCaptcha(code) {
+            const canvas = document.getElementById('pt-captcha-canvas');
+            if (!canvas || !code) return;
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width;
+            const h = canvas.height;
+
+            ctx.fillStyle = '#F8FAFC';
+            ctx.fillRect(0, 0, w, h);
+
+            for (let i = 0; i < 4; i++) {
+                ctx.beginPath();
+                ctx.strokeStyle = 'rgba(78, 86, 192, 0.22)';
+                ctx.lineWidth = 1.3;
+                ctx.moveTo(0, Math.random() * h);
+                ctx.quadraticCurveTo(w * 0.5, Math.random() * h, w, Math.random() * h);
+                ctx.stroke();
+            }
+
+            for (let i = 0; i < 24; i++) {
+                ctx.fillStyle = 'rgba(78, 86, 192, ' + (0.14 + Math.random() * 0.16) + ')';
+                ctx.beginPath();
+                ctx.arc(Math.random() * w, Math.random() * h, 1 + Math.random() * 1.1, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            const colors = ['#4E56C0', '#313787', '#0F172A', '#3F46A6', '#1E293B'];
+            const step = w / (code.length + 1);
+            for (let i = 0; i < code.length; i++) {
+                const ch = code[i];
+                const angle = (Math.random() - 0.5) * 0.32;
+                const yOffset = (Math.random() - 0.5) * 6;
+
+                ctx.save();
+                ctx.translate(step * (i + 1), (h / 2) + yOffset);
+                ctx.rotate(angle);
+                ctx.font = '800 22px "Plus Jakarta Sans", system-ui, sans-serif';
+                ctx.fillStyle = colors[i % colors.length];
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(ch, 0, 0);
+                ctx.restore();
+            }
+        }
+
+        async function refreshPtCaptcha() {
+            const icon = document.getElementById('icon-refresh-captcha');
+            if (icon) icon.classList.add('rotate-180');
+            try {
+                const res = await fetch("{{ route('register.pt.captcha') }}");
+                const data = await res.json();
+                if (data.captcha_code) {
+                    drawPtCaptcha(data.captcha_code);
+                    document.getElementById('input-captcha').value = '';
+                }
+            } catch (e) {
+                console.error('Gagal memuat CAPTCHA baru', e);
+            } finally {
+                setTimeout(() => {
+                    if (icon) icon.classList.remove('rotate-180');
+                }, 300);
             }
         }
     </script>

@@ -6,13 +6,56 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Models\SkillProfile;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rules\Password;
 
 class MobileAuthController extends Controller
 {
+    public function generateCaptcha()
+    {
+        $chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        $code = '';
+        for ($i = 0; $i < 5; $i++) {
+            $code .= $chars[random_int(0, strlen($chars) - 1)];
+        }
+
+        $token = (string) Str::uuid();
+        Cache::put("mobile_captcha_{$token}", $code, now()->addMinutes(5));
+
+        return response()->json([
+            'captcha_token' => $token,
+            'captcha_code' => $code,
+        ]);
+    }
+
+    public function verifyCaptchaEndpoint(Request $request)
+    {
+        $request->validate([
+            'captcha_token' => ['required', 'string'],
+            'captcha_answer' => ['required', 'string'],
+        ], [
+            'captcha_token.required' => 'Token verifikasi tidak ditemukan.',
+            'captcha_answer.required' => 'Kode CAPTCHA wajib diisi.',
+        ]);
+
+        $expected = Cache::get("mobile_captcha_{$request->captcha_token}");
+
+        if (!$expected || strtoupper(trim($request->captcha_answer)) !== strtoupper($expected)) {
+            return response()->json([
+                'message' => 'Kode verifikasi keamanan (CAPTCHA) salah atau sudah kedaluwarsa.',
+            ], 422);
+        }
+
+        Cache::forget("mobile_captcha_{$request->captcha_token}");
+
+        return response()->json([
+            'message' => 'Verifikasi keamanan berhasil.',
+        ]);
+    }
     public function register(Request $request)
     {
         return response()->json([
@@ -87,22 +130,50 @@ class MobileAuthController extends Controller
         $data = $request->validate([
             'email' => ['required', 'email'],
             'password' => ['required', 'string'],
+            'captcha_token' => ['nullable', 'string'],
+            'captcha_answer' => ['nullable', 'string'],
         ], [
             'email.required' => 'Email wajib diisi.',
             'email.email' => 'Format email tidak benar.',
             'password.required' => 'Password wajib diisi.',
         ]);
 
+        $attemptKey = 'login_attempts_' . strtolower($data['email']) . '_' . $request->ip();
+        $attempts = (int) Cache::get($attemptKey, 0);
+
+        if ($attempts >= 3) {
+            if (empty($data['captcha_token']) || empty($data['captcha_answer'])) {
+                return response()->json([
+                    'message' => 'Terlalu banyak percobaan gagal. Silakan masukkan kode verifikasi keamanan (CAPTCHA).',
+                    'require_captcha' => true,
+                ], 422);
+            }
+
+            $expected = Cache::pull("mobile_captcha_{$data['captcha_token']}");
+            if (!$expected || strtoupper(trim($data['captcha_answer'])) !== strtoupper($expected)) {
+                return response()->json([
+                    'message' => 'Kode verifikasi keamanan (CAPTCHA) salah atau sudah kedaluwarsa.',
+                    'require_captcha' => true,
+                ], 422);
+            }
+        }
+
         $user = User::where('email', $data['email'])->first();
 
         if (!$user || !Hash::check($data['password'], $user->password)) {
+            $newAttempts = $attempts + 1;
+            Cache::put($attemptKey, $newAttempts, now()->addMinutes(15));
+
             return response()->json([
                 'message' => 'Email atau password salah.',
+                'require_captcha' => $newAttempts >= 3,
                 'errors' => [
                     'email' => ['Email atau password salah.'],
                 ],
             ], 422);
         }
+
+        Cache::forget($attemptKey);
 
         if ($user->role !== 'user') {
             return response()->json([
@@ -210,6 +281,63 @@ class MobileAuthController extends Controller
 
         return response()->json([
             'message' => 'Password berhasil diperbarui.',
+        ]);
+    }
+
+    public function ktpStatus(Request $request)
+    {
+        $user = $request->user();
+
+        return response()->json([
+            'nik' => $user->nik,
+            'status_verifikasi_ktp' => $user->status_verifikasi_ktp ?? 'belum',
+            'alasan_penolakan_ktp' => $user->alasan_penolakan_ktp,
+            'has_foto_ktp' => !empty($user->foto_ktp),
+        ]);
+    }
+
+    public function uploadKtp(Request $request)
+    {
+        $data = $request->validate([
+            'nik' => ['required', 'digits:16'],
+            'foto_ktp' => [
+                'required',
+                'image',
+                'mimes:jpg,jpeg,png,webp',
+                'max:5120',
+            ],
+        ], [
+            'nik.required' => 'Nomor NIK wajib diisi.',
+            'nik.digits' => 'Nomor NIK harus terdiri dari 16 digit angka.',
+            'foto_ktp.required' => 'Foto KTP wajib diunggah.',
+            'foto_ktp.image' => 'File KTP harus berupa gambar.',
+            'foto_ktp.mimes' => 'Format foto KTP harus JPG, PNG, atau WEBP.',
+            'foto_ktp.max' => 'Ukuran foto KTP maksimal 5 MB.',
+        ]);
+
+        $user = $request->user();
+
+        if ($user->status_verifikasi_ktp === 'terverifikasi') {
+            return response()->json([
+                'message' => 'Akun Anda sudah terverifikasi KTP.',
+            ], 422);
+        }
+
+        $path = $request->file('foto_ktp')->store('ktp', 'local');
+
+        if ($user->foto_ktp) {
+            Storage::disk('local')->delete($user->foto_ktp);
+        }
+
+        $user->nik = $data['nik'];
+        $user->foto_ktp = $path;
+        $user->status_verifikasi_ktp = 'menunggu';
+        $user->alasan_penolakan_ktp = null;
+        $user->save();
+
+        return response()->json([
+            'message' => 'Dokumen KTP berhasil dikirim dan sedang menunggu verifikasi.',
+            'user' => $user->fresh(),
         ]);
     }
 }

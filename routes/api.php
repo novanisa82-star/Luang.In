@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\Auth\MobileAuthController;
 use App\Http\Controllers\Api\SkillProfileController;
 use App\Http\Controllers\Api\PekerjaanController;
 use App\Http\Controllers\Api\LamaranController;
+use App\Http\Controllers\Api\LaporanController;
 
 Route::get('/test', function () {
     return response()->json([
@@ -13,6 +14,8 @@ Route::get('/test', function () {
 });
 
 Route::prefix('mobile')->group(function () {
+    Route::get('/captcha', [MobileAuthController::class, 'generateCaptcha']);
+    Route::post('/verify-captcha', [MobileAuthController::class, 'verifyCaptchaEndpoint']);
     Route::post('/register', [MobileAuthController::class, 'register']);
 
     Route::post('/complete-registration', [MobileAuthController::class, 'completeRegistration']);
@@ -28,9 +31,13 @@ Route::prefix('mobile')->group(function () {
 
         Route::get('/riwayat-lamaran', [LamaranController::class, 'index']);
         Route::post('/pekerjaan/{id}/lamar', [LamaranController::class, 'store']);
+        Route::get('/laporan', [LaporanController::class, 'index']);
+        Route::post('/laporan', [LaporanController::class, 'store']);
 
         Route::put('/profile', [MobileAuthController::class, 'updateProfile']);
         Route::post('/profile/photo', [MobileAuthController::class, 'updatePhoto']);
+        Route::get('/ktp', [MobileAuthController::class, 'ktpStatus']);
+        Route::post('/ktp', [MobileAuthController::class, 'uploadKtp']);
         Route::put('/change-password', [MobileAuthController::class, 'changePassword']);
     });
 
