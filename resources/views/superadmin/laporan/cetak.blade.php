@@ -5,20 +5,37 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Laporan Rekapitulasi Operasional Platform - Luang.In</title>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        @media print {
-            .no-print {
-                display: none !important;
-            }
-            body {
-                background: #ffffff !important;
-                color: #000000 !important;
-            }
-            .page-break {
-                page-break-before: always;
-            }
+        body, p, span, a, button, input, select, textarea, table, th, td, label {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .font-heading-serif,
+        h1, h2, h3 {
+            font-family: 'DM Serif Display', Georgia, serif !important;
+            font-weight: 400 !important;
+            letter-spacing: 0.01em;
+        }
+        /* Navbar logo tetap sans/tegas dan icon tetap simbol */
+        .navbar-brand-title {
+            font-family: 'Plus Jakarta Sans', sans-serif !important;
+            font-weight: 800 !important;
+        }
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined' !important;
+            font-weight: normal !important;
+            font-style: normal !important;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
         }
     </style>
 </head>
@@ -35,7 +52,7 @@
                 </a>
             </div>
             <div class="flex items-center gap-2">
-                <button onclick="window.print()" class="px-5 py-2 rounded-xl bg-[#6b21a8] text-white font-bold text-xs hover:bg-[#581c87] shadow-sm transition">
+                <button onclick="window.print()" class="px-5 py-2 rounded-xl bg-[#9E6899] text-white font-bold text-xs hover:bg-[#865481] shadow-sm transition">
                     🖨️ Cetak / Simpan PDF
                 </button>
             </div>
@@ -44,9 +61,7 @@
         <!-- Kop Surat Laporan Resmi -->
         <div class="flex items-center justify-between pb-6 border-b-2 border-gray-900">
             <div class="flex items-center gap-4">
-                <div class="w-14 h-14 rounded-2xl bg-[#6b21a8] text-white flex items-center justify-center font-extrabold text-2xl">
-                    L
-                </div>
+                <img src="{{ asset('images/logo-luang.png') }}" alt="Logo Luang.In" class="w-14 h-14 object-contain">
                 <div>
                     <h1 class="text-2xl font-black tracking-tight text-gray-900">LUANG.IN PLATFORM</h1>
                     <p class="text-xs text-gray-500 font-semibold tracking-wide uppercase">Sistem Portal Kerja Harian & Serabutan Terpadu</p>
@@ -55,7 +70,7 @@
             </div>
             <div class="text-right text-xs space-y-0.5">
                 <div class="font-bold text-gray-900">REKAPITULASI RESMI</div>
-                <div class="text-gray-600">Periode: <span class="font-bold text-purple-900">{{ $periodeText }}</span></div>
+                <div class="text-gray-600">Periode: <span class="font-bold text-[#573254]">{{ $periodeText }}</span></div>
                 <div class="text-gray-400 text-[11px]">Dicetak: {{ now()->translatedFormat('d F Y, H:i') }} WIB</div>
             </div>
         </div>
@@ -72,7 +87,7 @@
                 <div class="p-4 rounded-xl border border-gray-200 bg-gray-50">
                     <span class="text-[10px] font-bold text-gray-500 uppercase">Lowongan Dibuat</span>
                     <p class="text-xl font-black text-gray-900 mt-1">{{ $pekerjaans->count() }} Loker</p>
-                    <span class="text-[10px] text-purple-700 font-semibold">{{ $pekerjaans->where('status_moderasi', 'disetujui')->count() }} Disetujui</span>
+                    <span class="text-[10px] text-[#865481] font-semibold">{{ $pekerjaans->where('status_moderasi', 'disetujui')->count() }} Disetujui</span>
                 </div>
                 <div class="p-4 rounded-xl border border-gray-200 bg-gray-50">
                     <span class="text-[10px] font-bold text-gray-500 uppercase">Pelamar Masuk</span>
@@ -138,7 +153,7 @@
                         <tr>
                             <td class="p-2.5 text-gray-500">{{ $idx + 1 }}</td>
                             <td class="p-2.5 font-bold text-gray-900">{{ $job->judul }}</td>
-                            <td class="p-2.5 text-purple-700 font-medium">{{ $job->user->name ?? 'Mitra Perusahaan' }}</td>
+                            <td class="p-2.5 text-[#865481] font-medium">{{ $job->user->name ?? 'Mitra Perusahaan' }}</td>
                             <td class="p-2.5 text-gray-800">Rp {{ number_format((float)$job->upah, 0, ',', '.') }} ({{ $job->durasi }})</td>
                             <td class="p-2.5 text-right font-bold {{ $job->status_moderasi === 'disetujui' ? 'text-emerald-700' : ($job->status_moderasi === 'ditolak' ? 'text-red-700' : 'text-amber-700') }}">
                                 {{ strtoupper($job->status_moderasi) }}
@@ -172,7 +187,7 @@
                             <td class="p-2.5 font-bold text-gray-700">#LAP-{{ $lap->id }}</td>
                             <td class="p-2.5 max-w-xs">
                                 <span class="font-bold text-gray-900 block">{{ $lap->judul }}</span>
-                                <span class="text-[10px] text-purple-700">Kategori: {{ $lap->kategori_label }}</span>
+                                <span class="text-[10px] text-[#865481]">Kategori: {{ $lap->kategori_label }}</span>
                             </td>
                             <td class="p-2.5 text-gray-600">
                                 <div><span class="text-[10px] uppercase font-bold text-gray-400">Oleh:</span> {{ $lap->nama_pelapor ?? ($lap->pelapor->name ?? 'Anonim') }}</div>

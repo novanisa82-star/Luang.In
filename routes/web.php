@@ -29,6 +29,7 @@ Route::get('/', function () {
 })->name('landing');
 
 Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
+Route::get('/login/captcha', [AuthController::class, 'refreshLoginCaptcha'])->name('login.captcha');
 Route::post('/login', [AuthController::class, 'login'])->name('login.process');
 Route::match(['get', 'post'], '/logout', [AuthController::class, 'logout'])->name('logout');
 

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Web;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Schema;
 use App\Models\User;
@@ -32,21 +33,75 @@ class AuthController extends Controller
     }
 
     /**
-     * Tampilkan formulir login admin & mitra PT
+     * Key cache untuk menghitung percobaan login gagal per IP
      */
-    public function showLoginForm()
+    private function getLoginAttemptKey(Request $request): string
     {
-        return view('auth.login');
+        return 'web_login_attempts_' . $request->ip();
     }
 
-    private function generateWebCaptcha(): string
+    /**
+     * Ambil jumlah percobaan login gagal dari session maupun cache IP
+     */
+    private function getLoginAttempts(Request $request): int
+    {
+        return max(
+            (int) session('web_login_attempts', 0),
+            (int) Cache::get($this->getLoginAttemptKey($request), 0)
+        );
+    }
+
+    /**
+     * Catat percobaan login gagal (kadaluarsa dalam 15 menit)
+     */
+    private function recordFailedLoginAttempt(Request $request): int
+    {
+        $newAttempts = $this->getLoginAttempts($request) + 1;
+        session(['web_login_attempts' => $newAttempts]);
+        Cache::put($this->getLoginAttemptKey($request), $newAttempts, now()->addMinutes(15));
+
+        return $newAttempts;
+    }
+
+    /**
+     * Reset hitungan percobaan login gagal setelah kredensial valid
+     */
+    private function clearLoginAttempts(Request $request): void
+    {
+        session()->forget(['web_login_attempts', 'login_captcha_code']);
+        Cache::forget($this->getLoginAttemptKey($request));
+    }
+
+    /**
+     * Tampilkan formulir login admin & mitra PT
+     */
+    public function showLoginForm(Request $request)
+    {
+        $attempts = $this->getLoginAttempts($request);
+        $requireCaptcha = $attempts >= 3;
+        $captchaCode = $requireCaptcha ? $this->generateWebCaptcha('login_captcha_code') : null;
+
+        return view('auth.login', compact('requireCaptcha', 'captchaCode', 'attempts'));
+    }
+
+    /**
+     * Refresh kode CAPTCHA untuk form login via AJAX
+     */
+    public function refreshLoginCaptcha()
+    {
+        return response()->json([
+            'captcha_code' => $this->generateWebCaptcha('login_captcha_code'),
+        ]);
+    }
+
+    private function generateWebCaptcha(string $sessionKey = 'pt_captcha_code'): string
     {
         $chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
         $code = '';
         for ($i = 0; $i < 5; $i++) {
             $code .= $chars[random_int(0, strlen($chars) - 1)];
         }
-        session(['pt_captcha_code' => $code]);
+        session([$sessionKey => $code]);
         return $code;
     }
 
@@ -159,12 +214,47 @@ class AuthController extends Controller
      */
     public function login(Request $request)
     {
-        $credentials = $request->validate([
+        $attempts = $this->getLoginAttempts($request);
+        $requireCaptcha = $attempts >= 3;
+
+        $rules = [
             'email' => 'required|email',
             'password' => 'required',
-        ]);
+        ];
+        $messages = [
+            'email.required' => 'Alamat email wajib diisi.',
+            'email.email' => 'Format alamat email tidak valid.',
+            'password.required' => 'Password wajib diisi.',
+        ];
+
+        if ($requireCaptcha) {
+            $rules['captcha'] = 'required|string';
+            $messages['captcha.required'] = 'Kode verifikasi keamanan (CAPTCHA) wajib diisi setelah 3 kali gagal login.';
+        }
+
+        $validated = $request->validate($rules, $messages);
+
+        if ($requireCaptcha) {
+            $expectedCaptcha = (string) session('login_captcha_code', '');
+            if ($expectedCaptcha === '' || strtoupper(trim($validated['captcha'])) !== strtoupper($expectedCaptcha)) {
+                $this->generateWebCaptcha('login_captcha_code');
+
+                return back()
+                    ->withInput($request->only('email'))
+                    ->withErrors([
+                        'captcha' => 'Kode verifikasi keamanan (CAPTCHA) tidak sesuai. Silakan coba lagi.',
+                    ]);
+            }
+            session()->forget('login_captcha_code');
+        }
+
+        $credentials = [
+            'email' => $validated['email'],
+            'password' => $validated['password'],
+        ];
 
         if (Auth::attempt($credentials)) {
+            $this->clearLoginAttempts($request);
             $request->session()->regenerate();
             $user = Auth::user();
 
@@ -221,9 +311,22 @@ class AuthController extends Controller
             ]);
         }
 
-        return back()->withErrors([
-            'email' => 'Email atau password yang Anda masukkan salah.',
-        ]);
+        $newAttempts = $this->recordFailedLoginAttempt($request);
+
+        if ($newAttempts >= 3) {
+            $this->generateWebCaptcha('login_captcha_code');
+            return back()
+                ->withInput($request->only('email'))
+                ->withErrors([
+                    'email' => 'Email atau password yang Anda masukkan salah. Karena sudah ' . $newAttempts . 'x gagal login, silakan masukkan kode CAPTCHA di bawah untuk melanjutkan.',
+                ]);
+        }
+
+        return back()
+            ->withInput($request->only('email'))
+            ->withErrors([
+                'email' => 'Email atau password yang Anda masukkan salah. (Percobaan gagal: ' . $newAttempts . '/3)',
+            ]);
     }
 
     /**
