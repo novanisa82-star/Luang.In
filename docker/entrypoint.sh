@@ -14,5 +14,12 @@ if [ ! -L /var/www/html/public/storage ]; then
     php artisan storage:link || true
 fi
 
+if [ -f /var/www/html/.env ] && grep -q '^APP_KEY=base64:' /var/www/html/.env; then
+    php artisan optimize:clear || true
+    php artisan config:cache || true
+    php artisan route:cache || true
+    php artisan view:cache || true
+fi
+
 php-fpm -D
 exec nginx -g "daemon off;"
