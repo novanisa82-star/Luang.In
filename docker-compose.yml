@@ -1,8 +1,6 @@
 services:
   app:
-    build:
-      context: .
-      dockerfile: Dockerfile
+    image: ghcr.io/novanisa82-star/luang.in:latest
     container_name: luangin-app
     restart: unless-stopped
     env_file:
