@@ -37,52 +37,23 @@ jobs:
 
   deploy:
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
     steps:
-      - name: Set lowercase image name
-        id: meta
-        run: echo "image=$(echo "ghcr.io/${{ github.repository }}" | tr '[:upper:]' '[:lower:]')" >> $GITHUB_OUTPUT
+      - name: Deploy on VPS
+        run: |
+          set -e
+          cd ~/RPL3C-kelompok-5
+          git fetch origin main
+          git reset --hard origin/main
+          docker compose pull app
+          docker compose up -d --no-build
 
-      - name: Deploy via SSH
-        uses: appleboy/ssh-action@v1.2.0
-        with:
-          host: ${{ secrets.VPS_HOST }}
-          port: ${{ secrets.VPS_PORT }}
-          username: ${{ secrets.VPS_USER }}
-          key: ${{ secrets.VPS_SSH_KEY }}
-          script: |
-            set -e
-            if [ ! -d ~/RPL3C-kelompok-5/.git ]; then
-              git clone https://github.com/${{ github.repository }}.git ~/RPL3C-kelompok-5
-            fi
-            cd ~/RPL3C-kelompok-5
-            git fetch origin main
-            git reset --hard origin/main
+          if grep -q '^APP_KEY=$' .env; then
+            docker compose exec -T app php artisan key:generate --force
+          fi
 
-            if [ ! -f .env ]; then
-              cp .env.example .env
-              sed -i 's|^APP_ENV=.*|APP_ENV=production|' .env
-              sed -i 's|^APP_DEBUG=.*|APP_DEBUG=false|' .env
-              sed -i 's|^APP_URL=.*|APP_URL=http://luanginn.my.id|' .env
-              sed -i 's|^DB_CONNECTION=.*|DB_CONNECTION=mysql|' .env
-              sed -i 's|^# DB_HOST=.*|DB_HOST=db|' .env
-              sed -i 's|^# DB_PORT=.*|DB_PORT=3306|' .env
-              sed -i 's|^# DB_DATABASE=.*|DB_DATABASE=luang_in|' .env
-              sed -i 's|^# DB_USERNAME=.*|DB_USERNAME=luangin|' .env
-              sed -i 's|^# DB_PASSWORD=.*|DB_PASSWORD=luangin_secret|' .env
-            fi
-
-            echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
-            docker compose pull app
-            docker compose up -d --no-build
-
-            if grep -q '^APP_KEY=$' .env; then
-              docker compose exec -T app php artisan key:generate --force
-            fi
-
-            docker compose exec -T app php artisan migrate --force
-            docker compose exec -T app php artisan optimize:clear
-            docker compose exec -T app php artisan config:cache
-            docker compose exec -T app php artisan route:cache
-            docker compose exec -T app php artisan view:cache
-            docker image prune -f
+          docker compose exec -T app php artisan optimize:clear
+          docker compose exec -T app php artisan config:cache
+          docker compose exec -T app php artisan route:cache
+          docker compose exec -T app php artisan view:cache
+          docker image prune -f
