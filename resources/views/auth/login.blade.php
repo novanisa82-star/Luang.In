@@ -5,6 +5,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Masuk ke Portal | Luang.In</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/logo.png') }}" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -49,9 +50,7 @@
 
     <header class="max-w-4xl w-full mx-auto pt-2 pb-4 flex items-center justify-between">
         <a href="/" class="inline-flex items-center gap-2 min-h-[44px] text-slate-900 font-extrabold text-lg tracking-tight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4E56C0] rounded-lg px-1">
-            <span class="w-8 h-8 rounded-lg bg-[#4E56C0] text-white flex items-center justify-center">
-                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">work</span>
-            </span>
+            <img src="{{ asset('images/logo.png') }}" alt="Logo Luang.In" width="32" height="32" class="w-8 h-8 rounded-lg object-cover shrink-0" />
             <span>Luang<span class="text-[#4E56C0]">.In</span></span>
         </a>
         <a href="/" class="min-h-[44px] px-3 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#4E56C0] inline-flex items-center gap-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4E56C0]">

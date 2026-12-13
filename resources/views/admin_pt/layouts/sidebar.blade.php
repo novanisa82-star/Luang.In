@@ -3,12 +3,9 @@
     <div class="flex flex-col">
         <!-- Logo Brand -->
         <div class="h-20 px-6 flex items-center gap-3">
-            <div
-                class="w-10 h-10 rounded-xl bg-[#6b21a8] text-white flex items-center justify-center shadow-sm shrink-0">
-                <span class="material-symbols-outlined text-[24px]">deployed_code</span>
-            </div>
+            <img src="{{ asset('images/logo.png') }}" alt="Logo Luang.In" width="40" height="40" class="w-10 h-10 rounded-xl object-cover shrink-0">
             <div>
-                <span class="font-extrabold text-base text-gray-900 leading-tight block">Kerja Serabutan</span>
+                <span class="font-extrabold text-base text-gray-900 leading-tight block">Luang.In</span>
                 <span class="block text-[11px] text-gray-400 font-semibold">Portal Admin PT</span>
             </div>
         </div>

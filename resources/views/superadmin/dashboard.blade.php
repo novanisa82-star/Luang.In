@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard Superadmin - Luang.In</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/logo.png') }}" />
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
     <script src="https://cdn.tailwindcss.com"></script>
@@ -28,9 +29,7 @@
         <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
             <!-- Logo & Title -->
             <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-[#6b21a8] text-white flex items-center justify-center shadow">
-                    <span class="material-symbols-outlined text-[22px]">shield_person</span>
-                </div>
+                <img src="{{ asset('images/logo.png') }}" alt="Logo Luang.In" width="40" height="40" class="w-10 h-10 rounded-xl object-cover shrink-0">
                 <div>
                     <h1 class="text-sm font-extrabold text-gray-900 leading-tight">Luang.In Superadmin</h1>
                     <p class="text-[11px] text-gray-400 font-medium">Panel Moderasi & Verifikasi Mitra</p>

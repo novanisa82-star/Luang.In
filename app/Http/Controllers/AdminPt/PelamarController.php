@@ -60,7 +60,7 @@ class PelamarController extends Controller
             $diterimaCount = Application::where('pekerjaan_id', $selectedLowongan->id)
                 ->where('status', 'diterima')
                 ->count();
-            $targetKebutuhan = 6;
+            $targetKebutuhan = max(1, (int) ($selectedLowongan->kuota ?? 1));
 
             // Paginasi 4 data per halaman
             $pelamars = $query->latest()->paginate(4)->withQueryString();

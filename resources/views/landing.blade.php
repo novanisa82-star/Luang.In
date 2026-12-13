@@ -5,6 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Luang.In | Portal Kerja Harian &amp; Rekrutmen PT/UMKM</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/logo.png') }}" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -75,9 +76,7 @@
     <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-slate-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-4">
             <a href="/" class="flex items-center gap-2.5 min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4E56C0] focus-visible:ring-offset-2 rounded-lg">
-                <span class="w-9 h-9 rounded-lg bg-[#4E56C0] text-white flex items-center justify-center shrink-0">
-                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">work</span>
-                </span>
+                <img src="{{ asset('images/logo.png') }}" alt="Logo Luang.In" width="36" height="36" class="w-9 h-9 rounded-lg object-cover shrink-0" />
                 <span>
                     <span class="font-extrabold text-lg sm:text-xl text-slate-900 tracking-tight block leading-none">
                         Luang<span class="text-[#4E56C0]">.In</span>
@@ -598,7 +597,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div class="space-y-2 max-w-sm">
                 <a href="/" class="inline-flex items-center gap-2 font-extrabold text-lg text-slate-900">
-                    <span class="w-7 h-7 rounded-md bg-[#4E56C0] text-white flex items-center justify-center text-xs font-bold">L</span>
+                    <img src="{{ asset('images/logo.png') }}" alt="Logo Luang.In" width="32" height="32" class="w-8 h-8 rounded-lg object-cover shrink-0" />
                     <span>Luang.In</span>
                 </a>
                 <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
