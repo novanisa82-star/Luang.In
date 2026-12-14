@@ -26,7 +26,7 @@
 
     <!-- Top Navbar Superadmin -->
     <header class="bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm">
-        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 sm:py-4 flex flex-wrap items-center justify-between gap-3">
             <!-- Logo & Title -->
             <div class="flex items-center gap-3">
                 <img src="{{ asset('images/logo.png') }}" alt="Logo Luang.In" width="40" height="40" class="w-10 h-10 rounded-xl object-cover shrink-0">
@@ -37,14 +37,14 @@
             </div>
 
             <!-- Navigation -->
-            <nav class="flex items-center gap-1">
+            <nav class="w-full lg:w-auto flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0">
                 <a href="{{ route('admin_pt.dashboard') }}"
-                   class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-purple-100 text-[#6b21a8] transition">
+                   class="shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold bg-purple-100 text-[#6b21a8] transition">
                     <span class="material-symbols-outlined text-[16px]">verified_user</span>
                     <span>Panel Moderasi</span>
                 </a>
                 <a href="{{ route('superadmin.laporan.index') }}"
-                   class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold text-gray-600 hover:bg-gray-100 transition">
+                   class="shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold text-gray-600 hover:bg-gray-100 transition">
                     <span class="material-symbols-outlined text-[16px]">report</span>
                     <span>Kelola Laporan</span>
                     @if(isset($laporanPendingCount) && $laporanPendingCount > 0)
@@ -54,7 +54,7 @@
                     @endif
                 </a>
                 <a href="{{ route('superadmin.akun.index') }}"
-                   class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold text-gray-600 hover:bg-gray-100 transition">
+                   class="shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold text-gray-600 hover:bg-gray-100 transition">
                     <span class="material-symbols-outlined text-[16px]">manage_accounts</span>
                     <span>Kelola Akun PT</span>
                     @if(isset($totalPTBermasalahCount) && $totalPTBermasalahCount > 0)

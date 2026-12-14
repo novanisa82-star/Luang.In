@@ -5,7 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kelola Akun Mitra PT - Superadmin Luang.In</title>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/png" href="{{ asset('images/logo.png') }}" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -20,19 +21,8 @@
         }
     </script>
     <style>
-        body, p, span, a, button, input, select, textarea, table, th, td, label {
+        body, p, span, a, button, input, select, textarea, table, th, td, label, h1, h2, h3 {
             font-family: 'Plus Jakarta Sans', sans-serif;
-        }
-        .font-heading-serif,
-        h1, h2, h3 {
-            font-family: 'DM Serif Display', Georgia, serif !important;
-            font-weight: 400 !important;
-            letter-spacing: 0.01em;
-        }
-        /* Navbar logo tetap sans/tegas dan icon tetap simbol */
-        .navbar-brand-title {
-            font-family: 'Plus Jakarta Sans', sans-serif !important;
-            font-weight: 800 !important;
         }
         .material-symbols-outlined {
             font-family: 'Material Symbols Outlined' !important;
@@ -51,48 +41,50 @@
         }
     </style>
 </head>
-<body class="bg-[#fcf9f8] font-sans antialiased text-gray-800 min-h-screen">
+<body class="bg-gray-50 font-sans antialiased text-gray-800 min-h-screen">
     
     <!-- Top Navbar Superadmin -->
-    <header class="bg-white border-b border-gray-200/80 sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+    <header class="bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 sm:py-4 flex flex-wrap items-center justify-between gap-3">
+            <!-- Logo & Title -->
             <div class="flex items-center gap-3">
-                <img src="{{ asset('images/logo-luang.png') }}" alt="Logo Luang.In" class="w-10 h-10 object-contain">
+                <img src="{{ asset('images/logo.png') }}" alt="Logo Luang.In" width="40" height="40" class="w-10 h-10 rounded-xl object-cover shrink-0">
                 <div>
-                    <h1 class="navbar-brand-title text-base font-extrabold text-gray-900 leading-tight">Luang.In Superadmin</h1>
-                    <p class="text-[11px] text-gray-400 font-semibold">Pusat Kelola & Pengawasan Akun Mitra</p>
+                    <h1 class="text-sm font-extrabold text-gray-900 leading-tight">Luang.In Superadmin</h1>
+                    <p class="text-[11px] text-gray-400 font-medium">Pusat Kelola & Pengawasan Akun Mitra</p>
                 </div>
             </div>
 
             <!-- Navigation Links 3 Pilar -->
-            <div class="flex items-center gap-2">
+            <nav class="w-full lg:w-auto flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0">
                 <a href="{{ route('admin_pt.dashboard') }}"
-                   class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition">
-                    <span class="material-symbols-outlined text-[18px]">verified_user</span>
+                   class="shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold text-gray-600 hover:bg-gray-100 transition">
+                    <span class="material-symbols-outlined text-[16px]">verified_user</span>
                     <span>Panel Moderasi</span>
                 </a>
                 <a href="{{ route('superadmin.laporan.index') }}"
-                   class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition">
-                    <span class="material-symbols-outlined text-[18px]">report</span>
+                   class="shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold text-gray-600 hover:bg-gray-100 transition">
+                    <span class="material-symbols-outlined text-[16px]">report</span>
                     <span>Kelola Laporan</span>
                 </a>
                 <a href="{{ route('superadmin.akun.index') }}"
-                   class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold bg-[#F4EBF2] text-[#865481] transition">
-                    <span class="material-symbols-outlined text-[18px]">manage_accounts</span>
+                   class="shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold bg-purple-100 text-[#6b21a8] transition">
+                    <span class="material-symbols-outlined text-[16px]">manage_accounts</span>
                     <span>Kelola Akun PT</span>
                 </a>
-            </div>
+            </nav>
 
-            <div class="flex items-center gap-4">
+            <!-- User & Logout -->
+            <div class="flex items-center gap-3">
                 <div class="hidden sm:flex items-center gap-2 text-xs font-semibold text-gray-600 bg-gray-50 border border-gray-200 px-3 py-1.5 rounded-full">
-                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                    <span>{{ auth()->user()->name ?? 'Superadmin' }}</span>
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span>Superadmin: {{ auth()->user()->name ?? 'Superadmin' }}</span>
                 </div>
 
                 <form action="{{ route('logout') }}" method="POST" class="m-0">
                     @csrf
                     <button type="submit"
-                            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-red-50 text-red-700 hover:bg-red-100 border border-red-200 text-xs font-bold transition">
+                            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-red-50 text-red-600 hover:bg-red-600 hover:text-white border border-red-200 text-xs font-bold transition">
                         <span class="material-symbols-outlined text-[16px]">logout</span>
                         <span>Keluar</span>
                     </button>
@@ -216,7 +208,7 @@
                     <h2 class="text-base font-extrabold text-gray-900">Daftar Akun Mitra Perusahaan (Admin PT)</h2>
                     <p class="text-xs text-gray-500 mt-0.5">Kontrol status akses, nonaktifkan (suspend) PT yang bermasalah, atau aktifkan kembali</p>
                 </div>
-                <span class="px-3 py-1 rounded-full bg-[#FAF5F9] text-[#865481] border border-[#EADCE7] text-xs font-bold">
+                <span class="px-3 py-1 rounded-full bg-[#F5F3FF] text-[#6D28D9] border border-[#EADCE7] text-xs font-bold">
                     {{ $mitraPTs->total() }} Akun PT
                 </span>
             </div>
@@ -237,7 +229,7 @@
                             <tr class="hover:bg-gray-50/60 transition align-top {{ $pt->is_suspended ? 'bg-rose-50/20' : '' }}">
                                 <td class="px-6 py-4">
                                     <div class="flex items-start gap-3">
-                                        <div class="w-10 h-10 rounded-xl {{ $pt->is_suspended ? 'bg-rose-100 text-rose-700' : 'bg-[#F4EBF2] text-[#865481]' }} font-extrabold text-xs flex items-center justify-center shrink-0">
+                                        <div class="w-10 h-10 rounded-xl {{ $pt->is_suspended ? 'bg-rose-100 text-rose-700' : 'bg-[#F4EBF2] text-[#6D28D9]' }} font-extrabold text-xs flex items-center justify-center shrink-0">
                                             {{ strtoupper(substr($pt->name, 0, 2)) }}
                                         </div>
                                         <div>
@@ -260,7 +252,7 @@
 
                                 <td class="px-6 py-4 text-xs">
                                     <div class="space-y-1">
-                                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-[#FAF5F9] text-[#865481] font-bold text-[11px]">
+                                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-[#F5F3FF] text-[#6D28D9] font-bold text-[11px]">
                                             <span class="material-symbols-outlined text-[14px]">work</span>
                                             {{ $pt->pekerjaans_count ?? 0 }} Lowongan
                                         </span>

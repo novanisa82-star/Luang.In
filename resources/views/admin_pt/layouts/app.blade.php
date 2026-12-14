@@ -61,12 +61,12 @@
     <!-- Memanggil Sidebar -->
     @include('admin_pt.layouts.sidebar')
 
-    <div class="pl-[260px]">
+    <div class="lg:pl-[260px] transition-all duration-200">
         <!-- Memanggil Header -->
         @include('admin_pt.layouts.header')
 
         <!-- Tempat Konten Berubah-ubah dengan AOS Animation -->
-        <main class="w-full pt-16 bg-[#fcf9f8] min-h-[calc(100vh-64px)]" data-aos="fade-up" data-aos-duration="600">
+        <main class="w-full pt-16 bg-[#fcf9f8] min-h-[calc(100vh-64px)] overflow-x-hidden" data-aos="fade-up" data-aos-duration="600">
             @yield('content')
         </main>
     </div>
@@ -74,6 +74,17 @@
     <!-- AOS (Animate On Scroll) JS CDN & Initialization -->
     <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
     <script>
+        function toggleAdminSidebar(forceOpen) {
+            const sidebar = document.getElementById('adminSidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            if (!sidebar || !overlay) return;
+            const isClosed = sidebar.classList.contains('-translate-x-full');
+            const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : isClosed;
+            sidebar.classList.toggle('-translate-x-full', !shouldOpen);
+            overlay.classList.toggle('hidden', !shouldOpen);
+            document.body.classList.toggle('overflow-hidden', shouldOpen);
+        }
+
         document.addEventListener("DOMContentLoaded", function () {
             AOS.init({
                 duration: 700,

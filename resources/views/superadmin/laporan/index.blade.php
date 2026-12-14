@@ -5,7 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kelola Laporan & Pengaduan - Superadmin Luang.In</title>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/png" href="{{ asset('images/logo.png') }}" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -20,19 +21,8 @@
         }
     </script>
     <style>
-        body, p, span, a, button, input, select, textarea, table, th, td, label {
+        body, p, span, a, button, input, select, textarea, table, th, td, label, h1, h2, h3 {
             font-family: 'Plus Jakarta Sans', sans-serif;
-        }
-        .font-heading-serif,
-        h1, h2, h3 {
-            font-family: 'DM Serif Display', Georgia, serif !important;
-            font-weight: 400 !important;
-            letter-spacing: 0.01em;
-        }
-        /* Navbar logo tetap sans/tegas dan icon tetap simbol */
-        .navbar-brand-title {
-            font-family: 'Plus Jakarta Sans', sans-serif !important;
-            font-weight: 800 !important;
         }
         .material-symbols-outlined {
             font-family: 'Material Symbols Outlined' !important;
@@ -51,48 +41,50 @@
         }
     </style>
 </head>
-<body class="bg-[#fcf9f8] font-sans antialiased text-gray-800 min-h-screen">
+<body class="bg-gray-50 font-sans antialiased text-gray-800 min-h-screen">
     
     <!-- Top Navbar Superadmin -->
-    <header class="bg-white border-b border-gray-200/80 sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+    <header class="bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 sm:py-4 flex flex-wrap items-center justify-between gap-3">
+            <!-- Logo & Title -->
             <div class="flex items-center gap-3">
-                <img src="{{ asset('images/logo-luang.png') }}" alt="Logo Luang.In" class="w-10 h-10 object-contain">
+                <img src="{{ asset('images/logo.png') }}" alt="Logo Luang.In" width="40" height="40" class="w-10 h-10 rounded-xl object-cover shrink-0">
                 <div>
-                    <h1 class="navbar-brand-title text-base font-extrabold text-gray-900 leading-tight">Luang.In Superadmin</h1>
-                    <p class="text-[11px] text-gray-400 font-semibold">Pusat Kelola Laporan & Pengaduan</p>
+                    <h1 class="text-sm font-extrabold text-gray-900 leading-tight">Luang.In Superadmin</h1>
+                    <p class="text-[11px] text-gray-400 font-medium">Pusat Kelola Laporan & Pengaduan</p>
                 </div>
             </div>
 
             <!-- Navigation Links 3 Pilar -->
-            <div class="flex items-center gap-2">
+            <nav class="w-full lg:w-auto flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0">
                 <a href="{{ route('admin_pt.dashboard') }}"
-                   class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition">
-                    <span class="material-symbols-outlined text-[18px]">verified_user</span>
+                   class="shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold text-gray-600 hover:bg-gray-100 transition">
+                    <span class="material-symbols-outlined text-[16px]">verified_user</span>
                     <span>Panel Moderasi</span>
                 </a>
                 <a href="{{ route('superadmin.laporan.index') }}"
-                   class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold bg-[#F4EBF2] text-[#865481] transition">
-                    <span class="material-symbols-outlined text-[18px]">report</span>
+                   class="shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold bg-purple-100 text-[#6b21a8] transition">
+                    <span class="material-symbols-outlined text-[16px]">report</span>
                     <span>Kelola Laporan</span>
                 </a>
                 <a href="{{ route('superadmin.akun.index') }}"
-                   class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition">
-                    <span class="material-symbols-outlined text-[18px]">manage_accounts</span>
+                   class="shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold text-gray-600 hover:bg-gray-100 transition">
+                    <span class="material-symbols-outlined text-[16px]">manage_accounts</span>
                     <span>Kelola Akun PT</span>
                 </a>
-            </div>
+            </nav>
 
-            <div class="flex items-center gap-4">
+            <!-- User & Logout -->
+            <div class="flex items-center gap-3">
                 <div class="hidden sm:flex items-center gap-2 text-xs font-semibold text-gray-600 bg-gray-50 border border-gray-200 px-3 py-1.5 rounded-full">
-                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                    <span>{{ auth()->user()->name ?? 'Superadmin' }}</span>
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span>Superadmin: {{ auth()->user()->name ?? 'Superadmin' }}</span>
                 </div>
 
                 <form action="{{ route('logout') }}" method="POST" class="m-0">
                     @csrf
                     <button type="submit"
-                            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-red-50 text-red-700 hover:bg-red-100 border border-red-200 text-xs font-bold transition">
+                            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-red-50 text-red-600 hover:bg-red-600 hover:text-white border border-red-200 text-xs font-bold transition">
                         <span class="material-symbols-outlined text-[16px]">logout</span>
                         <span>Keluar</span>
                     </button>
@@ -121,7 +113,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-gray-200/80 pb-4">
             <div class="flex items-center gap-3">
                 <a href="{{ route('superadmin.laporan.index', ['tab' => 'pengaduan']) }}"
-                   class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition-all {{ $tab === 'pengaduan' ? 'bg-[#9E6899] text-white shadow-sm' : 'bg-white text-gray-600 border border-gray-200 hover:bg-gray-50' }}">
+                   class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition-all {{ $tab === 'pengaduan' ? 'bg-[#6D28D9] text-white shadow-sm' : 'bg-white text-gray-600 border border-gray-200 hover:bg-gray-50' }}">
                     <span class="material-symbols-outlined text-[18px]">gavel</span>
                     <span>Pengaduan & Pelanggaran</span>
                     @if($laporanMenunggu > 0)
@@ -132,7 +124,7 @@
                 </a>
 
                 <a href="{{ route('superadmin.laporan.index', ['tab' => 'rekap']) }}"
-                   class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition-all {{ $tab === 'rekap' ? 'bg-[#9E6899] text-white shadow-sm' : 'bg-white text-gray-600 border border-gray-200 hover:bg-gray-50' }}">
+                   class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition-all {{ $tab === 'rekap' ? 'bg-[#6D28D9] text-white shadow-sm' : 'bg-white text-gray-600 border border-gray-200 hover:bg-gray-50' }}">
                     <span class="material-symbols-outlined text-[18px]">analytics</span>
                     <span>Rekapitulasi Platform & Cetak</span>
                 </a>
@@ -140,7 +132,7 @@
 
             @if($tab === 'pengaduan')
                 <button type="button" onclick="document.getElementById('modalTambahLaporan').classList.remove('hidden')"
-                        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-[#EADCE7] text-[#865481] hover:bg-[#FAF5F9] text-xs font-bold transition shadow-sm self-start sm:self-auto">
+                        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-[#EADCE7] text-[#6D28D9] hover:bg-[#F5F3FF] text-xs font-bold transition shadow-sm self-start sm:self-auto">
                     <span class="material-symbols-outlined text-[18px]">add_circle</span>
                     <span>Catat Pengaduan Baru</span>
                 </button>
@@ -231,7 +223,7 @@
                     @endif
 
                     <select name="kategori" onchange="this.form.submit()"
-                            class="px-3 py-2 bg-gray-50 border border-gray-200 rounded-xl text-xs font-medium text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#9E6899]">
+                            class="px-3 py-2 bg-gray-50 border border-gray-200 rounded-xl text-xs font-medium text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#6D28D9]">
                         <option value="">Semua Kategori</option>
                         <option value="penipuan_loker" {{ $kategoriFilter === 'penipuan_loker' ? 'selected' : '' }}>Dugaan Penipuan Loker</option>
                         <option value="upah_tidak_sesuai" {{ $kategoriFilter === 'upah_tidak_sesuai' ? 'selected' : '' }}>Upah Tidak Sesuai</option>
@@ -243,7 +235,7 @@
 
                     <div class="relative flex-1 md:w-56">
                         <input type="text" name="search" value="{{ $search }}" placeholder="Cari judul / pelapor..."
-                               class="w-full pl-9 pr-3 py-2 bg-gray-50 border border-gray-200 rounded-xl text-xs font-medium text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#9E6899]">
+                               class="w-full pl-9 pr-3 py-2 bg-gray-50 border border-gray-200 rounded-xl text-xs font-medium text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#6D28D9]">
                         <span class="material-symbols-outlined absolute left-2.5 top-2.5 text-gray-400 text-[16px]">search</span>
                     </div>
 
@@ -263,7 +255,7 @@
                         <h2 class="text-base font-extrabold text-gray-900">Daftar Pengaduan & Laporan Masalah</h2>
                         <p class="text-xs text-gray-500 mt-0.5">Tinjau laporan dugaan penipuan, perselisihan upah, atau pelanggaran SOP pekerjaan</p>
                     </div>
-                    <span class="px-3 py-1 rounded-full bg-[#FAF5F9] text-[#865481] border border-[#EADCE7] text-xs font-bold">
+                    <span class="px-3 py-1 rounded-full bg-[#F5F3FF] text-[#6D28D9] border border-[#EADCE7] text-xs font-bold">
                         {{ $laporans->total() }} Laporan Ditemukan
                     </span>
                 </div>
@@ -315,7 +307,7 @@
                                                 <div class="pt-1 border-t border-gray-100">
                                                     <span class="text-gray-400 block text-[10px] uppercase font-bold">Terlapor / Lowongan:</span>
                                                     @if($lap->terlapor)
-                                                        <span class="font-semibold text-[#865481] block">{{ $lap->terlapor->name }}</span>
+                                                        <span class="font-semibold text-[#6D28D9] block">{{ $lap->terlapor->name }}</span>
                                                     @endif
                                                     @if($lap->pekerjaan)
                                                         <span class="text-gray-600 text-[11px] block truncate">Loker: {{ $lap->pekerjaan->judul }}</span>
@@ -358,7 +350,7 @@
                                         <div class="flex items-center justify-end gap-1.5">
                                             <!-- Tombol Tindak Lanjut (Modal) -->
                                             <button type="button" onclick="bukaModalTindak({{ $lap->id }}, '{{ $lap->status }}', '{{ addslashes($lap->tindakan_superadmin ?? '') }}', '{{ addslashes($lap->judul) }}')"
-                                                    class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#9E6899] text-white hover:bg-[#865481] text-xs font-bold transition shadow-sm">
+                                                    class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#6D28D9] text-white hover:bg-[#6D28D9] text-xs font-bold transition shadow-sm">
                                                 <span class="material-symbols-outlined text-[15px]">edit_note</span>
                                                 <span>Tindak</span>
                                             </button>
@@ -400,13 +392,13 @@
             <!-- Section Rekapitulasi Platform -->
             <div class="space-y-6">
                 <!-- Banner Cetak -->
-                <div class="bg-gradient-to-r from-[#573254] via-[#6F426B] to-[#9E6899] rounded-3xl p-8 text-white shadow-lg flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="bg-gradient-to-r from-[#573254] via-[#6F426B] to-[#6D28D9] rounded-3xl p-8 text-white shadow-lg flex flex-col md:flex-row items-center justify-between gap-6">
                     <div class="space-y-2">
                         <span class="px-3 py-1 rounded-full bg-white/20 text-white text-xs font-bold uppercase tracking-wider backdrop-blur-sm">
                             Pusat Laporan & Ekspor
                         </span>
                         <h2 class="text-2xl font-extrabold text-white">Laporan Rekapitulasi Aktivitas Platform</h2>
-                        <p class="text-sm text-[#F4EBF2] max-w-xl">
+                        <p class="text-sm text-[#F5F3FF] max-w-xl">
                             Unduh atau cetak laporan resmi operasional platform Luang.In (data mitra perusahaan, pekerjaan serabutan, pelamar terverifikasi, dan status kepatuhan).
                         </p>
                     </div>
@@ -423,7 +415,7 @@
                         </div>
 
                         <button type="button" onclick="bukaHalamanCetak()"
-                                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-white text-[#865481] hover:bg-[#FAF5F9] font-extrabold text-xs shadow-md transition transform hover:-translate-y-0.5">
+                                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-white text-[#6D28D9] hover:bg-[#F5F3FF] font-extrabold text-xs shadow-md transition transform hover:-translate-y-0.5">
                             <span class="material-symbols-outlined text-[18px]">print</span>
                             <span>Cetak / Simpan PDF Laporan</span>
                         </button>
@@ -437,7 +429,7 @@
                         <div>
                             <div class="flex items-center justify-between">
                                 <span class="text-xs font-bold text-gray-400 uppercase tracking-wider">Mitra Perusahaan</span>
-                                <span class="w-10 h-10 rounded-xl bg-[#FAF5F9] text-[#865481] flex items-center justify-center">
+                                <span class="w-10 h-10 rounded-xl bg-[#F5F3FF] text-[#6D28D9] flex items-center justify-center">
                                     <span class="material-symbols-outlined text-[22px]">domain</span>
                                 </span>
                             </div>
@@ -496,14 +488,14 @@
                         </div>
                         <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs">
                             <span class="text-gray-500">Tingkat Penanganan:</span>
-                            <span class="font-bold text-[#865481]">{{ $totalLaporan > 0 ? round(($laporanSelesai/$totalLaporan)*100) : 100 }}% Tuntas</span>
+                            <span class="font-bold text-[#6D28D9]">{{ $totalLaporan > 0 ? round(($laporanSelesai/$totalLaporan)*100) : 100 }}% Tuntas</span>
                         </div>
                     </div>
                 </div>
 
                 <!-- Info Panduan Cetak Laporan -->
-                <div class="bg-[#FAF5F9] border border-[#EADCE7] rounded-2xl p-6 flex items-start gap-4">
-                    <span class="material-symbols-outlined text-[28px] text-[#9E6899] shrink-0 mt-0.5">info</span>
+                <div class="bg-[#F5F3FF] border border-[#EADCE7] rounded-2xl p-6 flex items-start gap-4">
+                    <span class="material-symbols-outlined text-[28px] text-[#6D28D9] shrink-0 mt-0.5">info</span>
                     <div class="text-xs text-[#573254] leading-relaxed space-y-1">
                         <h4 class="font-bold text-sm text-[#3D1F3B]">Petunjuk Cetak Dokumen Laporan:</h4>
                         <p>Format cetak otomatis menyusun ringkasan eksekutif, tabel mitra usaha aktif, lowongan yang disetujui, dan rekapitulasi penyelesaian pengaduan.</p>
@@ -521,7 +513,7 @@
         <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-5 animate-scale-in">
             <div class="flex items-center justify-between border-b border-gray-100 pb-3">
                 <div class="flex items-center gap-2.5">
-                    <div class="w-9 h-9 rounded-xl bg-[#F4EBF2] text-[#865481] flex items-center justify-center">
+                    <div class="w-9 h-9 rounded-xl bg-[#F5F3FF] text-[#6D28D9] flex items-center justify-center">
                         <span class="material-symbols-outlined text-[20px]">gavel</span>
                     </div>
                     <div>
@@ -543,7 +535,7 @@
                 <div>
                     <label class="block text-xs font-bold text-gray-700 mb-1.5">Status Keputusan Superadmin</label>
                     <select name="status" id="modalStatusSelect" required
-                            class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs font-bold text-gray-800 focus:ring-2 focus:ring-[#9E6899] focus:outline-none bg-white">
+                            class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs font-bold text-gray-800 focus:ring-2 focus:ring-[#6D28D9] focus:outline-none bg-white">
                         <option value="menunggu">Menunggu Investigasi</option>
                         <option value="proses">Sedang Ditinjau / Mediasi (Diproses)</option>
                         <option value="selesai">Selesai Ditindak (Tuntas / Sanksi Diberikan)</option>
@@ -555,7 +547,7 @@
                     <label class="block text-xs font-bold text-gray-700 mb-1.5">Catatan Tindakan / Keputusan Superadmin</label>
                     <textarea name="tindakan_superadmin" id="modalTindakanText" rows="3" required
                               placeholder="Tuliskan tindakan yang diambil (misal: Menghubungi PT via WA, Memberikan peringatan, Menutup loker penipuan, dll)..."
-                              class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs font-medium text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-[#9E6899] focus:outline-none"></textarea>
+                              class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs font-medium text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-[#6D28D9] focus:outline-none"></textarea>
                 </div>
 
                 <div class="p-3 bg-rose-50 border border-rose-200 rounded-xl">
@@ -572,7 +564,7 @@
                         Batal
                     </button>
                     <button type="submit"
-                            class="px-5 py-2 rounded-xl bg-[#9E6899] text-white font-bold text-xs hover:bg-[#865481] transition shadow-sm flex items-center gap-1.5">
+                            class="px-5 py-2 rounded-xl bg-[#6D28D9] text-white font-bold text-xs hover:bg-[#6D28D9] transition shadow-sm flex items-center gap-1.5">
                         <span class="material-symbols-outlined text-[16px]">save</span>
                         <span>Simpan Keputusan</span>
                     </button>
@@ -586,7 +578,7 @@
         <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-5">
             <div class="flex items-center justify-between border-b border-gray-100 pb-3">
                 <div class="flex items-center gap-2.5">
-                    <div class="w-9 h-9 rounded-xl bg-[#F4EBF2] text-[#865481] flex items-center justify-center">
+                    <div class="w-9 h-9 rounded-xl bg-[#F5F3FF] text-[#6D28D9] flex items-center justify-center">
                         <span class="material-symbols-outlined text-[20px]">add_alert</span>
                     </div>
                     <div>
@@ -605,7 +597,7 @@
                 <div>
                     <label class="block text-xs font-bold text-gray-700 mb-1">Kategori Masalah *</label>
                     <select name="kategori" required
-                            class="w-full px-3.5 py-2 rounded-xl border border-gray-200 text-xs font-bold text-gray-800 focus:ring-2 focus:ring-[#9E6899] focus:outline-none">
+                            class="w-full px-3.5 py-2 rounded-xl border border-gray-200 text-xs font-bold text-gray-800 focus:ring-2 focus:ring-[#6D28D9] focus:outline-none">
                         <option value="penipuan_loker">Dugaan Penipuan Loker</option>
                         <option value="upah_tidak_sesuai">Upah Tidak Sesuai Kesepakatan</option>
                         <option value="pelanggaran_sop">Pelanggaran SOP / Perilaku Tidak Pantas</option>
@@ -618,26 +610,26 @@
                 <div>
                     <label class="block text-xs font-bold text-gray-700 mb-1">Judul Ringkas Pengaduan *</label>
                     <input type="text" name="judul" required placeholder="Contoh: Upah dipotong tanpa konfirmasi"
-                           class="w-full px-3.5 py-2 rounded-xl border border-gray-200 text-xs font-medium text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-[#9E6899] focus:outline-none">
+                           class="w-full px-3.5 py-2 rounded-xl border border-gray-200 text-xs font-medium text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-[#6D28D9] focus:outline-none">
                 </div>
 
                 <div class="grid grid-cols-2 gap-3">
                     <div>
                         <label class="block text-xs font-bold text-gray-700 mb-1">Nama Pelapor</label>
                         <input type="text" name="nama_pelapor" placeholder="Nama pekerja / pelapor"
-                               class="w-full px-3.5 py-2 rounded-xl border border-gray-200 text-xs font-medium text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-[#9E6899] focus:outline-none">
+                               class="w-full px-3.5 py-2 rounded-xl border border-gray-200 text-xs font-medium text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-[#6D28D9] focus:outline-none">
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-gray-700 mb-1">No. WhatsApp Pelapor</label>
                         <input type="text" name="kontak_pelapor" placeholder="08xxxxxxxx"
-                               class="w-full px-3.5 py-2 rounded-xl border border-gray-200 text-xs font-medium text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-[#9E6899] focus:outline-none">
+                               class="w-full px-3.5 py-2 rounded-xl border border-gray-200 text-xs font-medium text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-[#6D28D9] focus:outline-none">
                     </div>
                 </div>
 
                 <div>
                     <label class="block text-xs font-bold text-gray-700 mb-1">Pihak Terlapor (Mitra PT jika ada)</label>
                     <select name="terlapor_id"
-                            class="w-full px-3.5 py-2 rounded-xl border border-gray-200 text-xs font-medium text-gray-800 focus:ring-2 focus:ring-[#9E6899] focus:outline-none">
+                            class="w-full px-3.5 py-2 rounded-xl border border-gray-200 text-xs font-medium text-gray-800 focus:ring-2 focus:ring-[#6D28D9] focus:outline-none">
                         <option value="">-- Pilih Mitra PT Terkait (Opsional) --</option>
                         @foreach($listPT as $pt)
                             <option value="{{ $pt->id }}">{{ $pt->name }} ({{ $pt->email }})</option>
@@ -648,7 +640,7 @@
                 <div>
                     <label class="block text-xs font-bold text-gray-700 mb-1">Kronologi / Rincian Laporan *</label>
                     <textarea name="deskripsi" rows="3" required placeholder="Jelaskan detail pengaduan, waktu kejadian, dan fakta yang dilaporkan..."
-                              class="w-full px-3.5 py-2 rounded-xl border border-gray-200 text-xs font-medium text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-[#9E6899] focus:outline-none"></textarea>
+                              class="w-full px-3.5 py-2 rounded-xl border border-gray-200 text-xs font-medium text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-[#6D28D9] focus:outline-none"></textarea>
                 </div>
 
                 <div class="flex items-center justify-end gap-2 pt-2">
@@ -657,7 +649,7 @@
                         Batal
                     </button>
                     <button type="submit"
-                            class="px-5 py-2 rounded-xl bg-[#9E6899] text-white font-bold text-xs hover:bg-[#865481] transition shadow-sm">
+                            class="px-5 py-2 rounded-xl bg-[#6D28D9] text-white font-bold text-xs hover:bg-[#6D28D9] transition shadow-sm">
                         Simpan Laporan
                     </button>
                 </div>

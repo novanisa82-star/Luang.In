@@ -19,9 +19,9 @@
                 extend: {
                     colors: {
                         brand: {
-                            DEFAULT: '#4E56C0',
-                            hover: '#3F46A6',
-                            soft: '#EEF0FB',
+                            DEFAULT: '#6D28D9',
+                            hover: '#5B21B6',
+                            soft: '#F5F3FF',
                         }
                     },
                     fontFamily: {
@@ -49,11 +49,11 @@
 <body class="bg-[#F8FAFC] font-sans antialiased text-slate-900 min-h-screen flex flex-col justify-between p-4 sm:p-6">
 
     <header class="max-w-5xl w-full mx-auto pt-2 pb-4 flex items-center justify-between">
-        <a href="/" class="inline-flex items-center gap-2 min-h-[44px] text-slate-900 font-extrabold text-lg tracking-tight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4E56C0] rounded-lg px-1">
+        <a href="/" class="inline-flex items-center gap-2 min-h-[44px] text-slate-900 font-extrabold text-lg tracking-tight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6D28D9] rounded-lg px-1">
             <img src="{{ asset('images/logo.png') }}" alt="Logo Luang.In" width="32" height="32" class="w-8 h-8 rounded-lg object-cover shrink-0" />
-            <span>Luang<span class="text-[#4E56C0]">.In</span></span>
+            <span>Luang<span class="text-[#6D28D9]">.In</span></span>
         </a>
-        <a href="/" class="min-h-[44px] px-3 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#4E56C0] inline-flex items-center gap-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4E56C0]">
+        <a href="/" class="min-h-[44px] px-3 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#6D28D9] inline-flex items-center gap-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6D28D9]">
             <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
             <span>Beranda</span>
         </a>
@@ -62,7 +62,7 @@
     <main class="w-full max-w-5xl mx-auto my-auto">
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12" data-aos="fade-up">
             <!-- Panel Info Kiri -->
-            <aside class="lg:col-span-4 bg-[#4E56C0] text-white p-6 sm:p-8 flex flex-col justify-between space-y-6">
+            <aside class="lg:col-span-4 bg-[#6D28D9] text-white p-6 sm:p-8 flex flex-col justify-between space-y-6">
                 <div class="space-y-3">
                     <span class="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-white/15">
                         <span class="material-symbols-outlined text-[22px]" aria-hidden="true">add_business</span>
@@ -70,12 +70,12 @@
                     <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight leading-snug">
                         Pendaftaran Mitra PT &amp; UMKM
                     </h2>
-                    <p class="text-xs sm:text-sm text-[#EEF0FB] leading-relaxed">
+                    <p class="text-xs sm:text-sm text-[#F5F3FF] leading-relaxed">
                         Kami memverifikasi identitas setiap mitra usaha agar pencari kerja merasa aman saat melamar.
                     </p>
                 </div>
 
-                <div class="space-y-3 pt-4 border-t border-white/20 text-xs sm:text-sm text-[#EEF0FB]">
+                <div class="space-y-3 pt-4 border-t border-white/20 text-xs sm:text-sm text-[#F5F3FF]">
                     <div class="flex items-start gap-2.5">
                         <span class="font-bold text-white shrink-0">01</span>
                         <span>Isi data penanggung jawab (PIC) dan akun masuk.</span>
@@ -106,22 +106,22 @@
                 <nav aria-label="Tahapan pendaftaran" class="mb-7">
                     <div class="grid grid-cols-3 gap-2 relative">
                         <div class="hidden sm:block absolute left-12 right-12 top-5 h-0.5 bg-slate-200 z-0"></div>
-                        <div id="progressBar" class="hidden sm:block absolute left-12 top-5 h-0.5 bg-[#4E56C0] z-0 transition-all duration-200" style="width: 0%;"></div>
+                        <div id="progressBar" class="hidden sm:block absolute left-12 top-5 h-0.5 bg-[#6D28D9] z-0 transition-all duration-200" style="width: 0%;"></div>
 
                         <button type="button" id="stepBtn1" onclick="goToStep(1)"
-                                class="relative z-10 min-h-[44px] flex flex-col items-center gap-1.5 rounded-lg py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4E56C0]">
-                            <span id="stepBadge1" class="w-9 h-9 rounded-full flex items-center justify-center font-bold text-sm bg-[#4E56C0] text-white transition-colors">1</span>
-                            <span id="stepLabel1" class="text-xs font-bold text-[#4E56C0]">Data PIC</span>
+                                class="relative z-10 min-h-[44px] flex flex-col items-center gap-1.5 rounded-lg py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6D28D9]">
+                            <span id="stepBadge1" class="w-9 h-9 rounded-full flex items-center justify-center font-bold text-sm bg-[#6D28D9] text-white transition-colors">1</span>
+                            <span id="stepLabel1" class="text-xs font-bold text-[#6D28D9]">Data PIC</span>
                         </button>
 
                         <button type="button" id="stepBtn2" onclick="goToStep(2)"
-                                class="relative z-10 min-h-[44px] flex flex-col items-center gap-1.5 rounded-lg py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4E56C0]">
+                                class="relative z-10 min-h-[44px] flex flex-col items-center gap-1.5 rounded-lg py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6D28D9]">
                             <span id="stepBadge2" class="w-9 h-9 rounded-full flex items-center justify-center font-bold text-sm bg-slate-100 text-slate-600 border border-slate-300 transition-colors">2</span>
                             <span id="stepLabel2" class="text-xs font-semibold text-slate-500">Profil Usaha</span>
                         </button>
 
                         <button type="button" id="stepBtn3" onclick="goToStep(3)"
-                                class="relative z-10 min-h-[44px] flex flex-col items-center gap-1.5 rounded-lg py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4E56C0]">
+                                class="relative z-10 min-h-[44px] flex flex-col items-center gap-1.5 rounded-lg py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6D28D9]">
                             <span id="stepBadge3" class="w-9 h-9 rounded-full flex items-center justify-center font-bold text-sm bg-slate-100 text-slate-600 border border-slate-300 transition-colors">3</span>
                             <span id="stepLabel3" class="text-xs font-semibold text-slate-500">Dokumen</span>
                         </button>
@@ -155,8 +155,8 @@
 
                     <!-- STEP 1: DATA PIC & AKUN -->
                     <div id="step1" class="space-y-4">
-                        <div class="p-3.5 rounded-xl bg-[#EEF0FB] border border-[#D5D8F5] text-xs sm:text-sm text-slate-800 flex items-start gap-2.5">
-                            <span class="material-symbols-outlined text-[#4E56C0] text-[20px] shrink-0 mt-0.5" aria-hidden="true">badge</span>
+                        <div class="p-3.5 rounded-xl bg-[#F5F3FF] border border-[#D5D8F5] text-xs sm:text-sm text-slate-800 flex items-start gap-2.5">
+                            <span class="material-symbols-outlined text-[#6D28D9] text-[20px] shrink-0 mt-0.5" aria-hidden="true">badge</span>
                             <div>
                                 <strong class="font-bold text-slate-900">Langkah 1: Data Penanggung Jawab (PIC).</strong>
                                 Isi identitas HRD atau pemilik usaha yang mengelola akun ini.
@@ -172,7 +172,7 @@
                                     <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]" aria-hidden="true">person</span>
                                     <input type="text" id="nama_pic" name="nama_pic" value="{{ old('nama_pic') }}" required
                                            placeholder="Nama lengkap penanggung jawab"
-                                           class="w-full min-h-[44px] pl-10 pr-4 py-2.5 rounded-lg bg-white border border-slate-300 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#4E56C0] focus:border-[#4E56C0] transition-colors" />
+                                           class="w-full min-h-[44px] pl-10 pr-4 py-2.5 rounded-lg bg-white border border-slate-300 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#6D28D9] focus:border-[#6D28D9] transition-colors" />
                                 </div>
                             </div>
 
@@ -184,7 +184,7 @@
                                     <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]" aria-hidden="true">work</span>
                                     <input type="text" id="jabatan_pic" name="jabatan_pic" value="{{ old('jabatan_pic') }}" required
                                            placeholder="HRD, Owner, atau Manager"
-                                           class="w-full min-h-[44px] pl-10 pr-4 py-2.5 rounded-lg bg-white border border-slate-300 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#4E56C0] focus:border-[#4E56C0] transition-colors" />
+                                           class="w-full min-h-[44px] pl-10 pr-4 py-2.5 rounded-lg bg-white border border-slate-300 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#6D28D9] focus:border-[#6D28D9] transition-colors" />
                                 </div>
                             </div>
                         </div>
@@ -198,7 +198,7 @@
                                     <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]" aria-hidden="true">mail</span>
                                     <input type="email" id="email" name="email" value="{{ old('email') }}" required autocomplete="email"
                                            placeholder="email@perusahaan.co.id"
-                                           class="w-full min-h-[44px] pl-10 pr-4 py-2.5 rounded-lg bg-white border border-slate-300 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#4E56C0] focus:border-[#4E56C0] transition-colors" />
+                                           class="w-full min-h-[44px] pl-10 pr-4 py-2.5 rounded-lg bg-white border border-slate-300 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#6D28D9] focus:border-[#6D28D9] transition-colors" />
                                 </div>
                             </div>
 
@@ -210,7 +210,7 @@
                                     <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]" aria-hidden="true">chat</span>
                                     <input type="text" id="whatsapp" name="whatsapp" value="{{ old('whatsapp') }}" required
                                            placeholder="08xxxxxxxxxx atau 628xxxxxxxxxx"
-                                           class="w-full min-h-[44px] pl-10 pr-4 py-2.5 rounded-lg bg-white border border-slate-300 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#4E56C0] focus:border-[#4E56C0] transition-colors" />
+                                           class="w-full min-h-[44px] pl-10 pr-4 py-2.5 rounded-lg bg-white border border-slate-300 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#6D28D9] focus:border-[#6D28D9] transition-colors" />
                                 </div>
                             </div>
                         </div>
@@ -224,10 +224,10 @@
                                     <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]" aria-hidden="true">lock</span>
                                     <input type="password" id="regPassword" name="password" required minlength="6" autocomplete="new-password"
                                            placeholder="Minimal 6 karakter"
-                                           class="w-full min-h-[44px] pl-10 pr-12 py-2.5 rounded-lg bg-white border border-slate-300 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#4E56C0] focus:border-[#4E56C0] transition-colors" />
+                                           class="w-full min-h-[44px] pl-10 pr-12 py-2.5 rounded-lg bg-white border border-slate-300 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#6D28D9] focus:border-[#6D28D9] transition-colors" />
                                     <button type="button" onclick="togglePassword('regPassword', 'regPasswordIcon')"
                                             aria-label="Tampilkan atau sembunyikan password"
-                                            class="absolute right-1 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] text-slate-500 hover:text-slate-800 flex items-center justify-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4E56C0]">
+                                            class="absolute right-1 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] text-slate-500 hover:text-slate-800 flex items-center justify-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6D28D9]">
                                         <span id="regPasswordIcon" class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
                                     </button>
                                 </div>
@@ -241,10 +241,10 @@
                                     <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]" aria-hidden="true">lock_reset</span>
                                     <input type="password" id="regPasswordConfirm" name="password_confirmation" required minlength="6" autocomplete="new-password"
                                            placeholder="Ulangi password"
-                                           class="w-full min-h-[44px] pl-10 pr-12 py-2.5 rounded-lg bg-white border border-slate-300 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#4E56C0] focus:border-[#4E56C0] transition-colors" />
+                                           class="w-full min-h-[44px] pl-10 pr-12 py-2.5 rounded-lg bg-white border border-slate-300 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#6D28D9] focus:border-[#6D28D9] transition-colors" />
                                     <button type="button" onclick="togglePassword('regPasswordConfirm', 'regPasswordConfirmIcon')"
                                             aria-label="Tampilkan atau sembunyikan konfirmasi password"
-                                            class="absolute right-1 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] text-slate-500 hover:text-slate-800 flex items-center justify-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4E56C0]">
+                                            class="absolute right-1 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] text-slate-500 hover:text-slate-800 flex items-center justify-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6D28D9]">
                                         <span id="regPasswordConfirmIcon" class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
                                     </button>
                                 </div>
@@ -253,7 +253,7 @@
 
                         <div class="pt-2">
                             <button type="button" onclick="nextStep(1)"
-                                    class="w-full min-h-[44px] py-3 px-4 rounded-lg bg-[#4E56C0] hover:bg-[#3F46A6] text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4E56C0] focus-visible:ring-offset-2">
+                                    class="w-full min-h-[44px] py-3 px-4 rounded-lg bg-[#6D28D9] hover:bg-[#5B21B6] text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6D28D9] focus-visible:ring-offset-2">
                                 <span>Lanjut ke Profil Usaha</span>
                                 <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
                             </button>
@@ -262,8 +262,8 @@
 
                     <!-- STEP 2: PROFIL USAHA -->
                     <div id="step2" class="hidden space-y-4">
-                        <div class="p-3.5 rounded-xl bg-[#EEF0FB] border border-[#D5D8F5] text-xs sm:text-sm text-slate-800 flex items-start gap-2.5">
-                            <span class="material-symbols-outlined text-[#4E56C0] text-[20px] shrink-0 mt-0.5" aria-hidden="true">storefront</span>
+                        <div class="p-3.5 rounded-xl bg-[#F5F3FF] border border-[#D5D8F5] text-xs sm:text-sm text-slate-800 flex items-start gap-2.5">
+                            <span class="material-symbols-outlined text-[#6D28D9] text-[20px] shrink-0 mt-0.5" aria-hidden="true">storefront</span>
                             <div>
                                 <strong class="font-bold text-slate-900">Langkah 2: Profil Usaha.</strong>
                                 Pilih kategori usaha agar syarat dokumen menyesuaikan skala bisnis Anda.
@@ -279,8 +279,8 @@
                                     <input type="radio" name="kategori_usaha" value="pt_cv" class="peer sr-only"
                                            {{ old('kategori_usaha', 'pt_cv') === 'pt_cv' ? 'checked' : '' }}
                                            onchange="updateKategoriUI()" />
-                                    <div class="min-h-[44px] p-4 rounded-xl border-2 border-slate-200 bg-[#F8FAFC] peer-checked:border-[#4E56C0] peer-checked:bg-[#EEF0FB] peer-focus-visible:ring-2 peer-focus-visible:ring-[#4E56C0] transition-colors flex items-start gap-3">
-                                        <span class="material-symbols-outlined text-[#4E56C0] text-[22px] mt-0.5" aria-hidden="true">corporate_fare</span>
+                                    <div class="min-h-[44px] p-4 rounded-xl border-2 border-slate-200 bg-[#F8FAFC] peer-checked:border-[#6D28D9] peer-checked:bg-[#F5F3FF] peer-focus-visible:ring-2 peer-focus-visible:ring-[#6D28D9] transition-colors flex items-start gap-3">
+                                        <span class="material-symbols-outlined text-[#6D28D9] text-[22px] mt-0.5" aria-hidden="true">corporate_fare</span>
                                         <div>
                                             <span class="block text-sm font-bold text-slate-900">Perusahaan (PT / CV)</span>
                                             <span class="block text-xs text-slate-600 mt-0.5">Badan usaha resmi dengan NIB/NPWP</span>
@@ -292,8 +292,8 @@
                                     <input type="radio" name="kategori_usaha" value="umkm" class="peer sr-only"
                                            {{ old('kategori_usaha') === 'umkm' ? 'checked' : '' }}
                                            onchange="updateKategoriUI()" />
-                                    <div class="min-h-[44px] p-4 rounded-xl border-2 border-slate-200 bg-[#F8FAFC] peer-checked:border-[#4E56C0] peer-checked:bg-[#EEF0FB] peer-focus-visible:ring-2 peer-focus-visible:ring-[#4E56C0] transition-colors flex items-start gap-3">
-                                        <span class="material-symbols-outlined text-[#4E56C0] text-[22px] mt-0.5" aria-hidden="true">store</span>
+                                    <div class="min-h-[44px] p-4 rounded-xl border-2 border-slate-200 bg-[#F8FAFC] peer-checked:border-[#6D28D9] peer-checked:bg-[#F5F3FF] peer-focus-visible:ring-2 peer-focus-visible:ring-[#6D28D9] transition-colors flex items-start gap-3">
+                                        <span class="material-symbols-outlined text-[#6D28D9] text-[22px] mt-0.5" aria-hidden="true">store</span>
                                         <div>
                                             <span class="block text-sm font-bold text-slate-900">UMKM / Perorangan</span>
                                             <span class="block text-xs text-slate-600 mt-0.5">Toko, kafe, resto, atau usaha lokal</span>
@@ -312,7 +312,7 @@
                                     <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]" aria-hidden="true">domain</span>
                                     <input type="text" id="name" name="name" value="{{ old('name') }}" required
                                            placeholder="Nama resmi PT, CV, atau UMKM"
-                                           class="w-full min-h-[44px] pl-10 pr-4 py-2.5 rounded-lg bg-white border border-slate-300 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#4E56C0] focus:border-[#4E56C0] transition-colors" />
+                                           class="w-full min-h-[44px] pl-10 pr-4 py-2.5 rounded-lg bg-white border border-slate-300 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#6D28D9] focus:border-[#6D28D9] transition-colors" />
                                 </div>
                             </div>
 
@@ -324,7 +324,7 @@
                                     <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]" aria-hidden="true">location_city</span>
                                     <input type="text" id="domisili" name="domisili" value="{{ old('domisili') }}" required
                                            placeholder="Kota atau kabupaten operasional"
-                                           class="w-full min-h-[44px] pl-10 pr-4 py-2.5 rounded-lg bg-white border border-slate-300 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#4E56C0] focus:border-[#4E56C0] transition-colors" />
+                                           class="w-full min-h-[44px] pl-10 pr-4 py-2.5 rounded-lg bg-white border border-slate-300 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#6D28D9] focus:border-[#6D28D9] transition-colors" />
                                 </div>
                             </div>
                         </div>
@@ -337,7 +337,7 @@
                                 <span class="material-symbols-outlined absolute left-3.5 top-3 text-slate-400 text-[18px]" aria-hidden="true">location_on</span>
                                 <textarea id="alamat_lengkap" name="alamat_lengkap" rows="2" required
                                           placeholder="Nama jalan, nomor bangunan, kecamatan, kota"
-                                          class="w-full min-h-[44px] pl-10 pr-4 py-2.5 rounded-lg bg-white border border-slate-300 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#4E56C0] focus:border-[#4E56C0] transition-colors">{{ old('alamat_lengkap') }}</textarea>
+                                          class="w-full min-h-[44px] pl-10 pr-4 py-2.5 rounded-lg bg-white border border-slate-300 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#6D28D9] focus:border-[#6D28D9] transition-colors">{{ old('alamat_lengkap') }}</textarea>
                             </div>
                         </div>
 
@@ -349,18 +349,18 @@
                                 <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]" aria-hidden="true">language</span>
                                 <input type="text" id="website_sosmed" name="website_sosmed" value="{{ old('website_sosmed') }}"
                                        placeholder="Tautan situs atau akun media sosial usaha"
-                                       class="w-full min-h-[44px] pl-10 pr-4 py-2.5 rounded-lg bg-white border border-slate-300 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#4E56C0] focus:border-[#4E56C0] transition-colors" />
+                                       class="w-full min-h-[44px] pl-10 pr-4 py-2.5 rounded-lg bg-white border border-slate-300 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#6D28D9] focus:border-[#6D28D9] transition-colors" />
                             </div>
                         </div>
 
                         <div class="pt-2 flex flex-col-reverse sm:flex-row gap-3">
                             <button type="button" onclick="goToStep(1)"
-                                    class="w-full sm:w-1/3 min-h-[44px] py-3 px-4 rounded-lg bg-white hover:bg-[#F8FAFC] border border-slate-300 text-slate-700 font-semibold text-sm transition-colors flex items-center justify-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4E56C0]">
+                                    class="w-full sm:w-1/3 min-h-[44px] py-3 px-4 rounded-lg bg-white hover:bg-[#F8FAFC] border border-slate-300 text-slate-700 font-semibold text-sm transition-colors flex items-center justify-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6D28D9]">
                                 <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
                                 <span>Kembali</span>
                             </button>
                             <button type="button" onclick="nextStep(2)"
-                                    class="w-full sm:w-2/3 min-h-[44px] py-3 px-4 rounded-lg bg-[#4E56C0] hover:bg-[#3F46A6] text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4E56C0] focus-visible:ring-offset-2">
+                                    class="w-full sm:w-2/3 min-h-[44px] py-3 px-4 rounded-lg bg-[#6D28D9] hover:bg-[#5B21B6] text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6D28D9] focus-visible:ring-offset-2">
                                 <span>Lanjut ke Dokumen</span>
                                 <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
                             </button>
@@ -369,8 +369,8 @@
 
                     <!-- STEP 3: VERIFIKASI DOKUMEN & CAPTCHA -->
                     <div id="step3" class="hidden space-y-4">
-                        <div class="p-3.5 rounded-xl bg-[#EEF0FB] border border-[#D5D8F5] text-xs sm:text-sm text-slate-800 flex items-start gap-2.5">
-                            <span class="material-symbols-outlined text-[#4E56C0] text-[20px] shrink-0 mt-0.5" aria-hidden="true">verified_user</span>
+                        <div class="p-3.5 rounded-xl bg-[#F5F3FF] border border-[#D5D8F5] text-xs sm:text-sm text-slate-800 flex items-start gap-2.5">
+                            <span class="material-symbols-outlined text-[#6D28D9] text-[20px] shrink-0 mt-0.5" aria-hidden="true">verified_user</span>
                             <div>
                                 <strong class="font-bold text-slate-900">Langkah 3: Verifikasi Dokumen.</strong>
                                 Dokumen hanya diakses oleh Superadmin untuk memeriksa keaslian mitra.
@@ -385,7 +385,7 @@
                                 <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]" aria-hidden="true">fact_check</span>
                                 <input type="text" id="nib" name="nib" value="{{ old('nib') }}"
                                        placeholder="13 digit nomor NIB OSS"
-                                       class="w-full min-h-[44px] pl-10 pr-4 py-2.5 rounded-lg bg-white border border-slate-300 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#4E56C0] focus:border-[#4E56C0] transition-colors" />
+                                       class="w-full min-h-[44px] pl-10 pr-4 py-2.5 rounded-lg bg-white border border-slate-300 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#6D28D9] focus:border-[#6D28D9] transition-colors" />
                             </div>
                             <p id="nibHint" class="text-xs text-slate-500 mt-1">Wajib untuk PT/CV agar keabsahan dapat dicek di OSS.</p>
                         </div>
@@ -395,8 +395,8 @@
                                 <label id="docLegalLabel" for="dokumen_legalitas" class="block text-xs sm:text-sm font-semibold text-slate-800 mb-1.5">
                                     Upload Dokumen NIB / NPWP <span class="text-red-600">*</span>
                                 </label>
-                                <label for="dokumen_legalitas" class="min-h-[104px] flex flex-col items-center justify-center w-full p-4 border-2 border-dashed border-slate-300 rounded-xl cursor-pointer bg-[#F8FAFC] hover:bg-[#EEF0FB] hover:border-[#4E56C0] focus-within:ring-2 focus-within:ring-[#4E56C0] transition-colors">
-                                    <span class="material-symbols-outlined text-[#4E56C0] text-[24px] mb-1" aria-hidden="true">upload_file</span>
+                                <label for="dokumen_legalitas" class="min-h-[104px] flex flex-col items-center justify-center w-full p-4 border-2 border-dashed border-slate-300 rounded-xl cursor-pointer bg-[#F8FAFC] hover:bg-[#F5F3FF] hover:border-[#6D28D9] focus-within:ring-2 focus-within:ring-[#6D28D9] transition-colors">
+                                    <span class="material-symbols-outlined text-[#6D28D9] text-[24px] mb-1" aria-hidden="true">upload_file</span>
                                     <span id="docLegalName" class="text-xs font-semibold text-slate-800 text-center">Pilih file (PDF/JPG/PNG, maks. 3MB)</span>
                                     <span id="docLegalDesc" class="text-[11px] text-slate-500 mt-0.5 text-center">Pastikan dokumen terbaca jelas</span>
                                     <input type="file" id="dokumen_legalitas" name="dokumen_legalitas" accept=".pdf,.jpg,.jpeg,.png" class="sr-only"
@@ -408,8 +408,8 @@
                                 <label id="docPicLabel" for="dokumen_pic" class="block text-xs sm:text-sm font-semibold text-slate-800 mb-1.5">
                                     Upload ID Card / Surat Tugas PIC <span class="text-red-600">*</span>
                                 </label>
-                                <label for="dokumen_pic" class="min-h-[104px] flex flex-col items-center justify-center w-full p-4 border-2 border-dashed border-slate-300 rounded-xl cursor-pointer bg-[#F8FAFC] hover:bg-[#EEF0FB] hover:border-[#4E56C0] focus-within:ring-2 focus-within:ring-[#4E56C0] transition-colors">
-                                    <span class="material-symbols-outlined text-[#4E56C0] text-[24px] mb-1" aria-hidden="true">badge</span>
+                                <label for="dokumen_pic" class="min-h-[104px] flex flex-col items-center justify-center w-full p-4 border-2 border-dashed border-slate-300 rounded-xl cursor-pointer bg-[#F8FAFC] hover:bg-[#F5F3FF] hover:border-[#6D28D9] focus-within:ring-2 focus-within:ring-[#6D28D9] transition-colors">
+                                    <span class="material-symbols-outlined text-[#6D28D9] text-[24px] mb-1" aria-hidden="true">badge</span>
                                     <span id="docPicName" class="text-xs font-semibold text-slate-800 text-center">Pilih file (PDF/JPG/PNG, maks. 3MB)</span>
                                     <span id="docPicDesc" class="text-[11px] text-slate-500 mt-0.5 text-center">Bukti perwakilan resmi usaha</span>
                                     <input type="file" id="dokumen_pic" name="dokumen_pic" accept=".pdf,.jpg,.jpeg,.png" class="sr-only"
@@ -422,10 +422,10 @@
                         <div class="p-4 rounded-xl bg-[#F8FAFC] border border-slate-200 space-y-3">
                             <div class="flex items-center justify-between gap-2">
                                 <label for="input-captcha" class="flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-800">
-                                    <span class="material-symbols-outlined text-[#4E56C0] text-[18px]" aria-hidden="true">verified_user</span>
+                                    <span class="material-symbols-outlined text-[#6D28D9] text-[18px]" aria-hidden="true">verified_user</span>
                                     <span>Verifikasi Keamanan <span class="text-red-600">*</span></span>
                                 </label>
-                                <span class="px-2.5 py-0.5 rounded-md bg-[#EEF0FB] text-[#4E56C0] text-[11px] font-semibold">
+                                <span class="px-2.5 py-0.5 rounded-md bg-[#F5F3FF] text-[#6D28D9] text-[11px] font-semibold">
                                     Anti-Bot
                                 </span>
                             </div>
@@ -437,7 +437,7 @@
                                 <button type="button" id="btn-refresh-captcha" onclick="refreshPtCaptcha()"
                                         aria-label="Muat ulang kode verifikasi"
                                         title="Ganti Kode Baru"
-                                        class="w-12 h-12 rounded-lg bg-[#EEF0FB] hover:bg-[#D5D8F5] border border-[#D5D8F5] text-[#4E56C0] flex items-center justify-center transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4E56C0]">
+                                        class="w-12 h-12 rounded-lg bg-[#F5F3FF] hover:bg-[#D5D8F5] border border-[#D5D8F5] text-[#6D28D9] flex items-center justify-center transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6D28D9]">
                                     <span id="icon-refresh-captcha" class="material-symbols-outlined text-[20px] transition-transform duration-300" aria-hidden="true">refresh</span>
                                 </button>
                             </div>
@@ -449,7 +449,7 @@
                                            autocomplete="off"
                                            oninput="this.value = this.value.toUpperCase()"
                                            placeholder="Ketik 5 kode di atas"
-                                           class="w-full min-h-[44px] pl-10 pr-4 py-2.5 rounded-lg border {{ $errors->has('captcha') ? 'border-red-400 bg-red-50/40' : 'border-slate-300 bg-white' }} text-sm font-bold tracking-[0.25em] uppercase text-slate-900 placeholder:tracking-normal placeholder:font-normal placeholder:text-slate-400 focus:outline-none focus:border-[#4E56C0] focus:ring-2 focus:ring-[#4E56C0] transition-colors" />
+                                           class="w-full min-h-[44px] pl-10 pr-4 py-2.5 rounded-lg border {{ $errors->has('captcha') ? 'border-red-400 bg-red-50/40' : 'border-slate-300 bg-white' }} text-sm font-bold tracking-[0.25em] uppercase text-slate-900 placeholder:tracking-normal placeholder:font-normal placeholder:text-slate-400 focus:outline-none focus:border-[#6D28D9] focus:ring-2 focus:ring-[#6D28D9] transition-colors" />
                                 </div>
                                 @error('captcha')
                                     <p class="text-xs text-red-600 font-semibold mt-1.5 flex items-center gap-1">
@@ -462,12 +462,12 @@
 
                         <div class="pt-2 flex flex-col-reverse sm:flex-row gap-3">
                             <button type="button" onclick="goToStep(2)"
-                                    class="w-full sm:w-1/3 min-h-[44px] py-3 px-4 rounded-lg bg-white hover:bg-[#F8FAFC] border border-slate-300 text-slate-700 font-semibold text-sm transition-colors flex items-center justify-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4E56C0]">
+                                    class="w-full sm:w-1/3 min-h-[44px] py-3 px-4 rounded-lg bg-white hover:bg-[#F8FAFC] border border-slate-300 text-slate-700 font-semibold text-sm transition-colors flex items-center justify-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6D28D9]">
                                 <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
                                 <span>Kembali</span>
                             </button>
                             <button type="submit"
-                                    class="w-full sm:w-2/3 min-h-[44px] py-3 px-4 rounded-lg bg-[#4E56C0] hover:bg-[#3F46A6] text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4E56C0] focus-visible:ring-offset-2">
+                                    class="w-full sm:w-2/3 min-h-[44px] py-3 px-4 rounded-lg bg-[#6D28D9] hover:bg-[#5B21B6] text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6D28D9] focus-visible:ring-offset-2">
                                 <span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified</span>
                                 <span>Kirim Pendaftaran</span>
                             </button>
@@ -477,7 +477,7 @@
 
                 <div class="mt-6 pt-5 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm">
                     <span class="text-slate-600">Sudah punya akun terverifikasi?</span>
-                    <a href="{{ route('login') }}" class="inline-flex items-center min-h-[44px] px-3 rounded-lg font-semibold text-[#4E56C0] hover:bg-[#EEF0FB] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4E56C0]">
+                    <a href="{{ route('login') }}" class="inline-flex items-center min-h-[44px] px-3 rounded-lg font-semibold text-[#6D28D9] hover:bg-[#F5F3FF] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6D28D9]">
                         Masuk di sini
                     </a>
                 </div>
@@ -626,9 +626,9 @@
                     badge.innerHTML = '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>';
                     label.className = 'text-xs font-bold text-emerald-700';
                 } else if (i === step) {
-                    badge.className = 'w-9 h-9 rounded-full flex items-center justify-center font-bold text-sm bg-[#4E56C0] text-white ring-4 ring-[#EEF0FB] transition-colors';
+                    badge.className = 'w-9 h-9 rounded-full flex items-center justify-center font-bold text-sm bg-[#6D28D9] text-white ring-4 ring-[#F5F3FF] transition-colors';
                     badge.innerText = i;
-                    label.className = 'text-xs font-bold text-[#4E56C0]';
+                    label.className = 'text-xs font-bold text-[#6D28D9]';
                 } else {
                     badge.className = 'w-9 h-9 rounded-full flex items-center justify-center font-bold text-sm bg-slate-100 text-slate-600 border border-slate-300 transition-colors';
                     badge.innerText = i;
@@ -751,7 +751,7 @@
                 ctx.fill();
             }
 
-            const colors = ['#4E56C0', '#313787', '#0F172A', '#3F46A6', '#1E293B'];
+            const colors = ['#6D28D9', '#313787', '#0F172A', '#5B21B6', '#1E293B'];
             const step = w / (code.length + 1);
             for (let i = 0; i < code.length; i++) {
                 const ch = code[i];

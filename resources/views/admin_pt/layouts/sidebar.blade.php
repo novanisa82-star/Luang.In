@@ -1,13 +1,20 @@
-<aside
-    class="fixed left-0 top-0 h-full w-[260px] bg-white z-50 flex flex-col justify-between shadow-[0_1px_10px_rgba(0,0,0,0.03)] border-r border-gray-100">
+<div id="sidebarOverlay" onclick="toggleAdminSidebar(false)" class="hidden lg:hidden fixed inset-0 bg-slate-900/40 backdrop-blur-[1px] z-40"></div>
+<aside id="adminSidebar"
+    class="fixed left-0 top-0 h-full w-[260px] bg-white z-50 flex flex-col justify-between shadow-[0_1px_10px_rgba(0,0,0,0.03)] border-r border-gray-100 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out">
     <div class="flex flex-col">
         <!-- Logo Brand -->
-        <div class="h-20 px-6 flex items-center gap-3">
-            <img src="{{ asset('images/logo.png') }}" alt="Logo Luang.In" width="40" height="40" class="w-10 h-10 rounded-xl object-cover shrink-0">
-            <div>
-                <span class="font-extrabold text-base text-gray-900 leading-tight block">Luang.In</span>
-                <span class="block text-[11px] text-gray-400 font-semibold">Portal Admin PT</span>
+        <div class="h-20 px-6 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <img src="{{ asset('images/logo.png') }}" alt="Logo Luang.In" width="40" height="40" class="w-10 h-10 rounded-xl object-cover shrink-0">
+                <div>
+                    <span class="font-extrabold text-base text-gray-900 leading-tight block">Luang.In</span>
+                    <span class="block text-[11px] text-gray-400 font-semibold">Portal Admin PT</span>
+                </div>
             </div>
+            <button type="button" onclick="toggleAdminSidebar(false)" aria-label="Tutup menu"
+                class="lg:hidden w-8 h-8 rounded-lg text-gray-500 hover:bg-gray-100 flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]">close</span>
+            </button>
         </div>
 
         <!-- Navigation -->

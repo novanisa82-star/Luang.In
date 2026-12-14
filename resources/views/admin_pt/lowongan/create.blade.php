@@ -104,6 +104,11 @@
                         <!-- Peta Interaktif Leaflet -->
                         <div class="rounded-xl overflow-hidden border border-gray-200 shadow-sm relative">
                             <div id="map" class="w-full h-64 z-10"></div>
+                            <button type="button" id="btn-map-my-location" title="Pusatkan peta ke lokasi saya"
+                                class="absolute top-2.5 right-2.5 z-20 bg-white/95 hover:bg-purple-50 text-purple-700 border border-gray-200 shadow-sm px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition">
+                                <span class="material-symbols-outlined text-[16px]">my_location</span>
+                                <span>Lokasi Saya</span>
+                            </button>
                             <div class="absolute bottom-2 left-2 z-20 bg-white/95 backdrop-blur px-3 py-1.5 rounded-lg text-[11px] text-gray-600 font-medium border border-gray-200 shadow-sm pointer-events-none flex items-center gap-1.5">
                                 <span class="material-symbols-outlined text-[16px] text-purple-600">touch_app</span>
                                 <span>Klik pada peta atau geser pin untuk menentukan titik koordinat</span>
@@ -474,30 +479,67 @@
             }
         });
 
-        // Tombol Gunakan Lokasi GPS Saya
+        // Tombol Gunakan Lokasi GPS Saya (Header & Floating di Map)
         const btnGps = document.getElementById('btn-current-location');
-        if (btnGps) {
-            btnGps.addEventListener('click', function() {
-                if (navigator.geolocation) {
-                    btnGps.innerHTML = '<span class="material-symbols-outlined text-[16px] animate-spin">sync</span> Mencari...';
-                    navigator.geolocation.getCurrentPosition(function(pos) {
-                        const lat = pos.coords.latitude;
-                        const lng = pos.coords.longitude;
-                        marker.setLatLng([lat, lng]);
-                        map.setView([lat, lng], 16);
-                        updateCoordinates(lat, lng);
-                        btnGps.innerHTML = '<span class="material-symbols-outlined text-[16px]">check</span> Lokasi Ditemukan';
+        const btnMapGps = document.getElementById('btn-map-my-location');
+
+        function handleUseMyLocation(triggerBtn, defaultHtml) {
+            if (!navigator.geolocation) {
+                alert('Browser Anda tidak mendukung fitur geolokasi.');
+                return;
+            }
+            if (triggerBtn) {
+                triggerBtn.disabled = true;
+                triggerBtn.innerHTML = '<span class="material-symbols-outlined text-[16px] animate-spin">sync</span> <span>Mencari...</span>';
+            }
+
+            navigator.geolocation.getCurrentPosition(
+                function(pos) {
+                    const lat = pos.coords.latitude;
+                    const lng = pos.coords.longitude;
+                    marker.setLatLng([lat, lng]);
+                    map.setView([lat, lng], 16);
+                    updateCoordinates(lat, lng);
+
+                    const inputLokasi = document.getElementById('input-lokasi');
+                    if (inputLokasi && !inputLokasi.value.trim()) {
+                        fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}`)
+                            .then(r => r.ok ? r.json() : null)
+                            .then(geo => {
+                                if (geo && geo.display_name && !inputLokasi.value.trim()) {
+                                    inputLokasi.value = geo.display_name;
+                                    inputLokasi.dispatchEvent(new Event('input'));
+                                }
+                            })
+                            .catch(() => {});
+                    }
+
+                    if (triggerBtn) {
+                        triggerBtn.disabled = false;
+                        triggerBtn.innerHTML = '<span class="material-symbols-outlined text-[16px]">check</span> <span>Lokasi Ditemukan</span>';
                         setTimeout(() => {
-                            btnGps.innerHTML = '<span class="material-symbols-outlined text-[16px]">my_location</span> Gunakan Lokasi Saya';
-                        }, 3000);
-                    }, function(err) {
-                        alert('Gagal mengambil lokasi GPS Anda: ' + err.message);
-                        btnGps.innerHTML = '<span class="material-symbols-outlined text-[16px]">my_location</span> Gunakan Lokasi Saya';
-                    });
-                } else {
-                    alert('Browser Anda tidak mendukung geolokasi.');
-                }
-            });
+                            triggerBtn.innerHTML = defaultHtml;
+                        }, 2500);
+                    }
+                },
+                function(err) {
+                    alert('Gagal mengambil lokasi Anda (' + err.message + '). Pastikan izin lokasi aktif dan akses melalui localhost/HTTPS.');
+                    if (triggerBtn) {
+                        triggerBtn.disabled = false;
+                        triggerBtn.innerHTML = defaultHtml;
+                    }
+                },
+                { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+            );
+        }
+
+        if (btnGps) {
+            const defaultTopHtml = btnGps.innerHTML;
+            btnGps.addEventListener('click', () => handleUseMyLocation(btnGps, defaultTopHtml));
+        }
+        if (btnMapGps) {
+            const defaultMapHtml = btnMapGps.innerHTML;
+            btnMapGps.addEventListener('click', () => handleUseMyLocation(btnMapGps, defaultMapHtml));
         }
 
         // --- 3. Pengelolaan tags skill ---

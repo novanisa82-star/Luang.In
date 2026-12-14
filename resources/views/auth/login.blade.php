@@ -19,9 +19,9 @@
                 extend: {
                     colors: {
                         brand: {
-                            DEFAULT: '#4E56C0',
-                            hover: '#3F46A6',
-                            soft: '#EEF0FB',
+                            DEFAULT: '#6D28D9',
+                            hover: '#5B21B6',
+                            soft: '#F5F3FF',
                         }
                     },
                     fontFamily: {
@@ -49,11 +49,11 @@
 <body class="bg-[#F8FAFC] font-sans antialiased text-slate-900 min-h-screen flex flex-col justify-between p-4 sm:p-6">
 
     <header class="max-w-4xl w-full mx-auto pt-2 pb-4 flex items-center justify-between">
-        <a href="/" class="inline-flex items-center gap-2 min-h-[44px] text-slate-900 font-extrabold text-lg tracking-tight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4E56C0] rounded-lg px-1">
+        <a href="/" class="inline-flex items-center gap-2 min-h-[44px] text-slate-900 font-extrabold text-lg tracking-tight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6D28D9] rounded-lg px-1">
             <img src="{{ asset('images/logo.png') }}" alt="Logo Luang.In" width="32" height="32" class="w-8 h-8 rounded-lg object-cover shrink-0" />
-            <span>Luang<span class="text-[#4E56C0]">.In</span></span>
+            <span>Luang<span class="text-[#6D28D9]">.In</span></span>
         </a>
-        <a href="/" class="min-h-[44px] px-3 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#4E56C0] inline-flex items-center gap-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4E56C0]">
+        <a href="/" class="min-h-[44px] px-3 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#6D28D9] inline-flex items-center gap-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6D28D9]">
             <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
             <span>Beranda</span>
         </a>
@@ -62,7 +62,7 @@
     <main class="w-full max-w-4xl mx-auto my-auto">
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden grid grid-cols-1 md:grid-cols-12" data-aos="fade-up">
             <!-- Panel Brand Kiri -->
-            <div class="md:col-span-5 bg-[#4E56C0] text-white p-6 sm:p-8 flex flex-col justify-between space-y-6">
+            <div class="md:col-span-5 bg-[#6D28D9] text-white p-6 sm:p-8 flex flex-col justify-between space-y-6">
                 <div class="space-y-3">
                     <span class="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-white/15">
                         <span class="material-symbols-outlined text-[22px]" aria-hidden="true">domain</span>
@@ -70,12 +70,12 @@
                     <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight leading-snug">
                         Portal Rekrutmen Kerja Harian
                     </h2>
-                    <p class="text-xs sm:text-sm text-[#EEF0FB] leading-relaxed">
+                    <p class="text-xs sm:text-sm text-[#F5F3FF] leading-relaxed">
                         Masuk untuk mengelola lowongan kerja, memantau pelamar masuk, atau melakukan moderasi akun mitra.
                     </p>
                 </div>
 
-                <ul class="space-y-2.5 text-xs sm:text-sm text-[#EEF0FB] pt-4 border-t border-white/20">
+                <ul class="space-y-2.5 text-xs sm:text-sm text-[#F5F3FF] pt-4 border-t border-white/20">
                     <li class="flex items-center gap-2">
                         <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
                         <span>Kelola lowongan &amp; upah harian</span>
@@ -129,7 +129,7 @@
                             </span>
                             <input type="email" id="loginEmail" name="email" value="{{ old('email') }}" required autocomplete="email"
                                    placeholder="email@perusahaan.com"
-                                   class="w-full min-h-[44px] pl-10 pr-4 py-2.5 rounded-lg bg-white border border-slate-300 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#4E56C0] focus:border-[#4E56C0] transition-colors" />
+                                   class="w-full min-h-[44px] pl-10 pr-4 py-2.5 rounded-lg bg-white border border-slate-300 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#6D28D9] focus:border-[#6D28D9] transition-colors" />
                         </div>
                     </div>
 
@@ -143,10 +143,10 @@
                             </span>
                             <input type="password" id="loginPassword" name="password" required autocomplete="current-password"
                                    placeholder="Masukkan password"
-                                   class="w-full min-h-[44px] pl-10 pr-12 py-2.5 rounded-lg bg-white border border-slate-300 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#4E56C0] focus:border-[#4E56C0] transition-colors" />
+                                   class="w-full min-h-[44px] pl-10 pr-12 py-2.5 rounded-lg bg-white border border-slate-300 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#6D28D9] focus:border-[#6D28D9] transition-colors" />
                             <button type="button" onclick="togglePassword('loginPassword', 'loginPasswordIcon')"
                                     aria-label="Tampilkan atau sembunyikan password"
-                                    class="absolute right-1 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] text-slate-500 hover:text-slate-800 transition-colors flex items-center justify-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4E56C0]">
+                                    class="absolute right-1 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] text-slate-500 hover:text-slate-800 transition-colors flex items-center justify-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6D28D9]">
                                 <span id="loginPasswordIcon" class="material-symbols-outlined text-[20px]" aria-hidden="true">
                                     visibility
                                 </span>
@@ -159,7 +159,7 @@
                         <div class="p-4 rounded-xl bg-[#F8FAFC] border border-slate-200 space-y-3">
                             <div class="flex items-center justify-between gap-2">
                                 <label for="input-login-captcha" class="flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-800">
-                                    <span class="material-symbols-outlined text-[#4E56C0] text-[18px]" aria-hidden="true">verified_user</span>
+                                    <span class="material-symbols-outlined text-[#6D28D9] text-[18px]" aria-hidden="true">verified_user</span>
                                     <span>Verifikasi Keamanan <span class="text-red-600">*</span></span>
                                 </label>
                                 <span class="px-2.5 py-0.5 rounded-md bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-semibold">
@@ -174,7 +174,7 @@
                                 <button type="button" id="btn-refresh-login-captcha" onclick="refreshLoginCaptcha()"
                                         aria-label="Muat ulang kode verifikasi"
                                         title="Ganti Kode Baru"
-                                        class="w-12 h-12 rounded-lg bg-[#EEF0FB] hover:bg-[#D5D8F5] border border-[#D5D8F5] text-[#4E56C0] flex items-center justify-center transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4E56C0]">
+                                        class="w-12 h-12 rounded-lg bg-[#F5F3FF] hover:bg-[#D5D8F5] border border-[#D5D8F5] text-[#6D28D9] flex items-center justify-center transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6D28D9]">
                                     <span id="icon-refresh-login-captcha" class="material-symbols-outlined text-[20px] transition-transform duration-300" aria-hidden="true">refresh</span>
                                 </button>
                             </div>
@@ -186,7 +186,7 @@
                                            autocomplete="off"
                                            oninput="this.value = this.value.toUpperCase()"
                                            placeholder="Ketik 5 kode di atas"
-                                           class="w-full min-h-[44px] pl-10 pr-4 py-2.5 rounded-lg border {{ $errors->has('captcha') ? 'border-red-400 bg-red-50/40' : 'border-slate-300 bg-white' }} text-sm font-bold tracking-[0.25em] uppercase text-slate-900 placeholder:tracking-normal placeholder:font-normal placeholder:text-slate-400 focus:outline-none focus:border-[#4E56C0] focus:ring-2 focus:ring-[#4E56C0] transition-colors" />
+                                           class="w-full min-h-[44px] pl-10 pr-4 py-2.5 rounded-lg border {{ $errors->has('captcha') ? 'border-red-400 bg-red-50/40' : 'border-slate-300 bg-white' }} text-sm font-bold tracking-[0.25em] uppercase text-slate-900 placeholder:tracking-normal placeholder:font-normal placeholder:text-slate-400 focus:outline-none focus:border-[#6D28D9] focus:ring-2 focus:ring-[#6D28D9] transition-colors" />
                                 </div>
                                 @error('captcha')
                                     <p class="text-xs text-red-600 font-semibold mt-1.5 flex items-center gap-1">
@@ -200,7 +200,7 @@
 
                     <div class="pt-1">
                         <button type="submit"
-                                class="w-full min-h-[44px] py-3 px-4 rounded-lg bg-[#4E56C0] hover:bg-[#3F46A6] text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4E56C0] focus-visible:ring-offset-2">
+                                class="w-full min-h-[44px] py-3 px-4 rounded-lg bg-[#6D28D9] hover:bg-[#5B21B6] text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6D28D9] focus-visible:ring-offset-2">
                             <span>Masuk Dashboard</span>
                         </button>
                     </div>
@@ -209,7 +209,7 @@
                 <div class="mt-6 pt-5 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm">
                     <span class="text-slate-600">Belum punya akun mitra?</span>
                     <a href="{{ route('register.pt') }}"
-                       class="min-h-[44px] inline-flex items-center justify-center px-3 rounded-lg font-semibold text-[#4E56C0] hover:bg-[#EEF0FB] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4E56C0]">
+                       class="min-h-[44px] inline-flex items-center justify-center px-3 rounded-lg font-semibold text-[#6D28D9] hover:bg-[#F5F3FF] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6D28D9]">
                         Daftar PT / UMKM
                     </a>
                 </div>
@@ -266,7 +266,7 @@
                 ctx.fill();
             }
 
-            const colors = ['#4E56C0', '#313787', '#0F172A', '#3F46A6', '#1E293B'];
+            const colors = ['#6D28D9', '#313787', '#0F172A', '#5B21B6', '#1E293B'];
             const step = w / (code.length + 1);
             for (let i = 0; i < code.length; i++) {
                 const ch = code[i];
