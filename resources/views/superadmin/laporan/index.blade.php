@@ -344,9 +344,16 @@
                                                 </div>
                                             @endif
                                             @if($lap->klarifikasi_pt)
-                                                <div class="p-2 rounded-xl bg-[#F5F3FF] border border-[#DDD6FE] text-[11px] text-purple-950">
+                                                <div class="p-2 rounded-xl bg-[#F5F3FF] border border-[#DDD6FE] text-[11px] text-purple-950 space-y-1">
                                                     <span class="font-bold text-[#6D28D9] block text-[10px] uppercase">Klarifikasi dari PT:</span>
-                                                    <span>{{ $lap->klarifikasi_pt }}</span>
+                                                    <span class="block">{{ $lap->klarifikasi_pt }}</span>
+                                                    @if($lap->bukti_klarifikasi_pt)
+                                                        <a href="{{ asset('storage/' . $lap->bukti_klarifikasi_pt) }}" target="_blank"
+                                                           class="inline-flex items-center gap-1 text-[11px] font-bold text-[#6D28D9] hover:underline">
+                                                            <span class="material-symbols-outlined text-[13px]">attach_file</span>
+                                                            <span>Lihat Bukti PT</span>
+                                                        </a>
+                                                    @endif
                                                 </div>
                                             @endif
                                         </div>

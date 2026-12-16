@@ -83,22 +83,38 @@
                                 @if($warning->klarifikasi_pt)
                                     <div class="p-3 bg-purple-50 border border-purple-200 rounded-xl text-xs text-purple-950 flex items-start gap-2">
                                         <span class="material-symbols-outlined text-[18px] text-purple-700 shrink-0 mt-0.5">fact_check</span>
-                                        <div>
+                                        <div class="space-y-1">
                                             <span class="font-extrabold block text-purple-900 uppercase text-[10px]">Klarifikasi Anda Terkirim:</span>
                                             <span>{{ $warning->klarifikasi_pt }}</span>
+                                            @if($warning->bukti_klarifikasi_pt)
+                                                <div>
+                                                    <a href="{{ asset('storage/' . $warning->bukti_klarifikasi_pt) }}" target="_blank"
+                                                       class="inline-flex items-center gap-1 text-[11px] font-bold text-[#6D28D9] hover:underline mt-0.5">
+                                                        <span class="material-symbols-outlined text-[14px]">attach_file</span>
+                                                        <span>Lihat Bukti Klarifikasi</span>
+                                                    </a>
+                                                </div>
+                                            @endif
                                         </div>
                                     </div>
                                 @else
-                                    <form action="{{ route('admin_pt.laporan.klarifikasi', $warning->id) }}" method="POST" class="pt-2 flex flex-col sm:flex-row gap-2">
+                                    <form action="{{ route('admin_pt.laporan.klarifikasi', $warning->id) }}" method="POST" enctype="multipart/form-data" class="pt-2 space-y-2">
                                         @csrf
-                                        <input type="text" name="klarifikasi_pt" required minlength="10"
-                                            placeholder="Tulis klarifikasi atau bukti penyelesaian ke Superadmin..."
-                                            class="flex-1 rounded-xl border border-red-200 bg-[#FAFAFC] focus:bg-white focus:border-purple-600 px-3.5 py-2 text-xs text-gray-800 outline-none" />
-                                        <button type="submit"
-                                            class="px-4 py-2 rounded-xl bg-[#6D28D9] hover:bg-[#5B21B6] text-white text-xs font-bold transition shrink-0 inline-flex items-center justify-center gap-1.5">
-                                            <span class="material-symbols-outlined text-[15px]">reply</span>
-                                            <span>Kirim Klarifikasi</span>
-                                        </button>
+                                        <div class="flex flex-col sm:flex-row gap-2">
+                                            <input type="text" name="klarifikasi_pt" required minlength="10"
+                                                placeholder="Tulis klarifikasi atau bukti penyelesaian ke Superadmin..."
+                                                class="flex-1 rounded-xl border border-red-200 bg-[#FAFAFC] focus:bg-white focus:border-purple-600 px-3.5 py-2 text-xs text-gray-800 outline-none" />
+                                            <button type="submit"
+                                                class="px-4 py-2 rounded-xl bg-[#6D28D9] hover:bg-[#5B21B6] text-white text-xs font-bold transition shrink-0 inline-flex items-center justify-center gap-1.5">
+                                                <span class="material-symbols-outlined text-[15px]">reply</span>
+                                                <span>Kirim Klarifikasi</span>
+                                            </button>
+                                        </div>
+                                        <div class="flex items-center gap-2">
+                                            <input type="file" name="bukti_klarifikasi_pt" accept=".jpg,.jpeg,.png,.pdf"
+                                                class="text-[11px] text-gray-600 file:mr-2.5 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-purple-50 file:text-[#6D28D9] hover:file:bg-purple-100" />
+                                            <span class="text-[10px] text-gray-400">Opsional: JPG/PNG/PDF maks. 3 MB</span>
+                                        </div>
                                     </form>
                                 @endif
                             </div>

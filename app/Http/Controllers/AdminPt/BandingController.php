@@ -83,10 +83,20 @@ class BandingController extends Controller
 
         $data = $request->validate([
             'klarifikasi_pt' => ['required', 'string', 'min:10', 'max:1500'],
+            'bukti_klarifikasi_pt' => ['nullable', 'file', 'mimes:jpg,jpeg,png,pdf', 'max:3072'],
         ], [
             'klarifikasi_pt.required' => 'Isi klarifikasi wajib diisi.',
             'klarifikasi_pt.min' => 'Klarifikasi minimal 10 karakter.',
+            'bukti_klarifikasi_pt.mimes' => 'Bukti klarifikasi harus berformat JPG, PNG, atau PDF.',
+            'bukti_klarifikasi_pt.max' => 'Ukuran file bukti maksimal 3 MB.',
         ]);
+
+        if ($request->hasFile('bukti_klarifikasi_pt')) {
+            if ($laporan->bukti_klarifikasi_pt) {
+                Storage::disk('public')->delete($laporan->bukti_klarifikasi_pt);
+            }
+            $laporan->bukti_klarifikasi_pt = $request->file('bukti_klarifikasi_pt')->store('klarifikasi_pt', 'public');
+        }
 
         $laporan->klarifikasi_pt = $data['klarifikasi_pt'];
         $laporan->klarifikasi_pt_at = now();
