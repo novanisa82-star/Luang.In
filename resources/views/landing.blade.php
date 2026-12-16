@@ -76,8 +76,8 @@
     <div class="sticky top-3 sm:top-4 z-50 px-3 sm:px-6">
         <header id="mainNavbar" class="max-w-6xl mx-auto rounded-full bg-[#0F0E17]/95 backdrop-blur-md border border-white/10 shadow-xl shadow-slate-950/15 px-2.5 sm:px-3.5 h-14 sm:h-16 flex items-center justify-between gap-3 transition-all duration-200">
             <a href="/" class="flex items-center gap-2.5 min-h-[40px] rounded-full pr-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A78BFA]">
-                <div class="w-10 h-10 rounded-full bg-white p-1.5 flex items-center justify-center shrink-0 shadow-xs">
-                    <img src="{{ asset('images/logo.png') }}" alt="Logo Luang.In" width="28" height="28" class="w-full h-full rounded-full object-cover" />
+                <div class="w-10 h-10 rounded-full bg-white p-1 flex items-center justify-center shrink-0 shadow-xs">
+                    <img src="{{ asset('images/logo.png') }}" alt="Logo Luang.In" width="32" height="32" class="w-full h-full object-contain" />
                 </div>
                 <span class="font-extrabold text-base sm:text-lg text-white tracking-tight leading-none">
                     Luang<span class="text-[#A78BFA]">.In</span>
@@ -604,7 +604,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div class="space-y-2 max-w-sm">
                 <a href="/" class="inline-flex items-center gap-2.5 font-extrabold text-lg text-slate-900">
-                    <img src="{{ asset('images/logo.png') }}" alt="Logo Luang.In" width="32" height="32" class="w-8 h-8 rounded-lg object-cover shrink-0" />
+                    <img src="{{ asset('images/logo.png') }}" alt="Logo Luang.In" width="36" height="36" class="w-9 h-9 rounded-lg object-contain shrink-0" />
                     <span>Luang<span class="text-[#6D28D9]">.In</span></span>
                 </a>
                 <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">

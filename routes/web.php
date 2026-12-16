@@ -5,6 +5,7 @@ use App\Http\Controllers\Web\AuthController;
 use App\Http\Controllers\AdminPt\DashboardController as AdminPtDashboardController;
 use App\Http\Controllers\AdminPt\LowonganController;
 use App\Http\Controllers\AdminPt\PelamarController;
+use App\Http\Controllers\AdminPt\BandingController;
 use App\Http\Controllers\Superadmin\DashboardController as SuperadminDashboardController;
 use App\Http\Controllers\Superadmin\LaporanController as SuperadminLaporanController;
 use App\Http\Controllers\Superadmin\KelolaAkunController as SuperadminKelolaAkunController;
@@ -62,6 +63,11 @@ Route::middleware(['admin.auth'])->group(function () {
         Route::get('/admin/pelamar', [PelamarController::class, 'index'])->name('pelamar.index');
         Route::get('/admin/riwayat', [PelamarController::class, 'riwayat'])->name('riwayat.index');
         Route::patch('/admin/pelamar/{id}/status', [PelamarController::class, 'updateStatus'])->name('pelamar.update_status');
+
+        // Rute Banding Suspend & Klarifikasi Laporan (Admin PT)
+        Route::get('/admin/suspend-banding', [BandingController::class, 'index'])->name('banding.index');
+        Route::post('/admin/suspend-banding', [BandingController::class, 'store'])->name('banding.store');
+        Route::post('/admin/laporan/{id}/klarifikasi', [BandingController::class, 'kirimKlarifikasi'])->name('laporan.klarifikasi');
     });
 
     // Rute Khusus Superadmin (Verifikasi PT, Moderasi Lowongan, Kelola Laporan & Akun PT)
@@ -82,6 +88,7 @@ Route::middleware(['admin.auth'])->group(function () {
         Route::get('/admin/superadmin/akun', [SuperadminKelolaAkunController::class, 'index'])->name('superadmin.akun.index');
         Route::patch('/admin/superadmin/akun/{id}/suspend', [SuperadminKelolaAkunController::class, 'suspendPT'])->name('superadmin.akun.suspend');
         Route::patch('/admin/superadmin/akun/{id}/unsuspend', [SuperadminKelolaAkunController::class, 'unsuspendPT'])->name('superadmin.akun.unsuspend');
+        Route::patch('/admin/superadmin/akun/{id}/tolak-banding', [SuperadminKelolaAkunController::class, 'tolakBanding'])->name('superadmin.akun.tolak_banding');
         Route::patch('/admin/superadmin/akun/{id}/status-verifikasi', [SuperadminKelolaAkunController::class, 'updateStatusVerifikasi'])->name('superadmin.akun.update_status');
         Route::delete('/admin/superadmin/akun/{id}', [SuperadminKelolaAkunController::class, 'destroy'])->name('superadmin.akun.destroy');
     });

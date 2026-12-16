@@ -343,6 +343,12 @@
                                                     <span>{{ $lap->tindakan_superadmin }}</span>
                                                 </div>
                                             @endif
+                                            @if($lap->klarifikasi_pt)
+                                                <div class="p-2 rounded-xl bg-[#F5F3FF] border border-[#DDD6FE] text-[11px] text-purple-950">
+                                                    <span class="font-bold text-[#6D28D9] block text-[10px] uppercase">Klarifikasi dari PT:</span>
+                                                    <span>{{ $lap->klarifikasi_pt }}</span>
+                                                </div>
+                                            @endif
                                         </div>
                                     </td>
 

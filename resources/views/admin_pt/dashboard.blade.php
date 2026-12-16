@@ -79,6 +79,28 @@
                                         </div>
                                     </div>
                                 @endif
+
+                                @if($warning->klarifikasi_pt)
+                                    <div class="p-3 bg-purple-50 border border-purple-200 rounded-xl text-xs text-purple-950 flex items-start gap-2">
+                                        <span class="material-symbols-outlined text-[18px] text-purple-700 shrink-0 mt-0.5">fact_check</span>
+                                        <div>
+                                            <span class="font-extrabold block text-purple-900 uppercase text-[10px]">Klarifikasi Anda Terkirim:</span>
+                                            <span>{{ $warning->klarifikasi_pt }}</span>
+                                        </div>
+                                    </div>
+                                @else
+                                    <form action="{{ route('admin_pt.laporan.klarifikasi', $warning->id) }}" method="POST" class="pt-2 flex flex-col sm:flex-row gap-2">
+                                        @csrf
+                                        <input type="text" name="klarifikasi_pt" required minlength="10"
+                                            placeholder="Tulis klarifikasi atau bukti penyelesaian ke Superadmin..."
+                                            class="flex-1 rounded-xl border border-red-200 bg-[#FAFAFC] focus:bg-white focus:border-purple-600 px-3.5 py-2 text-xs text-gray-800 outline-none" />
+                                        <button type="submit"
+                                            class="px-4 py-2 rounded-xl bg-[#6D28D9] hover:bg-[#5B21B6] text-white text-xs font-bold transition shrink-0 inline-flex items-center justify-center gap-1.5">
+                                            <span class="material-symbols-outlined text-[15px]">reply</span>
+                                            <span>Kirim Klarifikasi</span>
+                                        </button>
+                                    </form>
+                                @endif
                             </div>
                         @endforeach
                     </div>

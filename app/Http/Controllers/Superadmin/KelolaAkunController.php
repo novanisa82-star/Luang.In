@@ -57,6 +57,7 @@ class KelolaAkunController extends Controller
         $ptMenunggu = User::where('role', 'admin_pt')->where('status_verifikasi_pt', 'menunggu')->where('is_suspended', false)->count();
         $ptSuspended = User::where('role', 'admin_pt')->where('is_suspended', true)->count();
         $ptDitolak = User::where('role', 'admin_pt')->where('status_verifikasi_pt', 'ditolak')->count();
+        $ptBandingCount = User::where('role', 'admin_pt')->where('is_suspended', true)->where('banding_status', 'menunggu')->count();
 
         return view('superadmin.akun.index', compact(
             'mitraPTs',
@@ -66,7 +67,8 @@ class KelolaAkunController extends Controller
             'ptTerverifikasi',
             'ptMenunggu',
             'ptSuspended',
-            'ptDitolak'
+            'ptDitolak',
+            'ptBandingCount'
         ));
     }
 
@@ -82,6 +84,10 @@ class KelolaAkunController extends Controller
         $user = User::where('role', 'admin_pt')->findOrFail($id);
         $user->is_suspended = true;
         $user->alasan_suspend = $request->alasan_suspend;
+        $user->banding_status = 'none';
+        $user->alasan_banding = null;
+        $user->catatan_banding_admin = null;
+        $user->banding_diajukan_at = null;
         $user->save();
 
         // Otomatis menonaktifkan seluruh loker aktif milik PT ini agar pencari kerja tidak tertipu
@@ -98,10 +104,32 @@ class KelolaAkunController extends Controller
         $user = User::where('role', 'admin_pt')->findOrFail($id);
         $user->is_suspended = false;
         $user->alasan_suspend = null;
+        $user->banding_status = 'none';
+        $user->alasan_banding = null;
+        $user->catatan_banding_admin = null;
         $user->status_verifikasi_pt = 'terverifikasi';
         $user->save();
 
         return back()->with('success', "Akun PT '{$user->name}' telah BERHASIL DIAKTIFKAN KEMBALI. Mitra dapat login dan membuka lowongan.");
+    }
+
+    // Tolak Pengajuan Banding PT
+    public function tolakBanding(Request $request, $id)
+    {
+        $this->ensureSchemaReady();
+
+        $request->validate([
+            'catatan_banding_admin' => 'required|string|max:1000',
+        ], [
+            'catatan_banding_admin.required' => 'Catatan alasan penolakan banding wajib diisi.',
+        ]);
+
+        $user = User::where('role', 'admin_pt')->findOrFail($id);
+        $user->banding_status = 'ditolak';
+        $user->catatan_banding_admin = $request->catatan_banding_admin;
+        $user->save();
+
+        return back()->with('success', "Pengajuan banding PT '{$user->name}' telah ditolak beserta catatan untuk mitra.");
     }
 
     // Update Status Verifikasi Manual

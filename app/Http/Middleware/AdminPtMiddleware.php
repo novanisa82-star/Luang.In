@@ -32,13 +32,11 @@ class AdminPtMiddleware
         // Pastikan hanya role admin_pt yang sudah terverifikasi dan tidak disuspend
         if ($user->role === 'admin_pt') {
             if ($user->is_suspended) {
-                Auth::logout();
-                $request->session()->invalidate();
-                $request->session()->regenerateToken();
+                if ($request->routeIs('admin_pt.banding.*')) {
+                    return $next($request);
+                }
 
-                return redirect('/login')->withErrors([
-                    'email' => 'Akun perusahaan Anda sedang dinonaktifkan (disuspend) oleh Superadmin. Alasan: ' . ($user->alasan_suspend ?: 'Pelanggaran ketentuan operasional.'),
-                ]);
+                return redirect()->route('admin_pt.banding.index');
             }
 
             if ($user->status_verifikasi_pt === 'terverifikasi') {

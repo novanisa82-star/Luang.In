@@ -281,6 +281,27 @@
                                                     <span>{{ $pt->alasan_suspend }}</span>
                                                 </div>
                                             @endif
+                                            @if($pt->banding_status === 'menunggu')
+                                                <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-950 max-w-xs space-y-1">
+                                                    <span class="inline-flex items-center gap-1 font-extrabold text-[10px] uppercase text-amber-800">
+                                                        <span class="w-1.5 h-1.5 rounded-full bg-amber-600 animate-pulse"></span>
+                                                        Pengajuan Banding Baru
+                                                    </span>
+                                                    <p class="leading-relaxed">{{ $pt->alasan_banding }}</p>
+                                                    @if($pt->bukti_banding)
+                                                        <a href="{{ asset('storage/' . $pt->bukti_banding) }}" target="_blank"
+                                                           class="inline-flex items-center gap-1 text-[11px] font-bold text-[#6D28D9] hover:underline">
+                                                            <span class="material-symbols-outlined text-[13px]">attach_file</span>
+                                                            <span>Lihat Bukti Banding</span>
+                                                        </a>
+                                                    @endif
+                                                </div>
+                                            @elseif($pt->banding_status === 'ditolak')
+                                                <div class="p-2 rounded-xl bg-red-50 border border-red-200 text-[11px] text-red-900 max-w-xs">
+                                                    <span class="font-bold block text-[10px] uppercase text-red-800">Banding Ditolak:</span>
+                                                    <span>{{ $pt->catatan_banding_admin }}</span>
+                                                </div>
+                                            @endif
                                         @elseif($pt->status_verifikasi_pt === 'terverifikasi')
                                             <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold">
                                                 <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
@@ -310,9 +331,16 @@
                                                 <button type="submit"
                                                         class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 text-xs font-bold transition shadow-sm">
                                                     <span class="material-symbols-outlined text-[15px]">lock_open</span>
-                                                    <span>Aktifkan Kembali</span>
+                                                    <span>{{ $pt->banding_status === 'menunggu' ? 'Terima Banding' : 'Aktifkan Kembali' }}</span>
                                                 </button>
                                             </form>
+                                            @if($pt->banding_status === 'menunggu')
+                                                <button type="button" onclick="bukaModalTolakBanding({{ $pt->id }}, '{{ addslashes($pt->name) }}')"
+                                                        class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-amber-50 text-amber-800 hover:bg-amber-100 border border-amber-200 text-xs font-bold transition">
+                                                    <span class="material-symbols-outlined text-[15px]">close</span>
+                                                    <span>Tolak Banding</span>
+                                                </button>
+                                            @endif
                                         @else
                                             <!-- Tombol Nonaktifkan (Ngedownin PT) -->
                                             <button type="button" onclick="bukaModalSuspend({{ $pt->id }}, '{{ addslashes($pt->name) }}')"
@@ -411,7 +439,50 @@
         </div>
     </div>
 
-    <!-- Script Modal Suspend -->
+    <!-- ================= MODAL TOLAK BANDING PT ================= -->
+    <div id="modalTolakBanding" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-5 animate-scale-in">
+            <div class="flex items-center justify-between border-b border-gray-100 pb-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
+                        <span class="material-symbols-outlined text-[20px]">gavel</span>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-extrabold text-gray-900" id="modalTolakBandingName">Tolak Banding PT</h3>
+                        <p class="text-[11px] text-gray-400 font-semibold">Berikan alasan penolakan agar mitra bisa memperbaiki pengajuan</p>
+                    </div>
+                </div>
+                <button type="button" onclick="tutupModalTolakBanding()" class="text-gray-400 hover:text-gray-600">
+                    <span class="material-symbols-outlined text-[20px]">close</span>
+                </button>
+            </div>
+
+            <form id="formTolakBanding" action="" method="POST" class="space-y-4 m-0">
+                @csrf
+                @method('PATCH')
+
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1.5">Catatan Penolakan Banding *</label>
+                    <textarea name="catatan_banding_admin" rows="3" required
+                              placeholder="Contoh: Bukti transfer belum mencantumkan nama pekerja terkait, mohon unggah ulang bukti yang valid."
+                              class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs font-medium text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-amber-500 focus:outline-none"></textarea>
+                </div>
+
+                <div class="flex items-center justify-end gap-2 pt-2">
+                    <button type="button" onclick="tutupModalTolakBanding()"
+                            class="px-4 py-2 rounded-xl bg-gray-100 text-gray-700 font-bold text-xs hover:bg-gray-200 transition">
+                        Batal
+                    </button>
+                    <button type="submit"
+                            class="px-5 py-2 rounded-xl bg-amber-600 text-white font-bold text-xs hover:bg-amber-700 transition shadow-sm">
+                        Tolak Banding
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Script Modal Suspend & Tolak Banding -->
     <script>
         function bukaModalSuspend(id, name) {
             const form = document.getElementById('formSuspend');
@@ -422,6 +493,17 @@
 
         function tutupModalSuspend() {
             document.getElementById('modalSuspend').classList.add('hidden');
+        }
+
+        function bukaModalTolakBanding(id, name) {
+            const form = document.getElementById('formTolakBanding');
+            form.action = `/admin/superadmin/akun/${id}/tolak-banding`;
+            document.getElementById('modalTolakBandingName').innerText = `Tolak Banding PT: ${name}`;
+            document.getElementById('modalTolakBanding').classList.remove('hidden');
+        }
+
+        function tutupModalTolakBanding() {
+            document.getElementById('modalTolakBanding').classList.add('hidden');
         }
     </script>
 
