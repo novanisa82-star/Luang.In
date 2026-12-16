@@ -9,6 +9,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rules\Password;
@@ -187,6 +188,69 @@ class MobileAuthController extends Controller
             'message' => 'Login berhasil.',
             'user' => $user,
             'token' => $token,
+        ]);
+    }
+
+    public function googleLogin(Request $request)
+    {
+        $data = $request->validate([
+            'id_token' => ['required', 'string'],
+        ], [
+            'id_token.required' => 'Token Google tidak ditemukan.',
+        ]);
+
+        try {
+            $verifyRes = Http::timeout(8)->get('https://oauth2.googleapis.com/tokeninfo', [
+                'id_token' => $data['id_token'],
+            ]);
+        } catch (\Throwable $e) {
+            return response()->json([
+                'message' => 'Gagal memverifikasi akun Google ke server.',
+            ], 502);
+        }
+
+        if (!$verifyRes->successful()) {
+            return response()->json([
+                'message' => 'Token Google tidak valid atau sudah kedaluwarsa.',
+            ], 401);
+        }
+
+        $info = $verifyRes->json();
+        $email = $info['email'] ?? null;
+        $verified = ($info['email_verified'] ?? false) === true || ($info['email_verified'] ?? '') === 'true';
+
+        if (!$email || !$verified) {
+            return response()->json([
+                'message' => 'Email Google belum terverifikasi.',
+            ], 422);
+        }
+
+        $user = User::where('email', $email)->first();
+
+        if ($user) {
+            if ($user->role !== 'user') {
+                return response()->json([
+                    'message' => 'Akun ini tidak memiliki akses login pelamar.',
+                ], 403);
+            }
+        } else {
+            $user = User::create([
+                'name' => $info['name'] ?? explode('@', $email)[0],
+                'email' => $email,
+                'password' => Hash::make(Str::random(24)),
+                'role' => 'user',
+                'email_verified_at' => now(),
+            ]);
+        }
+
+        $token = $user->createToken('luangin-mobile')->plainTextToken;
+        $hasSkillProfile = SkillProfile::where('user_id', $user->id)->exists();
+
+        return response()->json([
+            'message' => 'Login dengan Google berhasil.',
+            'user' => $user,
+            'token' => $token,
+            'needs_skill_profile' => !$hasSkillProfile,
         ]);
     }
 

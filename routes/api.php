@@ -21,6 +21,7 @@ Route::prefix('mobile')->group(function () {
     Route::post('/complete-registration', [MobileAuthController::class, 'completeRegistration']);
 
     Route::post('/login', [MobileAuthController::class, 'login']);
+    Route::post('/google-login', [MobileAuthController::class, 'googleLogin']);
 
     Route::middleware('auth:sanctum')->group(function () {
         Route::get('/me', [MobileAuthController::class, 'me']);
