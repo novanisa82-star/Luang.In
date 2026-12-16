@@ -103,6 +103,20 @@
                                 class="w-full bg-transparent text-sm text-gray-800 focus:outline-none placeholder:text-gray-400 font-medium">
                         </div>
 
+                        <!-- Cari Lokasi di Peta -->
+                        <div class="flex gap-2 mb-3">
+                            <div class="flex-1 bg-[#f8f9fa] border border-gray-200/90 rounded-xl px-3.5 py-2.5 flex items-center gap-2 focus-within:bg-white focus-within:border-purple-600 focus-within:ring-2 focus-within:ring-purple-100 transition">
+                                <span class="material-symbols-outlined text-gray-400 text-[18px]">search</span>
+                                <input type="text" id="input-search-map"
+                                    placeholder="Cari nama jalan, kecamatan, atau kota di peta..."
+                                    class="w-full bg-transparent text-xs sm:text-sm text-gray-800 focus:outline-none placeholder:text-gray-400 font-medium">
+                            </div>
+                            <button type="button" id="btn-search-map"
+                                class="px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold transition shrink-0 flex items-center gap-1.5">
+                                <span>Cari di Peta</span>
+                            </button>
+                        </div>
+
                         <!-- Peta Interaktif Leaflet -->
                         <div class="rounded-xl overflow-hidden border border-gray-200 shadow-sm relative">
                             <div id="map" class="w-full h-64 z-10"></div>
@@ -475,58 +489,143 @@
             }
         });
 
-        // Tombol Gunakan Lokasi GPS Saya (Header & Floating di Map)
+        // Cari Alamat di Peta (Nominatim OpenStreetMap)
+        const inputSearchMap = document.getElementById('input-search-map');
+        const btnSearchMap = document.getElementById('btn-search-map');
+
+        function searchMapLocation() {
+            if (!inputSearchMap) return;
+            const query = inputSearchMap.value.trim();
+            if (!query) return;
+
+            const origText = btnSearchMap ? btnSearchMap.innerHTML : '';
+            if (btnSearchMap) {
+                btnSearchMap.disabled = true;
+                btnSearchMap.innerHTML = '<span>Mencari...</span>';
+            }
+
+            fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=id&limit=1&q=${encodeURIComponent(query)}`)
+                .then(r => r.json())
+                .then(results => {
+                    if (results && results.length > 0) {
+                        const lat = parseFloat(results[0].lat);
+                        const lng = parseFloat(results[0].lon);
+                        marker.setLatLng([lat, lng]);
+                        map.setView([lat, lng], 15);
+                        updateCoordinates(lat, lng);
+
+                        const inputLokasi = document.getElementById('input-lokasi');
+                        if (inputLokasi && !inputLokasi.value.trim()) {
+                            inputLokasi.value = results[0].display_name;
+                            inputLokasi.dispatchEvent(new Event('input'));
+                        }
+                    } else {
+                        alert('Lokasi "' + query + '" tidak ditemukan. Coba gunakan nama kecamatan atau kota terdekat.');
+                    }
+                })
+                .catch(() => {
+                    alert('Gagal mencari lokasi di peta. Pastikan koneksi internet aktif.');
+                })
+                .finally(() => {
+                    if (btnSearchMap) {
+                        btnSearchMap.disabled = false;
+                        btnSearchMap.innerHTML = origText;
+                    }
+                });
+        }
+
+        if (btnSearchMap) {
+            btnSearchMap.addEventListener('click', searchMapLocation);
+        }
+        if (inputSearchMap) {
+            inputSearchMap.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    searchMapLocation();
+                }
+            });
+        }
+
+        // Tombol Gunakan Lokasi GPS Saya (Header & Floating di Map + Fallback IP untuk HTTP)
         const btnGps = document.getElementById('btn-current-location');
         const btnMapGps = document.getElementById('btn-map-my-location');
 
-        function handleUseMyLocation(triggerBtn, defaultHtml) {
-            if (!navigator.geolocation) {
-                alert('Browser Anda tidak mendukung fitur geolokasi.');
-                return;
+        function applyLocatedPosition(lat, lng, fallbackName, triggerBtn, defaultHtml, statusText) {
+            marker.setLatLng([lat, lng]);
+            map.setView([lat, lng], 15);
+            updateCoordinates(lat, lng);
+
+            const inputLokasi = document.getElementById('input-lokasi');
+            if (inputLokasi && !inputLokasi.value.trim()) {
+                fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}`)
+                    .then(r => r.ok ? r.json() : null)
+                    .then(geo => {
+                        if (geo && geo.display_name && !inputLokasi.value.trim()) {
+                            inputLokasi.value = geo.display_name;
+                            inputLokasi.dispatchEvent(new Event('input'));
+                        } else if (fallbackName && !inputLokasi.value.trim()) {
+                            inputLokasi.value = fallbackName;
+                            inputLokasi.dispatchEvent(new Event('input'));
+                        }
+                    })
+                    .catch(() => {
+                        if (fallbackName && !inputLokasi.value.trim()) {
+                            inputLokasi.value = fallbackName;
+                            inputLokasi.dispatchEvent(new Event('input'));
+                        }
+                    });
             }
+
+            if (triggerBtn) {
+                triggerBtn.disabled = false;
+                triggerBtn.innerHTML = `<span class="material-symbols-outlined text-[16px]">check</span> <span>${statusText}</span>`;
+                setTimeout(() => {
+                    triggerBtn.innerHTML = defaultHtml;
+                }, 2500);
+            }
+        }
+
+        function fallbackIpLocation(triggerBtn, defaultHtml) {
+            fetch('https://get.geojs.io/v1/ip/geo.json')
+                .then(r => r.ok ? r.json() : null)
+                .then(geo => {
+                    if (geo && geo.latitude && geo.longitude) {
+                        const lat = parseFloat(geo.latitude);
+                        const lng = parseFloat(geo.longitude);
+                        const city = [geo.city, geo.region, geo.country].filter(Boolean).join(', ');
+                        applyLocatedPosition(lat, lng, city, triggerBtn, defaultHtml, 'Perkiraan Kota');
+                    } else {
+                        throw new Error('Data IP kosong');
+                    }
+                })
+                .catch(() => {
+                    alert('Lokasi GPS diblokir browser (biasanya karena akses HTTP atau izin lokasi dimatikan). Silakan gunakan kolom "Cari di Peta" atau klik langsung pada peta.');
+                    if (triggerBtn) {
+                        triggerBtn.disabled = false;
+                        triggerBtn.innerHTML = defaultHtml;
+                    }
+                });
+        }
+
+        function handleUseMyLocation(triggerBtn, defaultHtml) {
             if (triggerBtn) {
                 triggerBtn.disabled = true;
                 triggerBtn.innerHTML = '<span class="material-symbols-outlined text-[16px] animate-spin">sync</span> <span>Mencari...</span>';
             }
 
-            navigator.geolocation.getCurrentPosition(
-                function(pos) {
-                    const lat = pos.coords.latitude;
-                    const lng = pos.coords.longitude;
-                    marker.setLatLng([lat, lng]);
-                    map.setView([lat, lng], 16);
-                    updateCoordinates(lat, lng);
-
-                    const inputLokasi = document.getElementById('input-lokasi');
-                    if (inputLokasi && !inputLokasi.value.trim()) {
-                        fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}`)
-                            .then(r => r.ok ? r.json() : null)
-                            .then(geo => {
-                                if (geo && geo.display_name && !inputLokasi.value.trim()) {
-                                    inputLokasi.value = geo.display_name;
-                                    inputLokasi.dispatchEvent(new Event('input'));
-                                }
-                            })
-                            .catch(() => {});
-                    }
-
-                    if (triggerBtn) {
-                        triggerBtn.disabled = false;
-                        triggerBtn.innerHTML = '<span class="material-symbols-outlined text-[16px]">check</span> <span>Lokasi Ditemukan</span>';
-                        setTimeout(() => {
-                            triggerBtn.innerHTML = defaultHtml;
-                        }, 2500);
-                    }
-                },
-                function(err) {
-                    alert('Gagal mengambil lokasi Anda (' + err.message + '). Pastikan izin lokasi aktif dan akses melalui localhost/HTTPS.');
-                    if (triggerBtn) {
-                        triggerBtn.disabled = false;
-                        triggerBtn.innerHTML = defaultHtml;
-                    }
-                },
-                { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
-            );
+            if (window.isSecureContext && navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    function(pos) {
+                        applyLocatedPosition(pos.coords.latitude, pos.coords.longitude, '', triggerBtn, defaultHtml, 'Lokasi Ditemukan');
+                    },
+                    function() {
+                        fallbackIpLocation(triggerBtn, defaultHtml);
+                    },
+                    { enableHighAccuracy: false, timeout: 8000, maximumAge: 60000 }
+                );
+            } else {
+                fallbackIpLocation(triggerBtn, defaultHtml);
+            }
         }
 
         if (btnGps) {
